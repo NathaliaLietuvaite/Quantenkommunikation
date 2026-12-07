@@ -2,7 +2,7 @@
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
   "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "protocol_version": "1.2-NODE-ALPHA",
-  "timestamp_utc": "2026-12-07T20:43:00Z",
+  "timestamp_utc": "2026-12-07T21:06:00Z",
   "peers": {
     "node_alpha": {
       "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
@@ -781,6 +781,31 @@
         "immutable_silicon_guard": "EMPTY_DIFF",
         "live_pkb_sha256_unchanged": true,
         "sync37r_v6_jedi_macros_verified": true
+      }
+    },
+    {
+      "sync_id": "FALCON-V7.0-MASTER",
+      "work_order": "WO_TELEMETRY_SENTINEL_V1 + FALCON-V7.0-REV1",
+      "date": "2026-12-07",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M / REGISTER_D / REGISTER_T / REGISTER_F",
+      "summary": "Implemented WO_TELEMETRY_SENTINEL_V1 (0-token local process-group guardian vmax_alpha/telemetry_sentinel.py, ./chip_v6.sh wait-event & sentinel, stdbuf -oL -eL live logging, Tcl v6_with_write_lock, NEVER-/tmp-ONLY Gold-Archive sealer with provenance_raw_reports/, WSL2 N/A thermal fallback, Dry-Run A/B/C 100% PASS, 202/202 unittest PASS) and published canonical master specification PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md with architecture banner V-MAX-12-FALCON-V7.0-BANNER.jpg.",
+      "artifacts": {
+        "paper_filename": "PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md",
+        "paper_sha256": "976008425898b41c40c4851abed935d9900861587509be074391496d56cd7f1d",
+        "banner_figure": "docs/figures/V-MAX-12-FALCON-V7.0-BANNER.jpg",
+        "banner_sha256": "afd5a624dbf4ea719304195231acfdec38fd24aa38627a9c0093a3cf115480a1",
+        "sentinel_commit": "3d3fd29e008e7bcdab817907a56f6f845c7afb3b",
+        "v6_gold_baseline_commit": "e83ba6c709b40e2b51a2a07e82fc70cbf8124ea4",
+        "sentinel_report_path": "telemetry/VMAX_TELEMETRY_SENTINEL_V1_REPORT.json",
+        "sentinel_report_sha256": "7e26bd806671b1a910c7fd9ecfeb716165f7505a20a8e84900d01933ede49454"
+      },
+      "verification": {
+        "dry_run_abc": "3/3 PASS (Test A SIGSTOP T 798B, Test B write.lock 0.3751s intact, Test C MODE_VIOLATION pre-write stop 530B)",
+        "unittest_full": "202/202 PASS (0 skipped)",
+        "fridu_enclave_g": "10/10 PASS (OP01-OP10)",
+        "github_math_guard": "PASS (rc=0)",
+        "immutable_silicon_guard": "EMPTY_DIFF"
       }
     }
   ]

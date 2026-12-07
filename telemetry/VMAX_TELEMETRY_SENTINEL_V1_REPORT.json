@@ -1,0 +1,47 @@
+{
+  "architecture": "FALCON-V7.0",
+  "dry_run_abc": {
+    "all_passed": true,
+    "suite": "WO_TELEMETRY_SENTINEL_V1_DRY_RUN_ABC",
+    "test_a_plateau_sigstop": {
+      "event_bytes": 798,
+      "passed": true,
+      "proc_state": "T",
+      "reason": "DRT_PLATEAU"
+    },
+    "test_b_write_lock_respect": {
+      "odb_sha256_intact": true,
+      "passed": true,
+      "waited_s": 0.3751,
+      "write_lock_respected": true
+    },
+    "test_c_mode_violation_hard_stop": {
+      "action": "HARD_STOP_BEFORE_WRITE_DB",
+      "event_bytes": 530,
+      "gold_odb_untouched": true,
+      "passed": true,
+      "reason": "MODE_VIOLATION"
+    },
+    "torch_imported": false
+  },
+  "fridu_op02_metric": "py_files=36, semi=0, max_cc=13, ctrl=0",
+  "immutable_silicon_guard": "EMPTY_DIFF",
+  "op02_audit": {
+    "checked_files": [
+      "vmax_alpha/telemetry_sentinel.py",
+      "vmax_alpha/chip_fab_controller.py",
+      "vmax_alpha/tests/test_telemetry_sentinel.py",
+      "rtl_v6/scripts/v6_macro_signoff_helpers.py"
+    ],
+    "max_cc": 7,
+    "semicolons": 0,
+    "tabs": 0
+  },
+  "unittest_regression": {
+    "duration_s": 40.866,
+    "passed": 202,
+    "skipped": 0,
+    "total_tests": 202
+  },
+  "work_order": "WO_TELEMETRY_SENTINEL_V1"
+}
