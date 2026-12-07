@@ -793,7 +793,7 @@
       "artifacts": {
         "paper_filename": "PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md",
         "paper_revision": "V7.0.1-PEER-REVIEW-HARDENED",
-        "paper_sha256": "879311c62e4ea1d7b0391eb22ec3de4f867583e3346a694831b8335f14c66f33",
+        "paper_sha256": "cd00564fc00ab95ff0a89bfd95d6d92cf61dea9c230ba92b0e4dbfd55672b108",
         "banner_figure": "docs/figures/V-MAX-12-FALCON-V7.0-BANNER.jpg",
         "banner_sha256": "afd5a624dbf4ea719304195231acfdec38fd24aa38627a9c0093a3cf115480a1",
         "telemetry_sentinel_py_sha256": "1b0d88fdf6f0a2935a5efdfebeffaad0d7f51683a3876f4f3f847a64ce18f278",
@@ -801,6 +801,7 @@
         "openroad_v6_inc_finalizer_tcl_sha256": "111f6b65e154cde3c0b0d9aa127b30276ee3751901f2ebdb32c6f25081940942",
         "sentinel_report_path": "telemetry/VMAX_TELEMETRY_SENTINEL_V1_REPORT.json",
         "sentinel_report_sha256": "b0ef2c6f63e1e19de81d86298c4ef84aa5a5ec508de5fd26a8b448834c68c0d7",
+        "sentinel_hardened_commit": "02afee26c245296c1fc018e653edd2c50b3b0940",
         "v6_gold_baseline_commit": "e83ba6c709b40e2b51a2a07e82fc70cbf8124ea4"
       },
       "verification": {
