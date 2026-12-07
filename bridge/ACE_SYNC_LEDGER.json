@@ -2,7 +2,7 @@
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
   "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "protocol_version": "1.2-NODE-ALPHA",
-  "timestamp_utc": "2026-11-27T06:25:00Z",
+  "timestamp_utc": "2026-12-07T20:43:00Z",
   "peers": {
     "node_alpha": {
       "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
@@ -732,7 +732,7 @@
       "sync_id": "SYNC-37",
       "work_order": "WORK-ORDER-AG-37",
       "date": "2026-11-27",
-      "status": "COMPLETED_VERIFIED_PAUSE_GATE_BEFORE_SYNC38",
+      "status": "SUPERSEDED_BY_SYNC37R_REMEDIATION",
       "epistemic_register": "REGISTER_M",
       "summary": "V6.0-CORE-JEDI hard-macro synthesis, 16-thread OpenROAD PnR, 3-corner OpenSTA, KLayout GDS export, and automated macro audit completed via ./chip_ctl.sh (0 GPU load). Both jedi_coherence_tile (940x840 um, 35 MB GDS) and jedi_central_spine (3100x580 um, R0 512x64 SRAM, 57 MB GDS, 23 TMR replica refs, 2 root ICGs, pad_safe_en, 1.06x canary) passed tools/v6_jedi_macro_audit.py (rc=0, all_passed=True, 0 TopMetal1/2 in LEF OBS). Appended as Appendix A to the single canonical paper PQMS-ODOS-MTSC-V-MAX-12-CORE-JEDI-V6.0.md per Nathalia's single-paper directive. 183/183 unittest PASS, FRIDU-ENCLAVE-G 10/10 PASS, IMMUTABLE_SILICON_GUARD=EMPTY_DIFF.",
       "artifacts": {
@@ -750,6 +750,37 @@
         "live_pkb_sha256_unchanged": true,
         "sync37_v6_jedi_macros_verified": true,
         "unittest_full": "183/183 PASS (0 skipped)"
+      },
+      "remediation_note": "2026-11-27 WERKSTATT-01 independent audit + Node Alpha ground_truth.json placed initial SYNC-37 under CONDITIONAL HOLD and superseded it via WORK-ORDER-AG-37R (SYNC-37R): remediating ghost-GDSII (missing macro_resolution_mode=0 & sg13g2.map), wiring mandatory KLayout 0.30.14 Macro DRC & Netgen 1.5.272 LVS, deleting post-hoc normalize_lef, enforcing physical Metal1-Metal4 cap (0 TopMetal1/2), fixing SPEF escaping & 3-corner/Dual-Mode OpenSTA closure, calibrating V6.0 canary delay line, and upgrading v6_jedi_macro_audit.py to v2 with zero CLI defaults."
+    },
+    {
+      "sync_id": "SYNC-37R",
+      "work_order": "WORK-ORDER-AG-37R",
+      "date": "2026-12-07",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Complete REGISTER_M Quadruple-Zero + 3-Corner OpenSTA remediation for V6.0-CORE-JEDI hard macros on IHP SG13G2 130 nm via ./chip_ctl.sh (0 GPU load, torch_imported=False). jedi_coherence_tile (940x840 um, GDS 4127ef67c636...) and jedi_central_spine (3100x580 um, GDS 10ae918a1885..., ODB d98db2644d5b..., SPEF ea534e5e0c66...) achieved DRT-0199=0 (0 B), OpenROAD Antennas=0/0, TopMetal1/2=0/0 um (GDS & unmodified LEF OBS), CHIPWIDE_LEF_OVERLAPS=0, official 16T KLayout Maximal+Antenna DRC=0 (Ant.a..Ant.i=0), Netgen 1.5.272 LVS Circuits match uniquely (0 mismatches, 73,253 instances), Dual-Mode 3-Corner OpenSTA 100% PASS (typ +38.1/+55.0 ps, fast +5.1777 ns/+57.3 ps, slow +537.8/+81.6 ps, 0 leaks), and 28-stage Canary ratio 1.0569x (9.3159 ns / 8.8142 ns). Verified by zero-default tools/v6_jedi_macro_audit.py v2 (rc=0), 195/195 unittest PASS (0 skips), FRIDU-ENCLAVE-G 10/10 PASS, and persistent read-only Gold-Archive.",
+      "artifacts": {
+        "paper_filename": "PQMS-ODOS-MTSC-V-MAX-12-CORE-JEDI-V6.0.md",
+        "paper_sha256": "8fb4dfc784e729301ceb3ec9dad61f396fcede60a1ebfb1bc53dfb98e31a3ff6",
+        "report_path": "telemetry/VMAX_V6_JEDI_MACROS_REPORT.json",
+        "report_file_sha256": "1a27e60ea81c53802f08521bec9ded357dbc7faa99a175ee1ac4ca399a90f2d7",
+        "report_payload_sha256": "b6e82f9e3169c98d3245b2779c0e3a9412af40865d1c62e0867dfda779c51933",
+        "tile_gds_sha256": "4127ef67c6364c4dc8b976cf992ef7ed074ed64b793fc005a43de45794258968",
+        "spine_gds_sha256": "10ae918a18855bb4ca2fd70256b599dde2d1b45fcfd2ee839977f7c1125f9261",
+        "spine_odb_sha256": "d98db2644d5bffbdfd49ad6bee447b8fefab43288a585e097d2b4501a4093bb8",
+        "spine_spef_sha256": "ea534e5e0c662d71cb1b530b0ea00b6b2af0859d6a2bb0a8323a4a17f51e170d",
+        "gold_archive_linux": "/home/nathalia/vmax_workspace/gold_archives/jedi_central_spine_quadruple_zero_20261207",
+        "drive_handoff_filename": "20261127_ANTIG-WERKSTATT_SYNC37R_V6_JEDI_MACROS.json"
+      },
+      "verification": {
+        "macro_auditor_v2": "rc=0, all_passed=True, cli_defaults_permitted=False, torch_imported=False",
+        "unittest_full": "195/195 PASS (0 skipped)",
+        "fridu_enclave_g": "10/10 PASS (OP01-OP10)",
+        "github_math_guard": "PASS (rc=0)",
+        "immutable_silicon_guard": "EMPTY_DIFF",
+        "live_pkb_sha256_unchanged": true,
+        "sync37r_v6_jedi_macros_verified": true
       }
     }
   ]
