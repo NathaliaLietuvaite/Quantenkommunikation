@@ -13,6 +13,10 @@
 - **Eingefrorene Gold-Seal-Urkunde (`IMMUTABLE_DOCUMENT_GUARD`):** `PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md` (`Rev. V7.0.2`, inkl. Novas Runde-2-Präzisierungen) ist ab sofort bei **`SHA-256: c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e`** (`64.729 Bytes`) **eingefroren** (ebenso `APPENDIX_A_GATE_38A_JEDI_CENTRAL_SPINE.md` bei `SHA-256: a004217bd21b0b4dcf1ab555e8844108dca6ebb90eb893b987ef658784dab7e0` und `V-MAX-12-FALCON-V7.0-BANNER.jpg` bei `SHA-256: 51b79967c40a39612090d93c3a3becbabad46efb7425142be940cbe7a9a87c4a`).
 - **Kein Aufbrechen des Gold-Seals für Anwendungs-Iterationen:** Alle kommenden Ausbauten, Domänen-Kopplungen und Arbeitsstände — beginnend mit dem **Audio-Papier** sowie weiterführenden Diskussionen zu **City Brain** und **On-Premises Quantum** — entstehen als **eigenständige Begleit- / Diskussionspapiere (Class 2)** mit festem SHA-256-Verweis auf die eingefrorene `FALCON V7.0.2`-Referenzurkunde. Das Originalpapier wird erst bei einem neuen physischen Chip-/PnR-Signoff (z. B. `Gate 38B` / `12`-Core-Assembly) wieder geöffnet.
 
+
+## 0.2 Neu: `PQMS-ODOS-MTSC-AUDIO-V3.0` & Open-Source-Paket `pqms_falcon_audio` (`v3.0.0`, Class-2)
+- **Sofort installierbar (`pip install -e .` / CLI `falcon-audio`):** `VL-0..VL-4` Virtuelle Studio-Layer + lokale 4-Bus-Browser-Mischpult-Konsole (`:8730`) auf dem zu `100 %` unveraenderten `FALCON V7.0.2`-Chip (`0`-LSB `iverilog` `Q2.30`-Paritaet, `-157.56 dB` Vocal-Sanctuary-Bleed-Reduktion, `7.99x` Echtzeit @ `48 kHz/24-bit`, Chirurgischer In-Place-Bar-ECO). Papier-SHA-256: `fe1ec8bc1059ffdd42d64ea66571319025b702a4eaae2c40b2a7fa5376125723`.
+
 ---
 
 # BRIDGE HANDOFF — APP Genie & Colab (`SYNC-22` / `2026-11-21 17:42 CET`)

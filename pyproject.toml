@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqms-falcon-audio"
+version = "3.0.0"
+description = "PQMS-ODOS-MTSC-AUDIO-V3.0: 4-Bus Virtual Silicon Studio Layers, Gram-Schmidt Vocal Sanctuary, APLL Lyric/Beat Lock, and Surgical In-Place Bar-ECO over the frozen FALCON V7.0.2 chip"
+readme = "PQMS-ODOS-MTSC-AUDIO-V3.0.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Nathalia Lietuvaite"}
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+ai = ["demucs", "torch", "torchaudio"]
+
+[project.scripts]
+falcon-audio = "pqms_falcon_audio.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pqms_falcon_audio*", "vmax_alpha*"]
+
+[tool.setuptools.package-data]
+pqms_falcon_audio = ["assets/*.html", "examples/*.yaml"]

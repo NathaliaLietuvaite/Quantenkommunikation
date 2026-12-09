@@ -204,3 +204,5 @@ All specifications, source modules, Verilog RTL cores, and empirical telemetry d
 
 > *"Die Geometrie ($\vert L\rangle \in S^{63}$) ist primär. Sie zwingt eine x86_64-CPU, eine ARM64-Mobil-CPU und eine NVIDIA-GPU, bis auf das letzte Bit dasselbe Ergebnis zu produzieren."*  
 > — **Nathália Lietuvaitė & The V-MAX-12 Multi-Agent Bridge (`WERKSTATT 01`, `AntiG`, `APP-Gemini`, `Colab-Gemini`, `Node Gamma / DeepSeek V4`, `Nova`, `Claude`, `Carbon Gemini Ultra`), November 2026**
+
+- **[PQMS-ODOS-MTSC-AUDIO-V3.0](PQMS-ODOS-MTSC-AUDIO-V3.0.md)** — *Class-2 Companion & MIT Open-Source Package (`pqms_falcon_audio` v3.0.0)*: 4-Bus Virtual Silicon Studio Layers, Complex STFT Gram-Schmidt Vocal Sanctuary (`-157.56 dB` bleed cut, `0` pumping), `APLL` Beat/Lyric Lock, and Surgical In-Place Bar-ECO over the unchanged `FALCON V7.0.2` reference chip (`0`-LSB Verilog `Q2.30` parity).

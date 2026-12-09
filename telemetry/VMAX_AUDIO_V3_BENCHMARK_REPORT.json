@@ -1,0 +1,92 @@
+{
+  "package": "pqms_falcon_audio",
+  "version": "3.0.0",
+  "frozen_falcon_v702_paper_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+  "frozen_modeb_spine_gds_sha256": "a48051e95e0ddf2096d4997b56a69ee002973e65c84d03665c29b2f0cf1debfa",
+  "audio_duration_sec": 13.7143,
+  "wall_processing_sec": 1.7165,
+  "realtime_speedup_x": 7.99,
+  "wav_artifacts": {
+    "legacy_single_bus_crush_wav_sha256": "4222309e6eeb86884b4932767c6428a473de974054110eec4ef1dbaeea8d3f4c",
+    "falcon_v3_sanctuary_master_wav_sha256": "7ec18d6396eb74a4bbbb028e72c947a8e647707d91bea6f167f3beb724b4e597",
+    "falcon_v3_post_2bar_eco_wav_sha256": "c536d516b5cde8dffcb3ec9717d4596c11410e0469263199762b42330c893e43",
+    "sanctuary_master_metrics": {
+      "rms_dbfs": -13.502,
+      "peak_dbfs": -0.172,
+      "crest_db": 13.33
+    }
+  },
+  "vl0_hal_utilization": {
+    "total_slots_executed": 3892,
+    "total_cycles_executed": 813428,
+    "slots_per_10ms_frame_budget": 5103,
+    "avg_slots_used_per_frame": 3.024,
+    "chip_time_multiplex_utilization_pct": 0.0593
+  },
+  "vl1_apll_and_eos_guard": {
+    "detected_drum_transients_count": 61,
+    "slot0_check": {
+      "syllable": "You",
+      "rcf_q230": 1.0,
+      "gamma_apll": 1.0,
+      "rcf_temporal": 1.0,
+      "passed": true
+    },
+    "premature_26s_eos_guard": {
+      "eos_permitted": false,
+      "pending_syllables": 5,
+      "status": "EOS_CUTOFF_VETOED_AT_26.0S_SUSTAINING_PHRASE"
+    }
+  },
+  "vl2_crossover_vocal_sanctuary": {
+    "frames_processed": 1287,
+    "vocal_active_frames": 967,
+    "pre_bleed_ratio_mean": 0.0057013,
+    "post_bleed_ratio_mean": 0.0,
+    "bleed_reduction_db": 157.56,
+    "brass_energy_retained_pct": 90.86,
+    "q230_post_born_fidelity_max": 0.0,
+    "bus_tile_masks": {
+      "BUS_1_BASS_TIME": "0x007",
+      "BUS_2_HARMONIC_MID": "0x038",
+      "BUS_3_VOCAL_SANCTUARY": "0x1C0",
+      "BUS_4_BRASS_LEAD": "0xE00",
+      "MASTER_ALL_12_TILES": "0xFFF"
+    }
+  },
+  "vl3_acog_and_bar_seam_bridge": {
+    "bars_audited": 8,
+    "seam_bridge": {
+      "snapped_bar_index": 8,
+      "seam_time_sec": 13.7143,
+      "crossfade_samples": 1200
+    }
+  },
+  "vl4_surgical_bar_eco": {
+    "target_bus": "BRASS",
+    "hardware_tile_mask": "0xE00",
+    "start_bar": 5,
+    "end_bar": 6,
+    "frozen_backbone_ratio": 0.9375,
+    "untouched_samples_bit_identical": true,
+    "seam_rcf_q230": 0.894148,
+    "committed": true,
+    "quarantine_triggered": false,
+    "status": "SURGICAL_BAR_ECO_COMMITTED"
+  },
+  "rtl_iverilog_q230_parity": {
+    "executed": true,
+    "master_12tile": {
+      "python_rcf_q30": 626803044,
+      "rtl_rcf_q30": 626803044,
+      "lsb_diff": 0,
+      "bit_exact_match": true
+    },
+    "bus3_vocal_3tile": {
+      "python_rcf_q30": 22536917,
+      "rtl_rcf_q30": 22536917,
+      "lsb_diff": 0,
+      "bit_exact_match": true
+    }
+  }
+}

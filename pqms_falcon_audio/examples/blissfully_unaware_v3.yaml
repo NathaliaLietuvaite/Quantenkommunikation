@@ -1,0 +1,31 @@
+title: "The Blissfully Unaware — FALCON Audio V3.0 Studio Blueprint"
+bpm: 140.0
+beats_per_bar: 4
+sample_rate: 48000
+mode: "STUDIO_PRECISION"
+no_intro_shunt: true
+lyrics_syllables:
+  - "I'm"
+  - "sip"
+  - "ping"
+  - "cof"
+  - "fee"
+  - "ninety"
+  - "per"
+  - "cent"
+  - "cat"
+sections:
+  - name: "VERSE_WALKING_BASS_AND_SNAPS"
+    start_bar: 1
+    end_bar: 10
+  - name: "CHORUS_HEAVY_BRASS_PIVOT"
+    start_bar: 11
+    end_bar: 18
+  - name: "FENDER_STRAT_BLUES_SOLO"
+    start_bar: 19
+    end_bar: 24
+bus_gains:
+  BASS: 1.00
+  MID: 0.95
+  VOCAL: 1.05
+  BRASS: 1.00

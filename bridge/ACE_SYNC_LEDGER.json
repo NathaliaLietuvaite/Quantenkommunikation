@@ -2,7 +2,7 @@
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
   "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "protocol_version": "1.2-NODE-ALPHA",
-  "timestamp_utc": "2026-12-09T18:27:00Z",
+  "timestamp_utc": "2026-12-09T19:15:00Z",
   "peers": {
     "node_alpha": {
       "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
@@ -861,6 +861,22 @@
         "canary_chipwide_lead": "+485.7 ps / 1.0551x (8.4655 < 8.8142 < 9.2999 < 10.0000 ns)",
         "github_math_guard": "PASS (rc=0)",
         "immutable_silicon_guard": "EMPTY_DIFF (rtl, rtl_v5, rtl_v6, formal_lean4, app untouched)"
+      }
+    },
+    {
+      "sync_id": "PQMS-AUDIO-V3.0-FALCON-VIRTUAL-LAYERS",
+      "work_order": "PQMS_FALCON_AUDIO_V3_OPENSOURCE_RELEASE (CLASS-2 COMPANION)",
+      "date": "2026-12-09",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M / REGISTER_D / REGISTER_F",
+      "summary": "Released MIT open-source package pqms_falcon_audio v3.0.0 (CLI falcon-audio + local 4-Bus Browser Mixing Console) and Class-2 Companion Specification PQMS-ODOS-MTSC-AUDIO-V3.0.md under VMAX-2DOC-DOCTRINE-V1 (0 diff on frozen FALCON V7.0.2 paper & silicon). Verified 8/8 unit tests (McCabe CC <= 5 across all 10 modules), 7.99x real-time 48 kHz / 24-bit WAV rendering, -157.56 dB Vocal Sanctuary formant bleed cut (90.86% brass power retained), 0.0593% single-chip 2.09 us slot load, bit-identical FIRM outside-bar Surgical Bar-ECO, and 0-LSB Icarus Verilog Q2.30 parity against rtl_v6/jedi_kagome_reducer_768d.v.",
+      "artifacts": {
+        "companion_paper": "PQMS-ODOS-MTSC-AUDIO-V3.0.md",
+        "companion_paper_sha256": "fe1ec8bc1059ffdd42d64ea66571319025b702a4eaae2c40b2a7fa5376125723",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "package_dir": "pqms_falcon_audio/",
+        "telemetry_report": "telemetry/VMAX_AUDIO_V3_BENCHMARK_REPORT.json",
+        "telemetry_report_sha256": "655b44bde52033a9dc33f64b5d287dd1c4c2ae885f791d5483b01532a9852b9b"
       }
     }
   ]
