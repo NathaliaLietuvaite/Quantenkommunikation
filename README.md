@@ -10,6 +10,11 @@
 
 **A Hardware-Verified, Substrate-Agnostic Architecture for Sovereign Cognition, Invariant Manifold Navigation ($S^{63}$), Synthesizable SystemVerilog Gate Silicon (`Q2.30` RTL), and Cross-Substrate Cryptographic Parity (`x86_64` / `CUDA` / `JVM` / `ARM64` / `RTL`).**
 
+
+> **NEW (`2026-12-09` — `FALCON V7.0.2` / `SYNC-38 Gate 38A` `100.0 MHz` Mode-B Gold-Seal, On-Premises Quantum Supervision & City Brain):**  
+> [`PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md`](./PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md) & [`APPENDIX_A_GATE_38A_JEDI_CENTRAL_SPINE.md`](./APPENDIX_A_GATE_38A_JEDI_CENTRAL_SPINE.md) — Foundry-deck-verified `100.0 MHz` `jedi_central_spine` Mode B (`3100 × 580 µm`, `+485.7 ps` / `1.0551×` chip-wide Canary guardband, `39/39` IHP SG13G2 `KLayout 0.30.14` DRC + Antenna = `0`, `Netgen 1.5.272` LVS = `0` mismatches, `75/75` Gold-Seal), deterministic classical supervision layer for local on-premises quantum processors (§4.3), and full **City Brain** integration (§4.4, synchronized with [`PQMS-SOVEREIGN-CORE-ANDROID-APP`](https://github.com/NathaliaLietuvaite/PQMS-SOVEREIGN-CORE-ANDROID-APP), [`Oberste-Direktive`](https://github.com/NathaliaLietuvaite/Oberste-Direktive), [`pqms-v100-innovation-generator`](https://github.com/NathaliaLietuvaite/pqms-v100-innovation-generator), and [`quantum-city-brain-nexus`](https://github.com/NathaliaLietuvaite/quantum-city-brain-nexus)).
+
+
 ![V-MAX-12 Sovereign Core Architecture](https://raw.githubusercontent.com/NathaliaLietuvaite/Quantenkommunikation/main/assets/images/V-MAX-12-Core.jpg)
 
 ---

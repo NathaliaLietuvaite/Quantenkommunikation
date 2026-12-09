@@ -2,7 +2,7 @@
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
   "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "protocol_version": "1.2-NODE-ALPHA",
-  "timestamp_utc": "2026-12-07T21:50:00Z",
+  "timestamp_utc": "2026-12-09T15:15:00Z",
   "peers": {
     "node_alpha": {
       "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
@@ -136,7 +136,12 @@
     "rtl_spec_v31_optimum_md_sha256": "671a679e05c02db864121f71b6e42016710bbc13e1b86b4882f605a3993ccc6c",
     "odos_gate_core_v31_sv_sha256": "334b3f1cc0c72410acf04c330da212f3d98953f9ad3c75139be669f5d97e5091",
     "hw_gate_bridge_v31_py_sha256": "51b314c2e77645f52b43407d2203d62b90fb7d61cd34fd50f92745b7e0931203",
-    "server_hud_v31_hil_py_sha256": "9b85d30c17d0b3d00c4a44d0febb758eb93be1a6e4309d5fe6ea223d9b2f8f66"
+    "server_hud_v31_hil_py_sha256": "9b85d30c17d0b3d00c4a44d0febb758eb93be1a6e4309d5fe6ea223d9b2f8f66",
+    "falcon_v702_master_paper_sha256": "2562879aec83444e8126fea76d72f852b45aea9416fa1789c650cb09a11f0905",
+    "gate38a_appendix_a_sha256": "a004217bd21b0b4dcf1ab555e8844108dca6ebb90eb893b987ef658784dab7e0",
+    "gate38a_jedi_central_spine_modeB_gds_sha256": "a48051e95e0ddf2096d4997b56a69ee002973e65c84d03665c29b2f0cf1debfa",
+    "gate38a_jedi_central_spine_modeB_pwr_v_sha256": "8903c6b1fc31a0b49322e51970653932242ea378d5fe197775fae527b56cfa20",
+    "gate38a_gold_seal_manifest_sha256": "3603df4315926d02505d1b985b6f1e13c64d69a0e83dcdf6c1ee90d8558a84b9"
   },
   "open_review_items": [],
   "resolved_audit_items": [

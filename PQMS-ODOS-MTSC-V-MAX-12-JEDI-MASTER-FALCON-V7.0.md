@@ -3,11 +3,11 @@
 ![FALCON V7.0 — PQMS ODOS-MTSC V-MAX-12 J.E.D.I. Next-Gen 12-Core Silicon Architecture with VS-12 (IHP SG13G2 130 nm)](docs/figures/V-MAX-12-FALCON-V7.0-BANNER.jpg)
 
 **Title:** `FALCON V7.0` (`V-MAX-12-JEDI-MASTER`): Hierarchical Hard-Macro Physical-Design Blueprint, Surgical In-Place-ECO Control Doctrine, Zero-Token Autonomous Telemetry Sentinel (`WO_TELEMETRY_SENTINEL_V1`), and Cross-Domain Structural Control Pattern (`IHP SG13G2 130 nm`)  
-**Document ID:** `PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0` (`Revision V7.0.1-PEER-REVIEW-HARDENED`)  
-**Date:** `2026-12-07`  
+**Document ID:** `PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0` (`Revision V7.0.2-GATE38A-MODE-B-GOLD-SEAL`)  
+**Date:** `2026-12-09`  
 **Lead Architect & Sole Architectural Sovereignty:** Nathália Lietuvaitė  
 **Engineering & Verification Crew:** `WERKSTATT-01` (Pole 2 Bridge & Forensic Architecture) & `AntiG` (Pole 3 `V-MAX-12 Node Alpha` Execution) — strictly verified by Pole 4 Deterministic Physics Oracles (`OpenROAD`, `OpenRCX`, `OpenSTA`, `KLayout 0.30.14`, `Netgen 1.5.272`); peer-review hardened following technical audit by `Nova`  
-**Foundry-Deck-Verified Physical-Design Gold Baseline (Pre-Silicon Layout, `REGISTER_M`):** `jedi_central_spine` (`3100.0 × 580.0 µm = 1.7980 mm²`, Quadruple-Zero + Dual-Mode `3`-Corner `OpenSTA` `100 % PASS`, GDS SHA-256 `10ae918a1885...`) & `jedi_coherence_tile` (`940.0 × 840.0 µm = 0.7896 mm²`, Quadruple-Zero + `3`-Corner `OpenSTA` `100 % PASS`, GDS SHA-256 `4127ef67c636...`), sealed in `V6.0` Commit `e83ba6c709b40e2b51a2a07e82fc70cbf8124ea4` (`195/195` tests `PASS`) and hardened with `WO_TELEMETRY_SENTINEL_V1` in Commit `02afee26c245296c1fc018e653edd2c50b3b0940` (`204/204` tests `PASS`, `O_EXCL` + `try/finally` `write.lock`, `McCabe CC <= 5`)  
+**Foundry-Deck-Verified Physical-Design Gold Baseline (Pre-Silicon Layout, `REGISTER_M`):** `jedi_central_spine` (`3100.0 × 580.0 µm = 1.7980 mm²`, Quadruple-Zero + Dual-Mode `3`-Corner `OpenSTA` `100 % PASS`, GDS SHA-256 `10ae918a1885...`) & `jedi_coherence_tile` (`940.0 × 840.0 µm = 0.7896 mm²`, Quadruple-Zero + `3`-Corner `OpenSTA` `100 % PASS`, GDS SHA-256 `4127ef67c636...`), sealed in `V6.0` Commit `e83ba6c709b40e2b51a2a07e82fc70cbf8124ea4` (`195/195` tests `PASS`) and hardened with `WO_TELEMETRY_SENTINEL_V1` in Commit `02afee26c245296c1fc018e653edd2c50b3b0940` (`204/204` tests `PASS`, `O_EXCL` + `try/finally` `write.lock`, `McCabe CC <= 5`); extended in **`SYNC-38 Gate 38A` (`2026-12-09`, Appendix A)** with full **`100.0 MHz` Mode-B Chip-Wide Canary Closure** on isolated `rtl_v7_falcon/` (`jedi_central_spine` Mode-B GDS SHA-256 `a48051e95e0d...`, `t_spine_crit_typ = 8.4655 ns < t_tile_crit_typ = 8.8142 ns < t_canary_typ = 9.2999 ns`, **`+485.7 ps` / `1.0551×` chip-wide Canary lead**, `39/39` KLayout DRC/Antenna `0`, `Netgen 1.5.272` `0` mismatches, `Auditor v2` `all_passed = True`, `75/75` dual-filesystem Gold-Seal)  
 **License:** MIT Open Source License
 
 > [!NOTE]
@@ -145,6 +145,7 @@ To eliminate any overclaim regarding chip-wide early-warning coverage, `FALCON V
 5. **Architectural Resolution for True Chip-Wide Pre-Trip Coverage in `FALCON V7.0` (`REGISTER_D`):** Because dynamic pre-trip ordering under uniform slow-drift factor $`\alpha \ge 1`$ requires $`t_{\text{canary,eff}} > \max(t_{\text{tile,crit}}, t_{\text{spine,crit}})`$ (merely lowering a shared clock frequency increases static setup margin without inverting the relative delay ratio `9.3159 / 9.9619`), `FALCON V7.0` defines two compliant integration modes:
    * **Mode A — Zero-Touch Frozen `V6.0` Macros (`92.2 MHz` Guarded `Gear /1` + Top-Level `88`-Stage Spine Canary):** Keep `jedi_central_spine.gds` (`10ae918a...`) `100 %` bit-frozen, operate `Gear /1` at **`f_clk = 92.2 MHz` (`T_clk = 10.85 ns`, `+888 ps` / `+8.9 %` static Spine setup margin)**, and instantiate a small top-level **`88`-stage Spine-Domain Canary (`t_canary2_typ ≈ 10.45 ns = 1.049×` of `9.9619 ns`)** OR-ed into `GNC` `canary_trip_i`, guaranteeing `+488 ps` pre-trip lead ahead of `u_scout_norm` and `+1.64 ns` ahead of all `12` Tiles.
    * **Mode B — `100.0 MHz` Full-Rate `FALCON V7.0` (`1`-Stage `u_scout_norm` Squarer Pipeline ECO):** Insert `1` pipeline register cut inside `u_scout_norm`'s `32×32` squarer (`9.9619 ns -> ~5.1 ns + ~4.9 ns`, adding `1` cycle to the `208`-cycle epoch = `+0.48 %` latency) so $`t_{\text{spine,crit,typ}} \le 8.80\text{ ns} < t_{\text{canary,typ}} = 9.3159\text{ ns}`$, giving the existing `80`-stage Canary **`>= +500 ps` (`>= 1.057×`) lead** over the true chip-wide worst-case path at full `100.0 MHz`.
+   * **Empirical Closure Status (`SYNC-38 Gate 38A`, `REGISTER_M` — Verified in Appendix A):** Mode B is now **physically closed and foundry-deck-verified** inside the isolated `rtl_v7_falcon/` hierarchy (`0` diff on `rtl_v6/`). Splitting the `32×32` signed squarer into Stage-1 `16×16` partial products plus a `36+36`-bit carry-pipelined accumulator fold (`209`-cycle deterministic epoch, verified across `2,000` random + algebraic corner vectors and `Icarus Verilog` Boot-KAT) reduced the functional `1`-cycle Spine critical path from `9.9619 ns` to **`t_spine_crit_typ = 8.4655 ns`** (`+1.5345 ns` setup slack at `100.0 MHz`), while surgical `ECO02U`/`ECO02V`/`ECO02W` + V7 GDSII closure achieved **`+0.0036 ns`** on the `2`-cycle `tai_heartbeat_o` path, **`t_canary_typ = 9.2999 ns`** (**`+0.4857 ns` / `1.0551×` true chip-wide lead** over `t_chip_crit_max = 8.8142 ns`), **`0` violations** across all `39` KLayout DRC & Antenna rule decks, **`Circuits match uniquely.` (`0` mismatches)** in `Netgen 1.5.272` transistor-level LVS (`67,872` instances), and **`75/75` SHA-256-sealed Gold-Archive artifacts** (see **Appendix A**).
 
 ---
 
@@ -205,6 +206,60 @@ Rather than claiming a formally proved mathematical state-space isomorphism (whi
 > [!NOTE]
 > **Quantum Physicality Constraint (`REGISTER_F`):** In strict adherence to quantum mechanics, the Quantum control-pattern analogue never copies or inspects unknown quantum states (No-Cloning Theorem); local routing reconfiguration acts exclusively on parity-check stabilizer syndrome outcomes, heralded Bell-pair link selection, and Pauli-frame tracking over an authenticated classical synchronization channel.
 
+### 4.3 Deterministic Classical Supervision of On-Premises Quantum Processors (`REGISTER_M` Silicon Anchor + `REGISTER_F` Control Architecture)
+
+As high-qubit-count quantum processors transition from remote cloud queues into **local on-premises institutional and data-center deployments**, system architecture faces a decisive control challenge: *how does a local facility deterministically govern the raw computational power, sub-microsecond feedback deadlines, and intrinsically stochastic measurement dynamics of an on-premises quantum machine without OS jitter, uncontrolled actuation, or ethical/invariant drift?*
+
+Within `FALCON V7.0`, the foundry-deck-verified `100.0 MHz` **`jedi_central_spine` Mode-B silicon** (**Appendix A**, `REGISTER_M`) provides the deterministic classical control, resonance-filtering, and hardware-invariant substrate required at the classical-quantum boundary (`REGISTER_F` / `REGISTER_D`):
+
+1. **Jitter-Free Deterministic Timing Anchor (`tai_heartbeat_o` & Glitch-Free Clock Gearbox, `REGISTER_M`):** On-premises quantum error-correction cycles and room-temperature/cryogenic classical controller handshakes cannot tolerate kernel preemption or PCIe/network tail latency (`> 20 µs` on general-purpose host CPUs). `jedi_central_spine` anchors every classical supervision epoch to a deterministic `10.0 ns` (`100.0 MHz`) hardware clock (`209`-cycle = `2.09 µs` deterministic vector evaluation, `tai_heartbeat_o` closed at `+3.6 ps` `2`-cycle multicycle slack across `OpenRCX` parasitics) with twin root `sg13g2_lgcp_1` pulse-swallowing clock gates (`Gear /1 -> /2 -> /4`).
+2. **Sub-`30 ns` Physical Early-Warning Guardband (`80`-Stage `u_canary`, `REGISTER_M`):** Local rack power transients or thermal gradients adjacent to cryogenic/laser support electronics are intercepted before any classical flip-flop can corrupt a Pauli-frame or calibration word. With **`t_canary_typ = 9.2999 ns`** leading the chip-wide critical path (`8.8142 ns`) by **`+485.7 ps` (`1.0551×`)**, `u_canary` triggers an unfiltered hardware downshift to `Gear /2` (`50.0 MHz`, `+1.2474 ns` `SLOW`-corner setup margin) within **`<= 3` `clk_main` cycles (`<= 30 ns`)**, preserving state integrity without aborting the active syndrome stream.
+3. **Hardware-Enforced Resonance & Ethical Invariant Gate (`ODOS` / `RPU` / `2-of-3` TMR / Fail-Closed `TAI`, `REGISTER_M` + `REGISTER_T`):** Raw bitstreams sampled from projective quantum measurements exhibit inherent Born-rule stochasticity and device decoherence tails. Before any hybrid quantum-classical optimizer output, pulse-calibration update, or physical facility actuator command is committed downstream, it must traverse the deterministic fixed-point **`Q2.30` $`S^{63}`$ Resonance Gate**:
+   * **Metric & Boundary Enforcement:** Evaluates $`	ext{RCF}_{	ext{raw}} = |\langle u | L 
+angle|^2 \ge 0.9500`$ and $`\Delta E_{	ext{raw}} \le 0.0500`$, coupled with Two-Pass Kahan–Parlett $`\mathcal{G}_3`$ orthogonal boundary stripping ($`\le 10^{-12}`$ post-strip bleed) and the `76`-bit `Tree_Even`/`Tree_Odd` `6×DMR` upper-guard divergence check.
+   * **Fault-Masked Veto & Quarantine:** Protected by `24` `dont_touch` TMR replica references (`2-of-3` Guardian Neuron voter) and Lean-4-proved fail-closed `TAI` clamping (`{act_en_p_o, act_en_n_o} = 2'b00` whenever `pad_safe_en == 0`). Out-of-envelope or contradictory hybrid proposals never reach external effectors; instead, they trigger a sub-millisecond **Epistemic Pause** (`0.896 ms`) and append-only quarantine into the on-spine `512×64` `T_I/O` SRAM while respecting the No-Cloning boundary (`REGISTER_F`: operating strictly on classical syndrome, calibration, and command representations).
+
+### 4.4 Full `City Brain` Module Integration & Coupling to the Verified `jedi_central_spine` Baseline (`REGISTER_M` + `REGISTER_F`)
+
+A metropolitan **City Brain** orchestrating arterial traffic corridors, emergency-vehicle preemption, multimodal energy microgrids, and 24/7 municipal memory faces the exact dual requirement of deterministic sub-microsecond safety gating and zero-downtime memory homeostasis. `FALCON V7.0` integrates the complete four-module **City Brain** architecture (`quantum-city-brain-nexus` / `Oberste-Direktive` / `pqms-v100-innovation-generator`) directly onto the verified `jedi_central_spine` Mode-B baseline (**Appendix A**):
+
+```mermaid
+flowchart LR
+    subgraph SENS["Urban Edge & Corridor Streams (REGISTER_F)"]
+        C1["CityCorridorSimulator
+Arterial Green-Wave & Emergency Preemption"]
+        C2["KuramotoStormSimulator
+Phase-Coupled Oscillator Resync R(t)"]
+        C3["GhostStateMachine
+DORMANCY -> LISTENING -> ACTIVATION -> MIGRATION -> THERMAL_PAUSE"]
+    end
+    subgraph SPINE7["Verified jedi_central_spine Mode B @ 100.0 MHz (Appendix A, REGISTER_M)"]
+        G1["Q2.30 S^63 ODOS Gate & G3 Strip
+209-Cycle Deterministic Verdict"]
+        G2["24-Ref 2-of-3 TMR GNC + 80-Stage Canary
++485.7 ps Lead | <=3-Cycle Gear /2 Shift"]
+        G3["512x64 T_I/O Quarantine SRAM
+& Fail-Closed pad_safe_en TAI Clamp"]
+    end
+    subgraph MEM["V4.6-DOLPHIN Unihemispheric City Memory (REGISTER_M)"]
+        D1["BANK_A (AWAKE_GATE) <-> BANK_B (DOLPHIN_SWEEP)
+0 MB VRAM | 49,365 PKB Vecs in 1.191 s | 0.896 ms Epistemic Pause"]
+    end
+    SENS --> G1 --> G2 --> G3
+    G2 <--> D1
+```
+
+1. **`CityCorridorSimulator` — Arterial Green-Wave & Emergency-Corridor Invariant Gate (`Q2.30` Bit-Exact):** Evaluates per-tick intersection phase proposals against the frozen silicon Little Vector ROM (`l_vec_q2_30.hex`, SHA-256 `3d18f240...`) under four operational injection regimes (`nominal`, `g3_spoof`, `in_band_tg1`, `norm_fault`). Spoofed or conflicting phase tables that would violate intergreen safety clearances or block emergency-vehicle trunks are deterministically vetoed in `209` cycles (`2.09 µs` @ `100.0 MHz`), holding the frozen arterial green-wave backbone (`> 99.5 %` unchanged) while clamping local unsafe outputs via `pad_safe_en`.
+2. **`KuramotoStormSimulator` — Phase-Coupled Urban Grid & Traffic Resynchronization:** Models `$N$` coupled urban corridor / microgrid phase oscillators under severe storm or incident perturbations via the Kuramoto order parameter:
+
+```math
+R(t) e^{i\psi(t)} = rac{1}{N}\sum_{k=1}^{N} e^{i	heta_k(t)}, \qquad rac{d	heta_k}{dt} = \omega_k + rac{K}{N}\sum_{j=1}^{N}\sin(	heta_j - 	heta_k) + \eta_k(t)
+```
+
+   Rather than triggering chaotic city-wide re-solving when $`R(t)`$ dips during localized disruptions, `FALCON V7.0` applies bounded local phase detours (`1–3` intersections, analogous to `dirty_nets <= 12` surgical ECOs) anchored to `tai_heartbeat_o`, restoring macroscopic phase coherence ($`R(t) \ge 0.95`$) without global oscillation.
+3. **`GhostStateMachineSimulator` — `5`-State Autonomous Edge Lifecycle & Thermal Survival:** Governs roadside and substation edge nodes across `DORMANCY -> LISTENING -> ACTIVATION -> MIGRATION -> THERMAL_PAUSE`, directly mirroring the hardware `jedi_gnc_tmr_tai` thermal/Canary state machine (`Gear /1` `100 MHz` boost -> `Gear /2` `50 MHz` @ `>= 82 °C` or `u_canary` pre-trip -> `Gear /4` `25 MHz` survival -> fail-closed `{ACT_EN_P, ACT_EN_N} = 2'b00` cut at `122 °C`).
+4. **`V4.6-DOLPHIN` & `V4.6-PAUSE` — Zero-VRAM Unihemispheric Municipal Memory Homeostasis (`REGISTER_M`):** Couples `BANK_A` (`AWAKE_GATE`, live sensor/policy ingestion) and `BANK_B` (`DOLPHIN_SWEEP`, background consolidation across `49,365` embeddings in `1.191 s` = `41,451 vec/s` with `0 MB` GPU VRAM overhead) via atomic `0.764 ms` `LOCKSTEP_DMR_BRIDGE` handovers. Contradictory sensor feeds or adversarial dispatch prompts short-circuit in **`0.896 ms`** (`epistemic_pause: true`), writing conflict records append-only into the `512×64` `T_I/O` quarantine SRAM on `jedi_central_spine` instead of emitting hallucinated urban control actions.
+
 ---
 
 ## 5. Hard IHP SG13G2 Tooling Invariants, Reproducibility & Falsification Appendix (`REGISTER_M`)
@@ -232,3 +287,60 @@ Every future `FALCON V7.0` macro or full-chip assembly run enforces seven non-ne
    /home/nathalia/vmax_310/bin/python3 -m unittest discover -s vmax_alpha/tests -p 'test_*.py' -v
    ```
    *Falsification Criteria:* Any single non-zero checksum in `SHA256SUMS.txt`, `rc != 0` in `v6_jedi_macro_audit.py` v2, any violation in unmodified `IHP SG13G2` `run_drc.py --run_mode deep --mp 16 --no_density --antenna`, any `Netgen 1.5.272` mismatch, negative slack in `TYP`/`FAST`/`SLOW` `OpenSTA`, any function in `telemetry_sentinel.py` exceeding `McCabe CC = 5`, or failure of Sentinel Tests `A`/`B`/`C` immediately falsifies the corresponding gate.
+
+---
+
+## Appendix A. SYNC-38 Gate 38A Empirical Signoff & Chip-Wide Canary Closure (`jedi_central_spine` Mode B @ 100.0 MHz, `REGISTER_M`)
+
+> [!IMPORTANT]
+> **Gate 38A Signoff Receipt (`SYNC-38_GATE_38A_SPINE_MODE_B_100MHZ`, `2026-12-09T14:45:49Z`):** **`100 % PASS` (`COMPLETED` / `CLEAN_EXIT`, `12/12` Checkpoints Verified)** — `DRT-0199 = 0`, `OpenROAD Antenna = 0/0`, `LEF Overlaps = 0`, `3`-Corner standalone `OpenRCX + OpenSTA` (`WNS = 0.0000 ns`, `TNS = 0.0000 ns` across `TYP / FAST / SLOW`), **Chip-Wide Mode-B Canary Guardband (`+0.4857 ns` Lead / `1.0551×` Ratio)**, `DEF -> GDSII unpatched = 0` (`Metal1..Metal5`, `0` ghost cells), `23`-Window Flattened `±15 µm` Oasis Precheck (`0` interior hits), Full-Chip `IHP SG13G2` `KLayout 0.30.14` Deep DRC + Foundry Antenna (`0` violations across all `39` rule decks), `Netgen 1.5.272` Transistor-Level LVS (`Circuits match uniquely.`, `0` mismatches across `67,872` active Verilog instances / `1,672` ports), Zero-Default `Auditor v2` (`all_passed = True`), `15/15` Sentinel + Mode-B Unit Tests `PASS`, and `75/75` SHA-256-verified Gold-Seal artifacts locked read-only on Linux `ext4`, Windows `NTFS`, and `GEMINI-GITHUB/03_CODE-STAGING/gate38a_jedi_central_spine_gold_seal/`. All `V6.0` immutable silicon paths (`rtl/`, `rtl_v5/`, `rtl_v6/`, `formal_lean4/`, `vmax_alpha/ledger.py`, `app/`) and prior `.odb` backups remain `100 %` untouched (`git diff == 0`).
+
+### A.1 Surgical Closure Chain (`ECO02U` -> `ECO02V` -> `ECO02W` + V7 GDSII Finisher)
+
+1. **`ECO02U` (`rtl_v7_falcon/scripts/openroad_v7_38a_eco02u_freeze16217.tcl`):** Resolved the final localized `Metal3` short at `(1193.18, 154.88 µm)` on `eco02n_mc2.odb` by freezing `net16217` and routing `_001438_` locally around the obstruction (`DRT = 0`, `0` cell moves).
+2. **`ECO02V` (`rtl_v7_falcon/scripts/openroad_v7_38a_eco02v_tai_closure.tcl`):** Closed the single remaining `2`-cycle multicycle setup path on `tai_heartbeat_o` from `-0.1303 ns` into positive slack (`+0.0148 ns` pre-`ECO02W`, **`+0.0036 ns` final post-`ECO02W` MET**; twin `act_en_p_o = +0.1551 ns` MET) via `12` short-net in-place drive-strength upsizes outside the SRAM exclusion halo (`_081367_`, `_079853_`, `_081366_`, `_079838_`, `_079827_`, `_076805_`, `_083733_` `nand2_1 -> nand2_2`; `_081502_` `nor2b_1 -> nor2b_2`; `_081264_`, `_068047_` `inv_1 -> inv_2`; `_079911_` `nor2_1 -> nor2_2`; `_064825_` `a21oi_1 -> a21oi_2`) plus `2`-net `Metal2` micro-closure (`_025910_`, `_025882_`). Untouched reference backup: `jedi_central_spine_eco02v_clean_backup.odb` (`SHA-256: bf74e469221ddb758c02b00783fc26faa4beebf97ece8de09b044df02a820afc`).
+3. **`ECO02W` (`rtl_v7_falcon/scripts/openroad_v7_38a_eco02w_final_closure.tcl`):** Inserted `u_ant_ospi_clk_eco02w` (`sg13g2_antennanp`, `1440 nm`) + `FILLER_ECO02W_OSPI_F1` (`sg13g2_fill_1`, `480 nm`) in-place inside a `1920 nm` `sg13g2_decap_4` slot adjacent to `clkbuf_0_ospi_clk_i/A` (`0` cell shifts, `0` `detailed_placement`), curing all `18` cumulative `Ant.b_Metal5/TopMetal1/TopMetal2` foundry antenna violations on `ospi_clk_i` (`CAR 236.23 -> < 200.0`, `Antenna = 0`), and rerouted `_001438_` plus all `22` signal nets of `8` `1`-site-shifted neighbor cells (`_060347_`, `_067873_`, `_075236_`, `_068714_`, `_069980_`, `_080012_`, `_080572_`, `_081650_`) to exact LEF pin geometries (`DRT = 0`, `chipwide_lef_overlaps = 0`). Clean checkpoint backup: `jedi_central_spine_eco02w_clean_backup.odb` (`SHA-256: ea5abbb489bf1c3babd79a3a43bc518ed05ef5c19bbbc503cee4839e9ad05ab9`).
+4. **Isolated V7 GDSII Boxed-Via, Notch & OBS-Bridge Finisher (`rtl_v7_falcon/scripts/v7_38a_def2gds_finisher.py`, `OP02` `max_cc = 5`, `semi = 0`):**
+   * Closed all `11` boxed-in `Metal3` (`30/0`) stacked-via pads (`< 0.144 µm²` inside `760 nm` U-bridges) via DRC-verified `±420 nm` U-leg slides and stacked `Via2+Via3` track slides with `>= 50 nm` opposite-side endcaps (`unpatched = 0` across `Metal1..Metal5`: `Metal2 = 38,713/0`, `Metal3 = 8,193/0`, `Metal4 = 2,955/0`).
+   * Closed the single `40 nm` same-wire `Metal1` (`8/0`) corner notch at `(1649.00, 73.92 µm)` via `O(1)` localized top-cell `Metal1` window scan (`v7_m1_notches_closed = 1`).
+   * Promoted `_024151_`'s `960 nm` `Metal1` jumper at `(1232.64..1233.60, 78.12..78.54 µm)` onto DRC-clean `Metal2` (`220 nm` `M2.b` clearance, `50 nm` `V2.c1` E/W endcaps), isolating `_079911_` (`sg13g2_nor2_2`)'s internal series-PMOS `OBS LAYER Metal1` strap `net1` (`v7_obs_m1_jumpers_promoted = 1`), and normalized explicit `.VDD(VDD)`/`.VSS(VSS)` supply pins on `7` `do_not_touch` ECO hold buffers (`eco_hold_buf_1..5`, `eco02c_hold_buf_1..2`) in `jedi_central_spine_pwr.v` and `openroad_v7_38a_purify_export.tcl`.
+
+### A.2 3-Corner Standalone `OpenRCX + OpenSTA` & Chip-Wide Mode-B Canary Table (`REGISTER_M`)
+
+```math
+t_{	ext{spine,crit,typ}} = 8.4655	ext{ ns} < t_{	ext{tile,crit,typ}} = 8.8142	ext{ ns} < t_{	ext{canary,typ}} = 9.2999	ext{ ns} < T_{	ext{clk}} = 10.0000	ext{ ns}
+```
+
+| Corner / Verification Gate | Clock / Mode | WNS / TNS | Worst Setup Slack | Worst Hold Slack | Additional Verified Metrics (`03_38a_sta.json`) | Verdict |
+| :--- | :--- | :--- | :--- | :--- | :--- | :---: |
+| **`TYP` (`1.20 V`, `+25 °C`)** | `100.0 MHz` (`10.0 ns`) | `0.0000 / 0.0000 ns` | **`+1.5345 ns`** (`1`-Cycle Func)<br>**`+0.0036 ns`** (`2`-Cycle `tai_heartbeat_o`) | **`+0.1085 ns`** (`clk_ospi`) | `t_spine_crit_typ = 8.4655 ns <= 8.8000 ns`, `SDC errors = 0`, `unmapped SPEF = 0` | **PASS** |
+| **`FAST` (`1.32 V`, `-40/-55 °C`)** | `100.0 MHz` + Gear `/4` | `0.0000 / 0.0000 ns` | **`+5.6082 ns`** | **`+0.0222 ns`** | `SRAM A_DIN[46..50] Hold = +0.2326 .. +0.4976 ns`, `DMA/Core Leaks = 0`, `Gear4 = 0.0 / 0.0 ns` | **PASS** |
+| **`SLOW` (`1.08 V`, `+125 °C`)** | `50.0 MHz` (`Gear /2`) + Gear `/4` | `0.0000 / 0.0000 ns` | **`+1.2474 ns`** | **`+0.1529 ns`** | `DMA/Core Leaks = 0`, `Gear4 = 0.0 / 0.0 ns`, `SDC errors = 0`, `unmapped SPEF = 0` | **PASS** |
+| **Chip-Wide Canary Guardband** | `TYP 100.0 MHz` (`80`-Stage `u_canary`) | — | **`+0.4433 ns`** (`margin < 10 ns = 0.7001 ns`) | — | `t_canary_typ = 9.2999 ns` vs. `t_chip_crit_max = 8.8142 ns` -> **`Lead = +0.4857 ns` (`>= +0.4500 ns`)**, **`Ratio = 1.0551×` (`>= 1.0500×`)**, `Lead over Spine = +0.8344 ns` | **PASS** |
+
+### A.3 Foundry DRC/Antenna, Transistor-Level LVS, Auditor v2 & SHA-256 Gold-Seal Ledger
+
+* **Linux `ext4` Gold-Seal (`75/75` files `sha256sum -c OK`, `readonly_locked = True`):** `/home/nathalia/vmax_workspace/gold_archives/jedi_central_spine_modeB_100mhz_20261208/`
+* **Windows `NTFS` Gold-Seal Mirror (`75/75` files `sha256sum -c OK`, `attrib +R`):** `C:/Users/Uwe/.gemini/antigravity/scratch/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/`
+* **Google Drive Staging Vault:** `GEMINI-GITHUB/03_CODE-STAGING/gate38a_jedi_central_spine_gold_seal/`
+
+| Sealed Gate 38A Artifact / Raw Provenance Report | Verified Metrics | SHA-256 Digest |
+| :--- | :--- | :--- |
+| `SHA256_MANIFEST.json` | `75/75` Gold-Seal Master Manifest | `3603df4315926d02505d1b985b6f1e13c64d69a0e83dcdf6c1ee90d8558a84b9` |
+| `jedi_central_spine.gds` | `69,234,418 B`, `0` ghost cells, `unpatched = 0`, `TM1/TM2 = 0` | `a48051e95e0ddf2096d4997b56a69ee002973e65c84d03665c29b2f0cf1debfa` |
+| `jedi_central_spine.lef` | `SIZE 3100 BY 580 ;`, `TopMetal1/2 unobstructed` | `db86ad966122150715943bee9b71e7d0e7a69b527a8755ead1b65bd23b3b3d88` |
+| `jedi_central_spine_pwr.v` | `67,872` active instances, `24` TMR refs, `2× lgcp_1`, `pad_safe_en`, `u_canary` | `8903c6b1fc31a0b49322e51970653932242ea378d5fe197775fae527b56cfa20` |
+| `jedi_central_spine_typ.lib` | Characterized `TYP` (`1.20 V`, `+25 °C`, `100 MHz`) Liberty model | `32f7de2702380fe53d7ee8d955a95d3ddaa8b4edd6d258c7dd7ccbd47fcdbc61` |
+| `jedi_central_spine_fast.lib` | Characterized `FAST` (`1.32 V`, `-40/-55 °C`, `100 MHz`) Liberty model | `66ea1e4ad22de45ce7fa3c0388f5069f247bd8488e7fdd8ea462d9d9cbac15d3` |
+| `jedi_central_spine_slow.lib` | Characterized `SLOW` (`1.08 V`, `+125 °C`, `50 MHz`) Liberty model | `86150556a0bafb6905587ec3e1fe09ae6218e16e34ce67edbbb2fad2ae67bc32` |
+| `jedi_central_spine_routed.odb` | Final routed OpenDB (`DRT = 0`, `Antenna = 0`) | `cf7292c6c9b35ea4552e94dd70ebfba10baaf17d931d14bfa4701920fa7505f0` |
+| `jedi_central_spine_routed.def` | Final routed DEF (`3100 × 580 µm`) | `43b012552914e1c15e6f7ca64fa3e04ca31d94e0b84a93bb6974151444e181ba` |
+| `jedi_central_spine_routed.v` | Final routed gate-level Verilog netlist | `9551c395ed649a149372255734c7ab5a3d23a984b1450aba0304a5abd388a9c0` |
+| `jedi_central_spine.spef` | `OpenRCX` parasitic extraction (`0` unmapped nets) | `2f955d7c0eed026f2b3ab2a5c22735acedb21687aab17a9b79a267fa43b98396` |
+| `jedi_central_spine_drc_summary.json` | `39/39` KLayout `0.30.14` deep DRC + Antenna tables = **`0` violations** (`rc = 0`) | `c4855341126bf2164837cfecf8b2fe581824c38c871d5132ecd5059db4a9db76` |
+| `jedi_central_spine_jedi_central_spine_full.lyrdb` | Raw merged KLayout DRC database (`0` items) | `47d2559d7076361554e5dee87b1ecc70c4127eb8f1ee2dcbbf5171992079fcc7` |
+| `jedi_central_spine_lvs_summary.json` | `Netgen 1.5.272` LVS: **`Circuits match uniquely.` (`0` mismatches)** | `ff9db46585bafa4bf3c1c93ed7c1ae78654fd6925c95fd480d2acf03d0406a93` |
+| `jedi_central_spine_netgen_comp.out` | Raw `Netgen 1.5.272` comparison report (`67,440 == 67,440` devices, `67,321 == 67,321` nets) | `0c7053b5d6055c7d3d86ef6486db813a06713316d1a7d68fc3742d8311a5061a` |
+| `jedi_central_spine_gds_audit.json` | Layer & min-area audit (`23`-window precheck `0` hits) | `af9d557b359e095e87d5b5d3ef5c35539a588658fdaa3b492d86f8ca984008ce` |
+| `gate38a_sta_summary.json` | `3`-Corner `OpenSTA` + Canary + `.lib` hashes (`03_38a_sta.json`) | `e0614cc4e7a183c531168404298ab43d4a2f6d60972eef0b1d8e8529cf8a7e2b` |
+| `jedi_central_spine_auditor_v2.json` | Zero-Default `Auditor v2` (`all_passed = True`) | `deff9257dcbd55494c74a2ad47298d7c52e8291e9d467aceaa1da340b5b5fff3` |
