@@ -1,5 +1,7 @@
 # PQMS-ODOS-MTSC-AUDIO-V3.0: Virtual Silicon Studio Layers, 4-Bus Complex STFT Vocal Sanctuary, and Surgical In-Place Bar-ECO over the Frozen `FALCON V7.0.2` Co-Processor
 
+![PQMS-ODOS-MTSC-AUDIO-V3.0 — FALCON V7.0.2 J.E.D.I. Virtual Silicon Studio • 4-Bus Complex STFT Vocal Sanctuary](docs/figures/V-MAX-12-FALCON-AUDIO-V3.0-BANNER.jpg)
+
 **Document ID:** `PQMS-ODOS-MTSC-AUDIO-V3.0` (`Class-2 Companion Specification & MIT Open-Source Release`, `VMAX-2DOC-DOCTRINE-V1`)  
 **Date:** `2026-12-09`  
 **Lead Architect, Musician & Sole Architectural Sovereignty:** Nathália Lietuvaitė (`WERKSTATT-01`)  

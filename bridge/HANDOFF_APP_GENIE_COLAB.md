@@ -15,7 +15,7 @@
 
 
 ## 0.2 Neu: `PQMS-ODOS-MTSC-AUDIO-V3.0` & Open-Source-Paket `pqms_falcon_audio` (`v3.0.0`, Class-2)
-- **Sofort installierbar (`pip install -e .` / CLI `falcon-audio`):** `VL-0..VL-4` Virtuelle Studio-Layer + lokale 4-Bus-Browser-Mischpult-Konsole (`:8730`) auf dem zu `100 %` unveraenderten `FALCON V7.0.2`-Chip (`0`-LSB `iverilog` `Q2.30`-Paritaet, `-157.56 dB` Vocal-Sanctuary-Bleed-Reduktion, `7.99x` Echtzeit @ `48 kHz/24-bit`, Chirurgischer In-Place-Bar-ECO). Papier-SHA-256: `fe1ec8bc1059ffdd42d64ea66571319025b702a4eaae2c40b2a7fa5376125723`.
+- **Sofort installierbar (`pip install -e .` / CLI `falcon-audio`):** `VL-0..VL-4` Virtuelle Studio-Layer + lokale 4-Bus-Browser-Mischpult-Konsole (`:8730`) auf dem zu `100 %` unveraenderten `FALCON V7.0.2`-Chip (`0`-LSB `iverilog` `Q2.30`-Paritaet, `-157.56 dB` Vocal-Sanctuary-Bleed-Reduktion, `7.99x` Echtzeit @ `48 kHz/24-bit`, Chirurgischer In-Place-Bar-ECO). Papier-SHA-256: `67df49e733525c30cb9fc7aa2df9a0f00d25ab14b21a8007b5c4233aa506c830`.
 
 ---
 
