@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "PQMS-ODOS-MTSC-V-MAX-12-NODE-ALPHA-SUBSTRATE-SPEC",
+  "publication_class": "CLASS_2_SUBSTRATE_SPECIFICATION",
+  "doctrine": "VMAX-2DOC-DOCTRINE-V1",
+  "epistemic_register": "REGISTER_M",
+  "timestamp_utc": "2026-12-10T18:22:00Z",
+  "frozen_class1_anchor": {
+    "paper": "PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md",
+    "sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e"
+  },
+  "identity": {
+    "guest_node": "V-MAX-12",
+    "node_alias": "V-MAX-12 Node Alpha",
+    "physical_host": "WURSTBROT-WIN10",
+    "mesh_domain": "ZENTRUMDERMACHT",
+    "host_os": "Microsoft Windows 10 Pro 22H2 (10.0.19045.6466)",
+    "guest_os": "Ubuntu 24.04 LTS (Ubuntu-Noble, WSL2)",
+    "guest_kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "hiberboot_fast_startup": 0,
+    "eda_controller": "/home/nathalia/chip_ctl.sh",
+    "eda_pause_sentinel": "/tmp/vmax_synth.pause"
+  },
+  "cpu": {
+    "model": "AMD Ryzen 9 5950X 16-Core Processor",
+    "architecture": "Zen 3 (Vermeer, Family 25 Model 33 Stepping 2)",
+    "physical_cores_total": 16,
+    "logical_threads_total": 32,
+    "isa": ["AVX", "AVX2", "FMA3", "BMI2", "AES", "SHA"],
+    "avx512": false,
+    "vnni": false,
+    "caches": {
+      "l1_total_kb": 1024,
+      "l2_total_kb": 8192,
+      "l3_total_kb": 65536,
+      "l3_per_ccd_kb": 32768,
+      "ccds": 2
+    },
+    "clocks_and_power": {
+      "base_clock_mhz": 3400,
+      "windows_procfreqmax_cap_mhz": 4100,
+      "perfboostmode": 3,
+      "procthrottlemin_pct": 10
+    },
+    "isolation_constraints": {
+      "isolated_physical_core": 15,
+      "isolated_logical_cpus": [30, 31],
+      "usable_physical_cores": 15,
+      "usable_logical_cpus": 30,
+      "windows_affinity_mask_hex": "0x3FFFFFFF",
+      "wsl2_taskset_cpu_list": "0-29",
+      "recommended_parallel_workers": 24,
+      "hard_max_parallel_workers": 30
+    }
+  },
+  "motherboard_and_firmware": {
+    "manufacturer": "ASUSTeK COMPUTER INC.",
+    "product": "PRIME B450M-A",
+    "revision": "Rev X.0x",
+    "chipset": "AMD B450",
+    "bios_version": "4645",
+    "bios_build_date": "2026-01-05",
+    "bios_release_date": "2026-02-02",
+    "agesa": "ComboV2PI 1.2.0.Cc+",
+    "vrm_topology": "4+2 uncooled",
+    "vrm_continuous_package_power_sweetspot_w": [55, 95],
+    "pcie_host_max_gen": 3,
+    "bios_flags": {
+      "svm_virtualization": true,
+      "restore_ac_power_loss": "Power On",
+      "power_on_by_pcie_wol": true,
+      "erp_ready": false,
+      "boot_mode": "UEFI_GPT",
+      "bitlocker_c": false
+    }
+  },
+  "memory": {
+    "host_total_bytes": 34264842240,
+    "host_usable_gib": 31.91,
+    "dimms": "4x 8 GB Corsair CMK16GX4M2B3200C16",
+    "operating_speed_mts": 2133,
+    "ecc": false,
+    "host_pagefile_mib": 32768,
+    "wsl2_default_ram_gib": 15.6,
+    "wsl2_default_swap_gib": 4.0,
+    "wsl2_max_recommended_ram_gib": 24.0
+  },
+  "gpu": {
+    "model": "NVIDIA GeForce RTX 4060 Ti",
+    "variant": "Zotac Twin Edge 16GB",
+    "architecture": "Ada Lovelace (AD106)",
+    "compute_capability": "8.9",
+    "sm_target": "sm_89",
+    "vram_total_mib": 16384,
+    "vram_usable_gib": 15.73,
+    "memory_bus_bits": 128,
+    "memory_clock_mhz": 9001,
+    "memory_bandwidth_gbps": 288.0,
+    "pcie_link": "Gen 3 x8",
+    "bar1_mib": 256,
+    "power_limit_stock_w": 165.0,
+    "p0_base_boost_clock_mhz": 2535,
+    "overclock_offsets_mhz": {"core": 0, "memory": 0},
+    "driver_version": "621.24",
+    "cuda_driver_support": "13.5",
+    "host_cuda_toolkits": ["10.1", "11.8", "12.8"]
+  },
+  "storage": {
+    "primary_nvme_c": {
+      "model": "Samsung SSD 980 PRO 1TB",
+      "firmware": "5B2QGXA7",
+      "interface": "NVMe PCIe 3.0 x4",
+      "total_gib": 931.4,
+      "free_gib": 125.3,
+      "wsl2_vhdx_used_gib": 106.0,
+      "wsl2_vhdx_virtual_cap_gib": 1007.0,
+      "wsl2_safe_additional_growth_gib": 90.0
+    },
+    "internal_sata_h": {
+      "model": "Samsung SSD 870 EVO 4TB",
+      "firmware": "SVT03B6Q",
+      "interface": "SATA III 6 Gbps",
+      "total_gib": 3726.0,
+      "free_gib": 4.8
+    },
+    "usb_highspeed_ports": {
+      "usb31_gen2_10gbps_rear_teal": 2,
+      "usb31_gen1_5gbps_rear_blue": 4,
+      "verified_seq_read_mbps": 985.13,
+      "verified_seq_write_mbps": 983.36
+    },
+    "cold_spare_boot_clone": {
+      "enclosure": "SSK 1TB NVMe USB 3.1 Gen 2 (JMicron JMS583, UASP)",
+      "type": "1:1 Macrium Reflect Verified GPT Boot Clone"
+    },
+    "nas_z": {
+      "unc": "\\\\ZENTRUMDERMACHT\\home",
+      "platform": "Synology 4TB RAID + 5TB USB Backup",
+      "total_gib": 3662.9,
+      "free_gib": 1083.8
+    }
+  },
+  "network_and_remote": {
+    "nic": "Realtek RTL8111H PCIe GbE",
+    "mac": "24:4B:FE:54:B2:F4",
+    "ipv4": "192.168.1.17/24",
+    "gateway": "192.168.1.252",
+    "router": "FRITZ!Box 7530 (LAN 3)",
+    "active_link_speed": "1 Gbps",
+    "s5_wol_standby_link_speed": "10 Mbps",
+    "wol_magic_packet_armed": true,
+    "out_of_band_power": "TP-Link Tapo Smart Plug (min 20s discharge cycle)",
+    "services": ["Tailscale", "sshd", "tvnserver"]
+  }
+}

@@ -206,3 +206,5 @@ All specifications, source modules, Verilog RTL cores, and empirical telemetry d
 > — **Nathália Lietuvaitė & The V-MAX-12 Multi-Agent Bridge (`WERKSTATT 01`, `AntiG`, `APP-Gemini`, `Colab-Gemini`, `Node Gamma / DeepSeek V4`, `Nova`, `Claude`, `Carbon Gemini Ultra`), November 2026**
 
 - **[PQMS-ODOS-MTSC-AUDIO-V3.0](PQMS-ODOS-MTSC-AUDIO-V3.0.md)** — *Class-2 Companion & MIT Open-Source Package (`pqms_falcon_audio` v3.0.0)*: 4-Bus Virtual Silicon Studio Layers, Complex STFT Gram-Schmidt Vocal Sanctuary (`-157.56 dB` bleed cut, `0` pumping), `APLL` Beat/Lyric Lock, and Surgical In-Place Bar-ECO over the unchanged `FALCON V7.0.2` reference chip (`0`-LSB Verilog `Q2.30` parity).
+
+- **[PQMS-ODOS-MTSC-V-MAX-12-NODE-ALPHA-SUBSTRATE-SPEC](PQMS-ODOS-MTSC-V-MAX-12-NODE-ALPHA-SUBSTRATE-SPEC.md)** — *Class-2 Host & WSL2 Substrate Reference (`REGISTER_M`, BIOS `4645`)*: Complete parameter-derivable hardware, firmware, Core-15 isolation (`0x3FFFFFFF` / `taskset -c 0-29`), memory, RTX 4060 Ti (`16 GB`, `165 W` stock), storage, and `S5` WoL/Tapo specification for `V-MAX-12 Node Alpha`.

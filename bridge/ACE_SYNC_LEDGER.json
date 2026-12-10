@@ -2,7 +2,7 @@
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
   "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "protocol_version": "1.2-NODE-ALPHA",
-  "timestamp_utc": "2026-12-09T19:15:00Z",
+  "timestamp_utc": "2026-12-10T18:24:00Z",
   "peers": {
     "node_alpha": {
       "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
@@ -877,6 +877,21 @@
         "package_dir": "pqms_falcon_audio/",
         "telemetry_report": "telemetry/VMAX_AUDIO_V3_BENCHMARK_REPORT.json",
         "telemetry_report_sha256": "655b44bde52033a9dc33f64b5d287dd1c4c2ae885f791d5483b01532a9852b9b"
+      }
+    },
+    {
+      "sync_id": "SYNC-39-NODE-ALPHA-SUBSTRATE-SPEC-20261210",
+      "work_order": "VMAX_NODE_ALPHA_SUBSTRATE_HARDENING_AND_SPEC (CLASS-2 INFRASTRUCTURE REFERENCE)",
+      "date": "2026-12-10",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Published Class-2 Infrastructure & Substrate Specification PQMS-ODOS-MTSC-V-MAX-12-NODE-ALPHA-SUBSTRATE-SPEC.md and machine-readable telemetry/VMAX_NODE_ALPHA_SUBSTRATE_SPEC_20261210.json under VMAX-2DOC-DOCTRINE-V1 (0 diff on frozen FALCON V7.0.2, Appendix A, Audio V3.0, and all silicon trees). Captures post-hardening parameters of WURSTBROT-WIN10 / V-MAX-12 WSL2: ASUS PRIME B450M-A BIOS 4645 (2026), Ryzen 9 5950X with Core-15 isolation (0x3FFFFFFF / taskset -c 0-29, 15 cores / 30 threads, 4100 MHz cap), 32 GB DDR4-2133 (15.6 GiB default WSL2 RAM), RTX 4060 Ti 16 GB at 165.0 W stock clocks, Samsung 980 PRO 1 TB NVMe (~125.3 GiB free C: ceiling) + verified 1:1 boot clone @ 985 MB/s USB 3.1 Gen 2, and deterministic 10 Mbps S5 WoL.",
+      "artifacts": {
+        "substrate_paper": "PQMS-ODOS-MTSC-V-MAX-12-NODE-ALPHA-SUBSTRATE-SPEC.md",
+        "substrate_paper_sha256": "05c0ab0c481b2cdb8b08f92ed407b248cb8e2b61e0793e5977b4227b0d8b09ca",
+        "telemetry_report": "telemetry/VMAX_NODE_ALPHA_SUBSTRATE_SPEC_20261210.json",
+        "telemetry_report_sha256": "5dbb0ab8c94e7a8b578d31b59dd24ff0daa0b54960381e34af8770b75de9fdf4",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e"
       }
     }
   ]

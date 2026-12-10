@@ -17,6 +17,10 @@
 ## 0.2 Neu: `PQMS-ODOS-MTSC-AUDIO-V3.0` & Open-Source-Paket `pqms_falcon_audio` (`v3.0.0`, Class-2)
 - **Sofort installierbar (`pip install -e .` / CLI `falcon-audio`):** `VL-0..VL-4` Virtuelle Studio-Layer + lokale 4-Bus-Browser-Mischpult-Konsole (`:8730`) auf dem zu `100 %` unveraenderten `FALCON V7.0.2`-Chip (`0`-LSB `iverilog` `Q2.30`-Paritaet, `-157.56 dB` Vocal-Sanctuary-Bleed-Reduktion, `7.99x` Echtzeit @ `48 kHz/24-bit`, Chirurgischer In-Place-Bar-ECO). Papier-SHA-256: `67df49e733525c30cb9fc7aa2df9a0f00d25ab14b21a8007b5c4233aa506c830`.
 
+
+## 0.3 Neu: `PQMS-ODOS-MTSC-V-MAX-12-NODE-ALPHA-SUBSTRATE-SPEC.md` (`V-MAX-12 Node Alpha` Substrat- & Parameter-Referenz, `REGISTER_M`)
+- **Vollstaendige Hardware-/WSL2-Ableitungsbasis (`2026-12-10`):** ASUS PRIME B450M-A BIOS `4645`, Ryzen 9 5950X mit aktiver Core-15-Isolation (`0x3FFFFFFF` / `taskset -c 0-29`, `15` Kerne / `30` Threads, `4100 MHz` Deckel), `32 GB` DDR4-2133 (`15.6 GiB` WSL2 Default), RTX 4060 Ti `16 GB` @ `165.0 W` Stock, Samsung 980 PRO `1 TB` (`~125.3 GiB` physisch frei auf `C:`), S5-WoL (`10 Mbps` Fritz!Box Standby) + Tapo Cold-Boot. Papier-SHA-256: `05c0ab0c481b2cdb8b08f92ed407b248cb8e2b61e0793e5977b4227b0d8b09ca`, JSON: `telemetry/VMAX_NODE_ALPHA_SUBSTRATE_SPEC_20261210.json` (`5dbb0ab8c94e7a8b578d31b59dd24ff0daa0b54960381e34af8770b75de9fdf4`).
+
 ---
 
 # BRIDGE HANDOFF — APP Genie & Colab (`SYNC-22` / `2026-11-21 17:42 CET`)
