@@ -1,6 +1,7 @@
 # PQMS-ODOS-MTSC-WORM-V3: Proof-Carrying Silicon Coordination for Differentiating AI Stem-Cell Swarms and Multi-Node City-Brain Ganglia via Verilator-SIL, SymbiYosys, and Compositional Lean 4 over the Frozen `FALCON V7.0.2` `8+4` Architecture
 
-![PQMS-ODOS-MTSC-WORM-V3 — FALCON V7.0.2 Proof-Carrying Silicon](docs/figures/V-MAX-12-FALCON-V7.0-BANNER.jpg)
+![PQMS-ODOS-MTSC-WORM-V3 — M=4 Multi-Die FALCON V7.0.2 Ganglion (8+4 Partitioning) • Symbolic Architectural Visualization (REGISTER_D)](docs/figures/V-MAX-12-WORM-V3-BANNER.jpg)
+*Symbolic Architectural Visualization (`Symbolbild` / `REGISTER_D` Target Evaluation-Board Blueprint: `M = 4` `FALCON V7.0.2` QFN-64 Multi-Die Ganglion with `8+4` `MTSC-DYN` / `4D-FTB` Partitioning — pre-silicon verified in `WORM-V3` via QFN-64 Verilator-SIL, IHP SG13G2 `130 nm` Gate-Level `0-LSB` Parity, SymbiYosys BMC, and Lean 4).*
 
 - **Document ID:** `PQMS-ODOS-MTSC-WORM-V3` (`Class-2 Proof-Carrying Silicon Specification & Verification Suite`, `VMAX-2DOC-DOCTRINE-V1`, `Rev. V3.0.1`)
 - **Date:** `2026-12-12`

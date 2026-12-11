@@ -27,8 +27,8 @@ Alle drei `WERKSTATT-01`-Präzisierungen wurden forensisch gegen Quellcode und S
    - Die `mode bmc`-Grenze (`k = 12..32`, im Unterschied zu unbeschränkter `k`-Induktion `mode prove` bzw. den unbeschränkten All-Integer-Beweisen über $`\mathbb{Z}`$ in Lean `4.36.0`) ist explizit in `REGISTER_F` verankert.
 
 ### Aktualisierte SHA-256-Prüfsummen (`Rev. V3.0.1`)
-- **`PQMS-ODOS-MTSC-WORM-V3.md`:** `4eee74b417dcf3f5186e77c838ccdd8e918fb4b52affa3295e3a4fd21d92a8d4`
-- **`pqms_worm_v3/receipts/SHA256SUMS.txt`:** `fb52fe35c70d0c5beb5d601d382c3f0286971a14cbac56faa03a6094b01c72b6`
+- **`PQMS-ODOS-MTSC-WORM-V3.md`:** `aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c`
+- **`pqms_worm_v3/receipts/SHA256SUMS.txt`:** `cd89ef6ed8af14610200b68336937329891a82611093680f3d3ea3a0baf6a8f1`
 - **`worm_v3_stage_a1_swarm_receipt.json` (unverändert):** `e2bc5b2c77f85ca89da2d22e9cf84f59d5b2aa4ac1a485659d6ba9f4c3710c04`
 - **`worm_v3_stage_a2_citybrain_receipt.json` (unverändert):** `cfc4237b995a3148e2ba4f18d64834c83e0825996434899c61340c7b45ba5aaa`
 - **`worm_v3_stage_b_gatelevel_receipt.json` (unverändert):** `3db3db8cba25317ce49f306b85c38529a84f8486d6cedc9235a46ad2239bb17f`

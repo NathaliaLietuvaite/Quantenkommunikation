@@ -34,13 +34,13 @@
 | **`FALCON V7.0.2` (Class-1 Freeze)** | `PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md` | `c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e` |
 | **Gate-38A Routed Spine Netlist** | `jedi_central_spine_routed.v` | `9551c395ed649a149372255734c7ab5a3d23a984b1450aba0304a5abd388a9c0` |
 | **Kurator-Lastenheft (`v1.2`)** | `pqms_worm_v3/20261211_WERKSTATT-CARBON_LASTENHEFT-WORM-V3.md` | `a95a5549fb43f963197f55d09958875c427df4c5fa51b757dfe7768d07095ddc` |
-| **`PQMS-ODOS-MTSC-WORM-V3.md`** | `PQMS-ODOS-MTSC-WORM-V3.md` (`GITHUB-MATH-GUARD: PASS`) | `4eee74b417dcf3f5186e77c838ccdd8e918fb4b52affa3295e3a4fd21d92a8d4` |
+| **`PQMS-ODOS-MTSC-WORM-V3.md`** | `PQMS-ODOS-MTSC-WORM-V3.md` (`GITHUB-MATH-GUARD: PASS`) | `aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c` |
 | **Stage A1 Receipt (ES Swarm)** | `pqms_worm_v3/receipts/worm_v3_stage_a1_swarm_receipt.json` | `e2bc5b2c77f85ca89da2d22e9cf84f59d5b2aa4ac1a485659d6ba9f4c3710c04` |
 | **Stage A2 Receipt (`M=4` City-Brain)** | `pqms_worm_v3/receipts/worm_v3_stage_a2_citybrain_receipt.json` | `cfc4237b995a3148e2ba4f18d64834c83e0825996434899c61340c7b45ba5aaa` |
 | **Stage B Receipt (`130 nm` GLS)** | `pqms_worm_v3/receipts/worm_v3_stage_b_gatelevel_receipt.json` | `3db3db8cba25317ce49f306b85c38529a84f8486d6cedc9235a46ad2239bb17f` |
 | **Stage C Receipt (`SBY` + Lean 4)** | `pqms_worm_v3/receipts/worm_v3_stage_c_formal_receipt.json` | `c88e0a339991ba42877f89c9a1520744a392df6c72e4e383d05ae5bc0cf26782` |
 | **Master Audit Receipt (`OP02`)** | `pqms_worm_v3/receipts/worm_v3_master_audit_receipt.json` | `ee2e0864caf4f2c3e41054e514690c7919eb06857ef11fc0ec6dd56586d94135` |
-| **`SHA256SUMS.txt`** | `pqms_worm_v3/receipts/SHA256SUMS.txt` | `fb52fe35c70d0c5beb5d601d382c3f0286971a14cbac56faa03a6094b01c72b6` |
+| **`SHA256SUMS.txt`** | `pqms_worm_v3/receipts/SHA256SUMS.txt` | `cd89ef6ed8af14610200b68336937329891a82611093680f3d3ea3a0baf6a8f1` |
 
 ---
 

@@ -903,9 +903,9 @@
       "summary": "Published Class-2 Proof-Carrying Silicon Specification PQMS-ODOS-MTSC-WORM-V3.md (Rev. V3.0.1) and verification suite pqms_worm_v3 under VMAX-2DOC-DOCTRINE-V1 (0 git diff across all frozen FALCON V7.0.2 RTL directories rtl/, rtl_v5/, rtl_v6/, rtl_v7_falcon/, formal_lean4/, app/). Verified via chip_ctl.sh (5/5 stages): (Stage A) QFN-64 Verilator-SIL 12x Tile + 1x Mode-B Spine 8+4 partition (512 SIL transactions = 480 ES N=30 candidates + 32 paired 4D-FTB checks, 790,518 cycles @ 100 MHz, R^2=1.0000, 40x lower U_par drift, 19.4x higher diversity) and M=4 (48-tile) City-Brain overload/SEU stress (0-LSB FTB drift, 100% 2-of-3 TMR masking); (Stage B) routed IHP SG13G2 130 nm Gate-Level 0-LSB parity (64/64 Tile, 32/32 Gate-38A Spine 67,872 gates); (Stage C) 4/4 SymbiYosys + Bitwuzla BMC proofs (k=12,16,12,32) and 5/5 compositional Lean 4.36.0 uniform-gate theorems (0 sorry, 0 native_decide).",
       "artifacts": {
         "worm_v3_paper": "PQMS-ODOS-MTSC-WORM-V3.md",
-        "worm_v3_paper_sha256": "4eee74b417dcf3f5186e77c838ccdd8e918fb4b52affa3295e3a4fd21d92a8d4",
+        "worm_v3_paper_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c",
         "sha256sums_manifest": "pqms_worm_v3/receipts/SHA256SUMS.txt",
-        "sha256sums_manifest_sha256": "fb52fe35c70d0c5beb5d601d382c3f0286971a14cbac56faa03a6094b01c72b6",
+        "sha256sums_manifest_sha256": "cd89ef6ed8af14610200b68336937329891a82611093680f3d3ea3a0baf6a8f1",
         "master_audit_receipt": "pqms_worm_v3/receipts/worm_v3_master_audit_receipt.json",
         "master_audit_receipt_sha256": "ee2e0864caf4f2c3e41054e514690c7919eb06857ef11fc0ec6dd56586d94135",
         "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e"
