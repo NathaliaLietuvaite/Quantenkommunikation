@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+lean4/.lake/
+lean4/build/

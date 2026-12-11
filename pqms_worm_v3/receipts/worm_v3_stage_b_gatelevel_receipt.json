@@ -1,0 +1,26 @@
+{
+  "elapsed_s": 130.214,
+  "golden_vectors_n": 32,
+  "passed": true,
+  "routed_spine_sha256": "9551c395ed649a149372255734c7ab5a3d23a984b1450aba0304a5abd388a9c0",
+  "routed_tile_pwr_sha256": "0054af32b1be6b4b92d53292777d721fb339ac23c28e57f8cac6ec593ab0f35c",
+  "spine_gate38a_gatelevel_parity": {
+    "elapsed_s": 105.555,
+    "golden_vectors_0lsb_matched": 32,
+    "golden_vectors_tested": 32,
+    "macro": "jedi_central_spine_routed_gate38a_67872_sg13g2_instances",
+    "max_dot76_lsb_diff": 0,
+    "max_rcf_q30_lsb_diff": 0,
+    "mismatches": [],
+    "passed": true
+  },
+  "stage": "STAGE_B_IHP_SG13G2_GATELEVEL_0LSB_SPOTCHECK",
+  "tile_gatelevel_parity": {
+    "cases_0lsb_matched": 64,
+    "cases_tested": 64,
+    "elapsed_s": 16.904,
+    "macro": "jedi_coherence_tile_sg13g2_gates",
+    "max_lsb_diff": 0,
+    "passed": true
+  }
+}

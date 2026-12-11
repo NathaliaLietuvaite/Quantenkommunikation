@@ -1,0 +1,18 @@
+[tasks]
+bmc
+
+[options]
+bmc: mode bmc
+bmc: depth 32
+
+[engines]
+bmc: smtbmc bitwuzla
+
+[script]
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl_v6/jedi_canary_delay_line.v
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl_v7_falcon/jedi_gnc_tmr_tai.v
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/pqms_worm_v3/sby/formal_canary_failclosed_clamp.v
+prep -top formal_canary_failclosed_clamp
+async2sync
+
+[files]

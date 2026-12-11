@@ -1,0 +1,16 @@
+[tasks]
+bmc
+
+[options]
+bmc: mode bmc
+bmc: depth 12
+
+[engines]
+bmc: smtbmc bitwuzla
+
+[script]
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl_v6/jedi_kagome_reducer_768d.v
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/pqms_worm_v3/sby/formal_upperguard_q230_bounds.v
+prep -top formal_upperguard_q230_bounds
+
+[files]

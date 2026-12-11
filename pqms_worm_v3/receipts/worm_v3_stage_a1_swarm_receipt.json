@@ -1,0 +1,54 @@
+{
+  "arm1_unverified_self_loop": {
+    "arm_id": "ARM_1_UNVERIFIED_SELF_LOOP",
+    "es_pop_size": 30,
+    "falcon_sil_evals": 0,
+    "final_nll_nats": 468.8595,
+    "final_ood_gpa_mae": 4.4231,
+    "final_u_par_basis_drift": 0.1309,
+    "final_u_par_r2": 0.9666,
+    "generations": 16,
+    "initial_nll_nats": 13.6056,
+    "initial_ood_gpa_mae": 4.782
+  },
+  "arm2_physics_es_no_falcon": {
+    "arm_id": "ARM_2_PHYSICS_ES_NO_FALCON",
+    "es_pop_size": 30,
+    "falcon_sil_evals": 0,
+    "final_nll_nats": 14.9794,
+    "final_ood_gpa_mae": 3.8083,
+    "final_pop_orth_diversity": 0.02354,
+    "final_u_par_basis_drift": 0.1397,
+    "final_u_par_r2": 0.941,
+    "generations": 16,
+    "initial_ood_gpa_mae": 4.782
+  },
+  "arm3_worm_v3_es_falcon_sil": {
+    "arm_id": "ARM_3_WORM_V3_ES_FALCON_SIL",
+    "es_pop_size": 30,
+    "falcon_admitted_candidates": 352,
+    "falcon_sil_evals": 512,
+    "falcon_vetoed_candidates": 128,
+    "final_id_gpa_mae": 0.0057,
+    "final_nll_nats": 15.3581,
+    "final_ood_gpa_mae": 4.0301,
+    "final_pop_orth_diversity": 0.45695,
+    "final_u_par_basis_drift": 0.0035,
+    "final_u_par_r2": 1.0,
+    "ftb_4d_zero_lsb_interference": true,
+    "generations": 16,
+    "initial_ood_gpa_mae": 4.782,
+    "scratchboard_commits": 16,
+    "scratchboard_tip_sha256": "93efebb185121615300fb5f12f09e4d5b700c73b6e7c707e2c36427e91bd55af",
+    "total_verilator_clk_cycles": 790518
+  },
+  "elapsed_s": 12.035,
+  "passed": true,
+  "scenario": "STAGE_A1_ES_SWARM_3ARM_ABLATION",
+  "verilator_sil": {
+    "build_elapsed_s": 0.0,
+    "cached": true,
+    "so_path": "/home/nathalia/vmax_workspace/synth_state/worm_v3_proof_sil/verilator_sil_build/libfalcon_mtsc12_sil.so",
+    "so_sha256": "7d1574f99f33a79bea09e2a85098188d10744b828a2a0d9abf84e7b838cad143"
+  }
+}

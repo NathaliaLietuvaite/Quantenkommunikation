@@ -1,0 +1,71 @@
+{
+  "all_passed": true,
+  "lean4": {
+    "axiom_audit_rc": 0,
+    "axiom_declarations": [
+      "'WORMV3.Q2_30_NoOverflow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WORMV3.GramSchmidt_Orthogonality_Bound' depends on axioms: [propext, Quot.sound]",
+      "'WORMV3.HybridVigor_AntiCollapse' depends on axioms: [propext, Quot.sound]",
+      "'WORMV3.FTB_4D_Sync_Bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WORMV3.ProofCarrying_Assembly' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "build_rc": 0,
+    "elapsed_s": 5.383,
+    "module_sha256": {
+      "Gate1_Q230NoOverflow.lean": "754da700a6ac388b827db2660934ff7f4a590e1a9feffd536b16a527a7471bcd",
+      "Gate2_GramSchmidtOrthogonality.lean": "860abfa53fa74e7b4946f4153e6d501e1becb877df3a2f17133d3abdd472d117",
+      "Gate3_HybridVigorAntiCollapse.lean": "029ca293255d0a764788cd17ba54f319a5151482e31eb0289f5e3e0570fcc69a",
+      "Gate4_FTB4DSyncBound.lean": "f9475b99af43f93d4582a40f17c88e6de56f28fa730fbf6745cf2ef346b68777",
+      "Gate5_ProofCarryingAssembly.lean": "047c611f67b6a16d04b218d9f0442fff5d25a7b5cdcadd3adbe2f2c5b1ca61d2",
+      "Spec.lean": "408152b044e10992357ffc6fe1ae71a21a4c3a7b159130365de7c3b77a851b60"
+    },
+    "native_decide_count": 0,
+    "passed": true,
+    "sorry_count": 0
+  },
+  "sby_properties_passed": 4,
+  "sby_properties_total": 4,
+  "sby_results": [
+    {
+      "elapsed_s": 118.403,
+      "passed": true,
+      "property": "p1_ftb_noninterference",
+      "returncode": 0,
+      "sby_sha256": "893940d290af2bdebc00b4c1f08609778a18b2cc66ac8be5c12e139b090b7493",
+      "summary_lines": [
+        "SBY 23:33:38 [/tmp/worm_v3_logs/sby_p1_ftb_noninterference_bmc] DONE (PASS, rc=0)"
+      ]
+    },
+    {
+      "elapsed_s": 87.855,
+      "passed": true,
+      "property": "p2_tmr_2of3_faultmasking",
+      "returncode": 0,
+      "sby_sha256": "11c53ef298154389726b3b1676b3eefa564454a325522f688a7a6d4c6c7ce1ac",
+      "summary_lines": [
+        "SBY 23:35:06 [/tmp/worm_v3_logs/sby_p2_tmr_2of3_faultmasking_bmc] DONE (PASS, rc=0)"
+      ]
+    },
+    {
+      "elapsed_s": 160.134,
+      "passed": true,
+      "property": "p3_upperguard_q230_bounds",
+      "returncode": 0,
+      "sby_sha256": "d8b75c8094ad742e0c4cb9b7108122a79254a86cd7f051c41d7bd82838e1f789",
+      "summary_lines": [
+        "SBY 23:37:46 [/tmp/worm_v3_logs/sby_p3_upperguard_q230_bounds_bmc] DONE (PASS, rc=0)"
+      ]
+    },
+    {
+      "elapsed_s": 3.007,
+      "passed": true,
+      "property": "p4_canary_failclosed_clamp",
+      "returncode": 0,
+      "sby_sha256": "f6a98ac33a76de7029e9b15f5e7a8651dddb3c9351ecbfda86f018ec9a925fb8",
+      "summary_lines": [
+        "SBY 23:39:27 [/tmp/worm_v3_logs/sby_p4_canary_failclosed_clamp_bmc] DONE (PASS, rc=0)"
+      ]
+    }
+  ],
+  "stage": "STAGE_C_FORMAL_PROOFS"
+}

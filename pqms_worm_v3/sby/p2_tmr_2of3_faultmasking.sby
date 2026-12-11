@@ -1,0 +1,17 @@
+[tasks]
+bmc
+
+[options]
+bmc: mode bmc
+bmc: depth 16
+
+[engines]
+bmc: smtbmc bitwuzla
+
+[script]
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl_v7_falcon/jedi_gnc_tmr_tai.v
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/pqms_worm_v3/sby/formal_tmr_2of3_faultmasking.v
+prep -top formal_tmr_2of3_faultmasking
+async2sync
+
+[files]

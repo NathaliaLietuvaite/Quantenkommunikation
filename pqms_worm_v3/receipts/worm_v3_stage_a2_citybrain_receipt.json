@@ -1,0 +1,30 @@
+{
+  "elapsed_s": 0.913,
+  "fault_seu_canary_checks": {
+    "async_pad_failclosed_clamp_verified": true,
+    "canary_gear1_to_gear2_downshift_verified": true,
+    "dmr_1lsb_seu_veto_verified": true,
+    "ftb_phase_drift_veto_verified": true,
+    "tile3_fault_vetoes_act_preserves_ftb_dot76": true,
+    "tmr_2of3_all_3_branches_masked": true,
+    "upper_guard_overflow_veto_verified": true
+  },
+  "golden_vectors_count": 32,
+  "golden_vectors_sha256": "3b09f3959a4b824fcb31dfc02ce93b845d59583c3d73081a7f70d2fa3e56c935",
+  "m4_ganglion_noninterference": {
+    "all_4_nodes_100mhz_tai_locked": true,
+    "cognitive_tiles_total": 32,
+    "ftb_anchor_tiles_total": 16,
+    "ganglion_dies": 4,
+    "max_ftb_lsb_drift_under_overload": 0,
+    "physical_tiles_total": 48
+  },
+  "passed": true,
+  "scenario": "STAGE_A2_CITYBRAIN_M4_FTB_AND_SEU_STRESS",
+  "verilator_cycles_per_die": [
+    14389,
+    12846,
+    17475,
+    9121
+  ]
+}

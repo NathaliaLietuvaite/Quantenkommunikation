@@ -1,0 +1,123 @@
+{
+  "audit": "WORM_V3_FORENSIC_RECEIPT_VERIFICATION",
+  "falcon_v702_class1_anchor_verified": true,
+  "falcon_v702_paper_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+  "frozen_rtl_module_count": 17,
+  "frozen_rtl_sha256": {
+    "rtl/odos_gate_core_v4.sv": "b917eee4d9f0805d8ae23b35dbbfee9898eb0dcca144bd865ba91eaf72683d6b",
+    "rtl/odos_sram_64x32_1p.sv": "eccc564fcf604a1d2c8561cb8a55e7eb5d0df455c61950ed7ee46aff4b958e61",
+    "rtl/rom/g3_vec_q2_30.hex": "3b890d14dac5faf9456fdab31b172578b47a3254fff4d51dfe3bd663f9688a73",
+    "rtl/rom/l_vec_q2_30.hex": "3d18f24028dedcca22ee41d69d00d361100b7533db23cf84130c64a114a26fb6",
+    "rtl_v5/vmax_v5_core_nano_wrapper.v": "4fc11621084d4094f7da0e2ec1c5330d9edd0910aeec6ec14b0414478cb4f746",
+    "rtl_v6/jedi_ant_diode.v": "495f5ee0b08e1889da032aa549873dd7a4ff704e1de363adcae2afe0ba6938d2",
+    "rtl_v6/jedi_canary_delay_line.v": "e7a5ffb922ea1794b2715d46277ce0cff23a9a577d33b9d1a4cd9c8f0e03bae1",
+    "rtl_v6/jedi_coherence_tile.v": "b6b22db53a937b189fac57aa2cce9a58c68593faccd631f4892d472b7fb36490",
+    "rtl_v6/jedi_icg_cell.v": "443874a41fdca6b35987e6e1d64e2c1046b2814ca0d9c33d4d99ece10bed569a",
+    "rtl_v6/jedi_kagome_reducer_768d.v": "f500857683cd3ebf29ae96448209c110d5b0938dd6b14ab245f2115fe90f18bb",
+    "rtl_v6/jedi_ospi_async_dma.v": "8fa5b56246d2d0d1cb9afa7490d9ed88d9dc136b04de76a2ca2af056e0312cb5",
+    "rtl_v6/jedi_sram_1024x64_wrap.v": "c2101f974005d3e85f7216647eec5252cb483e750b37bc3f402006a2e17c4eea",
+    "rtl_v6/jedi_sram_512x64_wrap.v": "4039476388df66a63183c713e7fa4c2103824374c30aa5cdff664b4096b5017d",
+    "rtl_v6/vmax_v6_jedi_top.v": "640270bbe38f9d6555404c3a0475c288644b0939c0c9bb5544264d4ec3c6c5ce",
+    "rtl_v7_falcon/jedi_central_spine.v": "b6f2e3bd82b1003924fc22946aa6a6a76c6a2d93e974d94c5621c053eb49030c",
+    "rtl_v7_falcon/jedi_gnc_tmr_tai.v": "4d2803ee7690695bcb504cd16a699a4c05e6909c8b477b2bbd8130c758d5ac0d",
+    "rtl_v7_falcon/jedi_scout_norm_unit.v": "6a8bb979172761ce46c590b7172ee7a7aecd005b5ca1f47b2ac8e50007afc200"
+  },
+  "immutable_silicon_git_guard_clean": true,
+  "op02_all_clean": true,
+  "op02_files": [
+    {
+      "file": "__init__.py",
+      "max_cc": 1,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "check_worm_v3_receipts.py",
+      "max_cc": 5,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "launch_via_chip_ctl.py",
+      "max_cc": 4,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "run_stage_b_gatelevel.py",
+      "max_cc": 4,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "run_stage_c_formal.py",
+      "max_cc": 6,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "worm_v3_chip_pipeline.py",
+      "max_cc": 2,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "worm_v3_citybrain_ftb.py",
+      "max_cc": 6,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "worm_v3_sil_bridge.py",
+      "max_cc": 5,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "worm_v3_swarm_host.py",
+      "max_cc": 6,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    }
+  ],
+  "passed": true,
+  "receipts_verified": {
+    "worm_v3_stage_a1_swarm_receipt.json": {
+      "exists": true,
+      "passed": true,
+      "sha256": "e2bc5b2c77f85ca89da2d22e9cf84f59d5b2aa4ac1a485659d6ba9f4c3710c04",
+      "size_bytes": 1775,
+      "under_20kb_cap": true
+    },
+    "worm_v3_stage_a2_citybrain_receipt.json": {
+      "exists": true,
+      "passed": true,
+      "sha256": "cfc4237b995a3148e2ba4f18d64834c83e0825996434899c61340c7b45ba5aaa",
+      "size_bytes": 922,
+      "under_20kb_cap": true
+    },
+    "worm_v3_stage_b_gatelevel_receipt.json": {
+      "exists": true,
+      "passed": true,
+      "sha256": "3db3db8cba25317ce49f306b85c38529a84f8486d6cedc9235a46ad2239bb17f",
+      "size_bytes": 837,
+      "under_20kb_cap": true
+    },
+    "worm_v3_stage_c_formal_receipt.json": {
+      "exists": true,
+      "passed": true,
+      "sha256": "c88e0a339991ba42877f89c9a1520744a392df6c72e4e383d05ae5bc0cf26782",
+      "size_bytes": 2842,
+      "under_20kb_cap": true
+    }
+  }
+}

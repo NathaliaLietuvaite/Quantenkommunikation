@@ -1,0 +1,26 @@
+[tasks]
+bmc
+
+[options]
+bmc: mode bmc
+bmc: depth 12
+multiclock on
+
+[engines]
+bmc: smtbmc bitwuzla
+
+[script]
+read_verilog -sv -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl/odos_sram_64x32_1p.sv
+read_verilog -sv -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl/odos_gate_core_v4.sv
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl_v5/vmax_v5_core_nano_wrapper.v
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl_v6/jedi_icg_cell.v
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl_v6/jedi_ant_diode.v
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl_v6/jedi_coherence_tile.v
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl_v6/jedi_kagome_reducer_768d.v
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl_v7_falcon/jedi_gnc_tmr_tai.v
+read_verilog -formal /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/pqms_worm_v3/sby/formal_ftb_noninterference.v
+prep -top formal_ftb_noninterference
+
+[files]
+rtl/rom/l_vec_q2_30.hex /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl/rom/l_vec_q2_30.hex
+rtl/rom/g3_vec_q2_30.hex /home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/rtl/rom/g3_vec_q2_30.hex
