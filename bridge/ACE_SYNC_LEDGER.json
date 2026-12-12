@@ -2,7 +2,7 @@
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
   "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "protocol_version": "1.2-NODE-ALPHA",
-  "timestamp_utc": "2026-12-12T12:35:00Z",
+  "timestamp_utc": "2026-12-12T14:20:00Z",
   "peers": {
     "node_alpha": {
       "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
@@ -925,6 +925,23 @@
         "sha256sums_manifest_sha256": "e696ef8d0e0fa34eb5a303ed0d7bee6addba5dd0cd9b5d2b5ad4c6c85ba826ea",
         "master_audit_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_master_audit_receipt.json",
         "master_audit_receipt_sha256": "49b3ba0dada55af3ff60321479d23f5418fb6d827df98f0302f9b7b30e5f7eab",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+      }
+    },
+    {
+      "sync_id": "SYNC-42-NODE-ALPHA-V2-APPENDIX-A-MOBILE-TAILSCALE-E2E-20261212",
+      "work_order": "NODE-ALPHA-V2 APPENDIX A — MOBILE ARM64 JCA/KEYSTORE <-> TAILSCALE WIREGUARD <-> FALCON-SIL E2E",
+      "date": "2026-12-12",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Published Appendix A (Rev. V2.1.0) of PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md and upgraded pcp_v2_falcon_gate.py + cockpit_server.py (12/12 OP02-clean modules) for true end-to-end JCA Ed25519 (X.509 SPKI DER) and Android Keystore SHA256withECDSA (secp256r1) verification over 88-byte PCP_V2_FRAME wire payloads across Tailscale WireGuard (100.75.159.115:8000) into QFN-64 Verilator FALCON-SIL (3,086 clocks, 0 LLM tokens, F-A2.A1..F-A2.A5 5/5 PASS).",
+      "artifacts": {
+        "node_alpha_v2_paper_v210": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_v210_sha256": "92d72e311dc28ae9f9b27a6b40fcb5d7d92828902edf7e7e6392fa4ba08dec00",
+        "appendix_a_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_a_mobile_tailscale_receipt.json",
+        "appendix_a_receipt_sha256": "902437d20f174bf2e490d0fa56955e5f6082c22ac48d24336b022641ab640962",
+        "sha256sums_manifest_sha256": "431a07c30acdab95fb1d5bbed08ec884e5edf697da1c969375fd911c29dd23ed",
         "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
         "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
       }

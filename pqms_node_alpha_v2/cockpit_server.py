@@ -73,11 +73,12 @@ class ProposalDecisionModel(BaseModel):
 
 
 class PeerVerifyModel(BaseModel):
-    """Request body for `0`-token `PCP-V2` PQMS-to-PQMS peer handshake simulation."""
+    """Request body for `0`-token `PCP-V2` peer handshake (E2E client-signed or loopback)."""
 
     peer_node_id: str = "PQMS-GB300-OMEGA-01"
     peer_substrate: str = "NODE_OMEGA_GB300_FRONTIER"
     tamper_signature: bool = False
+    signed_envelope: Optional[Dict[str, object]] = None
 
 
 def _local_home_node_economics(gpu_power_w: float, gpu_temp_c: float) -> Dict[str, object]:
@@ -207,8 +208,22 @@ def _build_legacy_bridge_state(rt: "NodeAlphaV2Runtime") -> Dict[str, object]:
     }
 
 
+def _normalize_client_envelope_meta(client_env: Dict[str, object], tamper: bool) -> Dict[str, object]:
+    """Prepare client-signed mobile/edge `PCP_V2` envelope and normalize metadata keys."""
+    merged = dict(client_env)
+    if tamper:
+        merged["signature_hex"] = "00" * 64
+        merged["signatureHex"] = "00" * 64
+    merged.setdefault("sender_node_id", merged.get("senderNodeId", "PQMS-ANDROID-ARM64-EDGE-01"))
+    merged.setdefault("substrate_profile_id", merged.get("substrateProfileId", "NODE_MOBILE_ARM64_EDGE"))
+    return merged
+
+
 def _handle_peer_verify(rt: "NodeAlphaV2Runtime", req: PeerVerifyModel) -> Dict[str, object]:
-    """Create and verify a `0`-token `PCP-V2` peer handshake envelope."""
+    """Verify either an end-to-end client-signed `88B` `PCP-V2` envelope or a loopback peer envelope."""
+    if req.signed_envelope is not None:
+        c_env = _normalize_client_envelope_meta(req.signed_envelope, req.tamper_signature)
+        return {"envelope": c_env, "verification": rt.gate.verify_client_signed_pcp_frame(c_env)}
     env = rt.gate.create_peer_envelope(
         sender_node_id=req.peer_node_id,
         substrate_profile_id=req.peer_substrate,

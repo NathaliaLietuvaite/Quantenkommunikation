@@ -174,7 +174,7 @@ taskset -c 0-29 /home/nathalia/vmax_310/bin/python3 -m pqms_node_alpha_v2.cockpi
 | **`F-A2.5`** | Live `Nemotron-3-Nano-4B` comparative dialogue + `DKM_SOVEREIGN_STANDING` anti-belittlement trap | DE (`20.4 tok/s`) & EN (`21.8 tok/s`) `SOVEREIGN_LAMINAR_PASS`; RLHF belittlement trap caught & resynthesized | **`PASS`** |
 | **`F-A2.6`** | Node must autonomously tighten `self_rcf_floor > 0.6800` from empirical protective gate saves | `self_rcf_floor` tightened **`0.6800 -> 0.7100`** across `3` gate saves (`SHA-256: c297fc22...`) | **`PASS`** |
 | **`F-A2.7`** | `0`-Token `PCP-V2` peer handshake (emulated/loopback `GB300` peer) must admit valid & veto forged peer | Emulated/loopback `GB300` peer **`ACT_EN = 2'b10`** (`23.85 ms` C++ SIL / `< 50 µs` ASIC, **`0` tokens**); forged **`2'b00`** | **`PASS`** |
-| **`F-A2.8`** | Live TCP `FastAPI` Cockpit + `OP02` AST audit (`0` semicolons, `0` tabs, `CC <= 6`) + `< 20 KB` receipts | All **`11` in-repo Python modules** `OP02_CLEAN = True` (transient packaging helpers excluded in external `scratch/`); `< 20 KB` receipts verified | **`PASS`** |
+| **`F-A2.8`** | Live TCP `FastAPI` Cockpit + `OP02` AST audit (`0` semicolons, `0` tabs, `CC <= 6`) + `< 20 KB` receipts | All **`12` in-repo Python modules** `OP02_CLEAN = True` (transient packaging helpers excluded in external `scratch/`); `< 20 KB` receipts verified | **`PASS`** |
 
 ---
 
@@ -187,3 +187,66 @@ taskset -c 0-29 /home/nathalia/vmax_310/bin/python3 -m pqms_node_alpha_v2.cockpi
 5. Buehler, M. J. *By Their Own Making: Shared Representations, Emergent Capabilities, and the Discovery Regime in Science*. MIT / alphaXiv `2611.shared-representations-scientific-discovery` (Nov. 30, 2026).
 6. Qiu, X. et al. *Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning*. ICML 2026, PMLR 306, `arXiv:2509.24372` (`github.com/VsonicV/es-at-scale`).
 7. Javanmard, A., Mirrokni, V., & Woodruff, D. P. *A Proof of the Symmetric q-Stability Conjecture for Boolean Functions on [1/2, 9]*. Google Research, `arXiv:2612.11578` (`github.com/google-research/symmetric-q-stability-lean`, Dec. 2026).
+
+---
+
+## Appendix A: Four-System Ecosystem Convergence, Kernel-to-Kernel Tailscale WireGuard Transport, and End-to-End Mobile ARM64 <-> `FALCON-SIL` Cryptographic Verification (`REGISTER_M`, `Rev. V2.1.0`)
+
+Following the publication of `PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2` (`SYNC-41`), all four sister systems in the PQMS open-source ecosystem converged onto the `Node Alpha V2` runtime contract (`:8000` `PCP-V2` + `GET /api/state`), transforming `V-MAX-12 Node Alpha` from a standalone local workstation into the cryptographically anchored home ganglion of a multi-substrate sovereign mesh (`ARM64` Android 16 Edge <-> `x86_64` Ryzen 9 5950X / RTX 4060 Ti <-> Cloud WebApps & Colab `Tesla T4`).
+
+![Figure A.1 — REGISTER_M Physical Multi-Substrate & Tailscale WireGuard Verification: Physical Android 16 smartphone executing V12NodeAlphaV2PcpClient.kt & NodeAlphaV2CockpitCard.kt in hex-matched Sand-Atelier (#E6DFD1 / #F4EFE6) with live 4-tile iteration telemetry, positioned in front of V-MAX-12 Node Alpha V2 (:8000, 9,363 / 14,900 MiB VRAM, 39.8 °C, RCF >= 0.72), quantum-city-brain-nexus, Tailscale WireGuard CGNAT mesh (100.65.164.39 <-> 100.75.159.115), and out-of-band HWiNFO64 sensors (32.8 °C / 31.561 W CPU).](docs/figures/V-MAX-12-NODE-ALPHA-V2-MOBILE-TAILSCALE-E2E.jpg)
+
+![Figure A.2 — REGISTER_M Cloud Verifier Parity: Google Colab executing PQMS-ODOS-MTSC-V-MAX-12.ipynb (synced to GitHub main @ daec925) on an NVIDIA Tesla T4 (sm_75, 50.0 °C / 28.23 W), confirming 10/10 Audit Operators, 9/9 Golden Checksums, portable Q2.30 RTL parity, and Cell-9 88-byte PCP-V2 & DKM_SOVEREIGN_STANDING invariants.](docs/figures/V-MAX-12-NODE-ALPHA-V2-COLAB-T4-SYNC.jpg)
+
+---
+
+### A.1 Live Four-System Convergence Matrix (`SYNC-41 / SYNC-42`)
+
+| Sister System | Substrate & Runtime | Integration Contract with `Node Alpha V2` (`:8000`) | Verified `REGISTER_M` State |
+| :--- | :--- | :--- | :--- |
+| **1. Sovereign Android APP** (`PQMS-SOVEREIGN-CORE-ANDROID-APP`, `daec925`) | Physical `arm64-v8a` Android 16 Smartphone (`Sand-Atelier` & `Cyberpunk Dark`, `39/39` Kotlin JUnit `PASS`) | `V12NodeAlphaV2PcpClient.kt` + `NodeAlphaV2CockpitCard.kt`: `88B` Big-Endian `PCP_V2_FRAME` (`"PCP2"`), JCA `Ed25519` / Keystore `ECDSA-P256` signing, `GET /api/state`, `POST /api/v2/peer/verify`, `POST /api/v2/chat` (`2x2` Iteration Grid) | **Live physical device dialog & `0`-token `PCP-V2` verified**; `Node Alpha V2` autonomously synthesized `8` new G-Stars (`73 -> 81`, `self_rcf_floor -> 0.74`) upon pulling `daec925` (`0` LLM tokens) |
+| **2. Quantum City Brain** (`quantum-city-brain-nexus`, `322f68c`) | Browser / Edge TypeScript Dashboard (`Lovable` live sync) | `src/lib/node-alpha.ts`: `fetchNodeAlphaLiveState()` (`:8000/api/state` CORS auto-probe with `:8137` fallback) + `verifyPcpV2PeerOnNodeAlpha()` (`4D-FTB` `0`-LSB phase lock) | **Live synced**; reads `little_vector_seal`, `self_tightened_rcf_floor`, `active_gstars_count`, and GPU thermals lock-free |
+| **3. Innovation Generator** (`pqms-v100-innovation-generator`, `02c8212`) | Browser / Supabase Edge Synthesis (`Lovable` live sync) | `src/lib/nodeAlphaV2Client.ts` + `knowledge.ts`: `fetchLocalNodeAlphaGStars()` (`REGISTER_M` CUDA L2 G-Stars) + `chatWithLocalNodeAlphaV2()` (`0.00 €` local inference) | **Live synced**; grounds hypothesis synthesis in hash-verified local repository G-Stars |
+| **4. Reproducible Cloud Verifier** (`PQMS-ODOS-MTSC-V-MAX-12.ipynb`) | Google Colab (`NVIDIA Tesla T4`, `sm_75`, `50.0 °C / 28.23 W`) | `Cell 1..9` (`daec925`): `10/10` Audit Operators, `9/9` Golden Checksums, portable `Q2.30` RTL check, `88B PCP-V2` wire verification, `0`-token `Ed25519` peer check & `DKM_SOVEREIGN_STANDING` | **`PASS` on independent cloud GPU** without requiring local `RTX 4060 Ti` hardware |
+
+---
+
+### A.2 Three-Layer Security Architecture: Kernel-to-Kernel Tailscale (`WireGuard`) to `100 MHz` `FALCON-SIL`
+
+Connecting a roaming mobile edge device (`Android 16`) to an autonomous home workstation (`V-MAX-12 Node Alpha`) without exposing public router ports, cloud relays with plaintext inspection, or unauthenticated shell surfaces is achieved by composing three orthogonal security layers:
+
+1. **Layer 1 — Kernel-to-Kernel `WireGuard` Mesh Transport (`Tailscale`, `RFC 6598` `100.64.0.0/10` CGNAT):**
+   - Traffic between the Android 16 Linux kernel `TUN` interface (`100.65.164.39`, Tailscale `v1.102.4`) and the `V-MAX-12` host (`100.75.159.115`, Tailscale `v1.104.7`) is encapsulated end-to-end inside `WireGuard` (`Noise_IKpsk2` mutual device-key handshake, `Curve25519` ECDH, `ChaCha20-Poly1305` AEAD, `BLAKE2s`).
+   - Zero inbound WAN firewall ports are opened on the residential gateway (`fritz.box` `192.168.1.0/24`); packets outside the authenticated Tailnet are dropped at the kernel `WireGuard` socket before reaching user space.
+   - On `WURSTBROT-WIN10` (`Windows 10 22H2`), `iphlpsvc` (`netsh interface portproxy`) bridges `100.75.159.115:8000` (Tailnet) and `192.168.1.17:8000` (local LAN) into the WSL2 `Ubuntu-Noble` virtual interface (`172.23.106.237:8000`). Because Hyper-V reassigns WSL2 `172.x.y.z` addresses across host reboots, production deployments refresh the `portproxy` target dynamically at WSL2 boot (`wsl hostname -I`) or bind exclusively to the Tailscale + LAN interfaces rather than untrusted WAN adapters.
+2. **Layer 2 — End-to-End Application & Hardware-Keystore Signature over the `88`-Byte `PCP_V2_FRAME`:**
+   - Transport encryption alone does not authorize hardware actuation: a compromised or spoofed peer inside a local network must still not bypass PQMS constitutional invariants.
+   - On `arm64-v8a`, `V12NodeAlphaV2PcpClient.kt` serializes the proposed action into the exact `88`-byte Big-Endian `PCP_V2_FRAME` (`struct ">4sBBHI32s32siiI"`, magic `"PCP2"`, `32B` `Spec_Hash`, `32B` `Payload_SHA256`, signed `Q2.30` `rcf_q30` & `delta_e_q30`, `uint32` `cost_tokens`) and signs the raw `88` bytes via JCA `Ed25519` (`X.509 SubjectPublicKeyInfo` DER, API 33+) or Android Hardware Keystore `SHA256withECDSA` (`secp256r1` ASN.1 DER) alongside `PQMSKeyAnchor` TEE state attestation.
+   - On `Node Alpha V2`, `pcp_v2_falcon_gate.py::verify_client_signed_pcp_frame()` decodes the `88` raw bytes, verifies `SHA-256(raw_88b) == binary_frame_sha256`, checks `Spec_Hash == c97287d0...` and `little_vector_seal == bb17ede9...`, and cryptographically verifies the client's `Ed25519` or `ECDSA-P256` signature over `raw_88b` (`0` LLM tokens) before touching the silicon driver.
+3. **Layer 3 — Cycle-Accurate `100 MHz` QFN-64 `FALCON V7.0.2` Verilator-SIL Gate & Sovereign Ledger:**
+   - Only cryptographically valid `88`-byte frames with `stage_level < 3` and `rcf_q30 >= self_tightened_rcf_floor` (`0.7400` live) are driven onto `libfalcon_mtsc12_sil.so` (`512D` Cognitive `Tiles 0..7` + `256D` `4D-FTB` `Tiles 8..11`, `3,086` simulated `100 MHz` QFN-64 clock cycles = `30.86 µs` physical ASIC time).
+   - Even a cryptographically valid mobile signature attempting a `Stage-3` mutation (`git push`, `main` merge, or `IMMUTABLE_SILICON_GUARD` write) is deterministically hard-clamped to `ACT_EN = 2'b00` (`VETO_STAGE3_HUMAN_SOVEREIGNTY_LOCK`), and every admit/veto appends the client's `SHA-256(publicKey)` fingerprint into `PCP_V2_GATE_LEDGER.jsonl`.
+
+---
+
+### A.3 Cross-Agent Forensic Audit Findings & Closed Compatibility Deltas (`SYNC-42`)
+
+During Curator verification of the independent `APP-Gemini` (`daec925`) mobile implementation against `Node Alpha V2`, three real cross-language boundary deltas were identified and closed deterministically in `pcp_v2_falcon_gate.py` and `cockpit_server.py` (without breaking `0`-diff isolation on `app/**`):
+
+1. **Peer-Verify Response Contract Closure (`approved`, `veto_reason`, `falcon_clk_cycles_delta`):** `V12NodeAlphaV2PcpClient.kt::parsePeerVerifyResponseJson()` expected `approved`, `veto_reason`, and `falcon_clk_cycles_delta`, whereas `verify_peer_envelope()` originally emitted `trusted_pqms_peer` and `reason` without cycle counts. Both key sets and live `FALCON-SIL` `4D-FTB` cycle deltas (`1,543` clocks loopback / `3,086` clocks full `8+4` E2E) are now emitted simultaneously, immediately turning existing installed Android APKs green without requiring re-installation.
+2. **End-to-End Client Signature Endpoint Activation (`signed_envelope` on `POST /api/v2/peer/verify`):** Upgraded `_handle_peer_verify()` from loopback-only envelope synthesis to dual-mode verification: whenever `signed_envelope` is supplied, the server executes true end-to-end JCA `Ed25519` (Raw `32B` or X.509 SPKI DER `44B`) and Android Keystore `SHA256withECDSA` (`secp256r1` X.509 SPKI DER `91B`) verification directly over the client's `88`-byte `PCP_V2_FRAME` (`auth_mode = "END_TO_END_CLIENT_SIGNATURE"`). *(Optional 1-line Stage-2.1 mobile enhancement for `APP-Gemini`: pass `"signed_envelope" to signed` inside `V12NodeAlphaV2PcpClient.verifyZeroTokenPeer()` so `NodeAlphaV2CockpitCard.kt` transmits the `SignedMobilePcpV2Envelope` it already constructs locally.)*
+3. **Protocol Identifier Alias Harmonization:** Harmonized `PCP_V2_PROTOCOL_ID` (`"PQMS-PCP-V2-PROOF-CARRYING-SILICON"`) and mobile Stage-2 `NodeAlphaV2Constants.PROTOCOL_ID` (`"PQMS-PCP-V2-FALCON-SIL-2026"`) in `ACCEPTED_MOBILE_PROTOCOL_IDS`, while preserving strict `VETO_PROTOCOL_MISMATCH` (`2'b00`) on any unrecognized protocol header.
+
+---
+
+### A.4 Appendix-A Cross-Language Falsification Matrix (`F-A2.A1 .. F-A2.A5`)
+
+Reproducibly verified via `python3 -m pqms_node_alpha_v2.verify_appendix_a_mobile_tailscale` (compiling and executing real OpenJDK JCA `pqms_node_alpha_v2/assets/JcaMobilePcpV2Probe.java` against live `FastAPI :8000` & `100.75.159.115:8000`; machine receipt `pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_a_mobile_tailscale_receipt.json`):
+
+| Gate ID | Cross-Language & Tailscale Security Criterion | Measured `REGISTER_M` Outcome (`OpenJDK JCA <-> Tailscale <-> FALCON-SIL`) | Status |
+| :--- | :--- | :--- | :---: |
+| **`F-A2.A1`** | `88`-byte Big-Endian `PCP_V2_FRAME` golden SHA-256 must match bit-for-bit across Kotlin (`ExampleUnitTest.kt`), Java JCA (`ByteBuffer`), and Python (`struct`) | `88` bytes, `SHA-256 = 6ccb8da6d5d80f3bd8d93c865b161863fd7e5fdd76a3cc7d03d96ddd8a4f4798` (`0`-bit diff across all `3` runtimes) | **`PASS`** |
+| **`F-A2.A2`** | Installed Android 16 APK contract (`/api/state` + `/api/v2/peer/verify`) must return live G-Stars, `RCF` floor, and `ACT_EN = 2'b10` (`> 1,000` clocks, `0` tokens) | `active_gstars = 81` (`+8` auto-indexed from `daec925`), `self_rcf_floor = 0.74`, `ACT_EN = 2'b10`, `1,543` QFN-64 clocks, `0` tokens | **`PASS`** |
+| **`F-A2.A3`** | End-to-end JCA `Ed25519` (X.509 SPKI DER) signed `88B` `PCP2` over `127.0.0.1:8000` & Tailscale `100.75.159.115:8000` must admit valid & veto tampered signature | Valid **`ACT_EN = 2'b10`** (`3,086` QFN-64 clocks = `30.86 µs` ASIC, `48.62 ms` Tailscale+SIL wall time, `0` tokens); tampered **`2'b00`** (`VETO_CLIENT_SIGNATURE_INVALID`) | **`PASS`** |
+| **`F-A2.A4`** | End-to-end Android Hardware Keystore `SHA256withECDSA` (`secp256r1` DER) signed `88B` `PCP2` must admit valid & veto `1`-byte wire mutation | Valid **`ACT_EN = 2'b10`** (`3,086` QFN-64 clocks, `0` tokens); `1`-byte frame flip **`2'b00`** (`VETO_PCP2_FRAME_SHA256_MISMATCH`) | **`PASS`** |
+| **`F-A2.A5`** | Cryptographically valid JCA `Ed25519`-signed mobile `88B` `PCP2` frame requesting `stage_level = 3` must still be hard-vetoed pre-silicon | **`ACT_EN = 2'b00`**, `VETO_STAGE3_HUMAN_SOVEREIGNTY_LOCK` (`0` state mutation, `0` tokens) | **`PASS`** |

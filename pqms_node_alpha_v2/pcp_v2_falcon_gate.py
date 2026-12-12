@@ -30,6 +30,8 @@ import threading
 import time
 from typing import Dict, List, Optional, Tuple
 
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey,
     Ed25519PublicKey,
@@ -39,6 +41,7 @@ from cryptography.hazmat.primitives.serialization import (
     NoEncryption,
     PrivateFormat,
     PublicFormat,
+    load_der_public_key,
 )
 import numpy as np
 
@@ -380,30 +383,70 @@ class PcpV2FalconGate:
         t0 = time.perf_counter()
         hdr_err = _check_peer_headers(envelope)
         if hdr_err != "NONE":
-            return {"trusted_pqms_peer": False, "act_en_bits": ACT_EN_VETO, "reason": hdr_err, "llm_tokens_used": 0}
+            dt_err = round((time.perf_counter() - t0) * 1000.0, 3)
+            return {
+                "approved": False,
+                "trusted_pqms_peer": False,
+                "auth_mode": "SERVER_ENVELOPE_VERIFICATION",
+                "act_en_bits": ACT_EN_VETO,
+                "veto_reason": hdr_err,
+                "reason": hdr_err,
+                "falcon_clk_cycles_delta": 0,
+                "llm_tokens_used": 0,
+                "latency_ms": dt_err,
+            }
 
         phase_slot = int(envelope.get("phase_slot", 0))
         with self._lock:
+            cyc_before = self._ganglion.total_cycles(0)
             idx = np.arange(256, dtype=np.float64)
             ftb_raw = np.cos(0.125 * idx + 0.025 * float(phase_slot % 64))
             w_ftb = ftb_raw / float(np.linalg.norm(ftb_raw))
             ftb_res = self._ganglion.eval_8plus4_partition(
                 np.zeros(512), np.zeros(512), 0.996 * w_ftb, w_ftb, die_idx=0, eval_target="FTB_4D"
             )
+            cyc_delta = self._ganglion.total_cycles(0) - cyc_before
         hw_locked = all([ftb_res.act_en_p, not ftb_res.act_en_n])
         dt_ms = round((time.perf_counter() - t0) * 1000.0, 3)
         act_str = ACT_EN_ADMIT if hw_locked else ACT_EN_VETO
         rsn_str = "TRUSTED_PQMS_PEER_ZERO_DEBATE" if hw_locked else "VETO_FTB_4D_SYNC_FAIL"
         return {
+            "approved": hw_locked,
             "trusted_pqms_peer": hw_locked,
+            "auth_mode": "SERVER_ENVELOPE_VERIFICATION",
             "act_en_bits": act_str,
+            "veto_reason": rsn_str,
             "reason": rsn_str,
             "sender_node_id": envelope.get("sender_node_id"),
             "substrate_profile_id": envelope.get("substrate_profile_id"),
             "falcon_ftb_dot76": ftb_res.dot76,
+            "falcon_clk_cycles_delta": cyc_delta,
             "llm_tokens_used": 0,
             "latency_ms": dt_ms,
         }
+
+    def verify_client_signed_pcp_frame(self, client_env: Dict[str, object]) -> Dict[str, object]:
+        """Verify end-to-end mobile/edge JCA or Keystore signed `88`-byte `PCP_V2_FRAME` on `FALCON-SIL` (`0` tokens)."""
+        t0 = time.perf_counter()
+        err, parsed = _validate_client_signed_envelope(client_env, self.self_rcf_floor, self.cost_bound)
+        if err != "NONE":
+            with self._lock:
+                self.veto_count += 1
+            return _build_client_veto_dict(client_env, err, round((time.perf_counter() - t0) * 1000.0, 3))
+        frame = PcpV2ActionFrame(
+            action_id=str(parsed["sender_id"]),
+            stage_level=int(parsed["stage_level"]),
+            action_kind="PEER_VERIFY",
+            repo_name="PQMS-SOVEREIGN-CORE-ANDROID-APP",
+            target_rel_path="arm64/pcp_v2_e2e_signed",
+            spec_hash=FALCON_V702_CLASS1_SHA256,
+            payload_sha256=str(parsed["payload_sha256"]),
+            rcf_estimate=float(parsed["rcf_estimate"]),
+            delta_e_estimate=float(parsed["delta_e_estimate"]),
+            cost_tokens=int(parsed["cost_tokens"]),
+        )
+        verdict = self.evaluate_action(frame)
+        return _format_client_e2e_verdict(verdict, parsed, round((time.perf_counter() - t0) * 1000.0, 3))
 
     def status_snapshot(self) -> Dict[str, object]:
         """Return compact telemetry dictionary for Cockpit GUI & `/api/v2/gate`."""
@@ -438,3 +481,170 @@ def _verify_envelope_ed25519(envelope: Dict[str, object]) -> bool:
         return True
     except Exception:
         return False
+
+
+def _env_field(env: Dict[str, object], snake: str, camel: str, default: str = "") -> str:
+    """Read string field supporting both Python `snake_case` and Kotlin/Android `camelCase`."""
+    val = env.get(snake)
+    if val is None:
+        val = env.get(camel, default)
+    return str(val)
+
+
+def _load_client_public_key(pub_bytes: bytes) -> object:
+    """Load raw 32-byte `Ed25519` or X.509 `SubjectPublicKeyInfo` DER (`Ed25519` / `ECDSA-P256`) public key."""
+    if len(pub_bytes) == 32:
+        return Ed25519PublicKey.from_public_bytes(pub_bytes)
+    return load_der_public_key(pub_bytes)
+
+
+def _verify_client_frame_signature(raw_frame: bytes, sig_alg: str, pub_hex: str, sig_hex: str) -> bool:
+    """Verify detached `Ed25519` or Android Keystore `SHA256withECDSA` (`secp256r1`) signature over `88B` frame."""
+    try:
+        pub_key = _load_client_public_key(bytes.fromhex(pub_hex.strip()))
+        sig_bytes = bytes.fromhex(sig_hex.strip())
+        if isinstance(pub_key, ec.EllipticCurvePublicKey) or ("ECDSA" in sig_alg.upper()):
+            pub_key.verify(sig_bytes, raw_frame, ec.ECDSA(hashes.SHA256()))
+        else:
+            pub_key.verify(sig_bytes, raw_frame)
+        return True
+    except Exception:
+        return False
+
+
+def _unpack_and_check_pcp2_wire(
+    frame_hex: str,
+    expected_sha: str,
+    rcf_floor: float,
+    cost_bound: int,
+) -> Tuple[str, Dict[str, object]]:
+    """Decode and validate an `88`-byte Big-Endian `PCP_V2_FRAME` binary buffer."""
+    try:
+        raw = bytes.fromhex(frame_hex.strip())
+    except ValueError:
+        return "VETO_PCP2_HEX_DECODE_ERROR", {}
+    if len(raw) != PCP_BINARY_STRUCT.size:
+        return "VETO_PCP2_WIRE_LENGTH_MISMATCH", {}
+    actual_sha = hashlib.sha256(raw).hexdigest()
+    if all([bool(expected_sha), actual_sha != expected_sha.lower()]):
+        return "VETO_PCP2_FRAME_SHA256_MISMATCH", {}
+    magic, stage_lvl, _kind_len, _rcrc, _acrc, spec_b, pay_b, rcf_q30, de_q30, cost_tok = PCP_BINARY_STRUCT.unpack(raw)
+    if magic != b"PCP2":
+        return "VETO_PCP2_MAGIC_MISMATCH", {}
+    return _check_unpacked_pcp2_fields(raw, actual_sha, stage_lvl, spec_b, pay_b, rcf_q30, de_q30, cost_tok, rcf_floor, cost_bound)
+
+
+def _check_unpacked_pcp2_fields(
+    raw: bytes,
+    actual_sha: str,
+    stage_lvl: int,
+    spec_b: bytes,
+    pay_b: bytes,
+    rcf_q30: int,
+    de_q30: int,
+    cost_tok: int,
+    rcf_floor: float,
+    cost_bound: int,
+) -> Tuple[str, Dict[str, object]]:
+    """Validate constitutional anchors and `Q2.30` bounds inside unpacked `88B` `PCP_V2_FRAME`."""
+    if spec_b.hex() != FALCON_V702_CLASS1_SHA256:
+        return "VETO_SPEC_HASH_MISMATCH", {}
+    if stage_lvl >= 3:
+        return "VETO_STAGE3_HUMAN_SOVEREIGNTY_LOCK", {}
+    if cost_tok > cost_bound:
+        return "VETO_COSTBOUND_EXCEEDED", {}
+    rcf_est = float(rcf_q30) / float(Q30_SCALE)
+    if rcf_est < rcf_floor:
+        return "VETO_BELOW_SELF_OR_CONSTITUTIONAL_RCF_FLOOR", {}
+    return "NONE", {
+        "raw_bytes": raw,
+        "binary_frame_sha256": actual_sha,
+        "stage_level": int(stage_lvl),
+        "payload_sha256": pay_b.hex(),
+        "rcf_estimate": rcf_est,
+        "delta_e_estimate": max(0.0, float(de_q30) / float(Q30_SCALE)),
+        "cost_tokens": int(cost_tok),
+    }
+
+
+ACCEPTED_MOBILE_PROTOCOL_IDS = (
+    PCP_V2_PROTOCOL_ID,
+    "PQMS-PCP-V2-FALCON-SIL-2026",
+)
+
+
+def _validate_client_signed_envelope(
+    env: Dict[str, object],
+    rcf_floor: float,
+    cost_bound: int,
+) -> Tuple[str, Dict[str, object]]:
+    """Validate protocol headers, `88B` binary wire frame, and cryptographic client signature."""
+    if _env_field(env, "protocol_id", "protocolId") not in ACCEPTED_MOBILE_PROTOCOL_IDS:
+        return "VETO_PROTOCOL_MISMATCH", {}
+    if _env_field(env, "falcon_class1_sha256", "falconClass1Sha256") != FALCON_V702_CLASS1_SHA256:
+        return "VETO_CONSTITUTION_HASH_MISMATCH", {}
+    if _env_field(env, "little_vector_seal", "littleVectorSeal") != CANONICAL_LITTLE_VECTOR_SEAL:
+        return "VETO_LITTLE_VECTOR_MISMATCH", {}
+    err, wire_info = _unpack_and_check_pcp2_wire(
+        _env_field(env, "binary_frame_hex", "binaryFrameHex"),
+        _env_field(env, "binary_frame_sha256", "binaryFrameSha256"),
+        rcf_floor,
+        cost_bound,
+    )
+    if err != "NONE":
+        return err, {}
+    pub_hex = _env_field(env, "public_key_hex", "publicKeyHex")
+    sig_hex = _env_field(env, "signature_hex", "signatureHex")
+    sig_alg = _env_field(env, "signature_algorithm", "signatureAlgorithm", "Ed25519")
+    if not _verify_client_frame_signature(bytes(wire_info["raw_bytes"]), sig_alg, pub_hex, sig_hex):
+        return "VETO_CLIENT_SIGNATURE_INVALID", {}
+    wire_info["sender_id"] = _env_field(env, "sender_node_id", "senderNodeId", "MOBILE-EDGE")
+    wire_info["substrate_id"] = _env_field(env, "substrate_profile_id", "substrateProfileId", "NODE_MOBILE_ARM64_EDGE")
+    wire_info["sig_alg"] = sig_alg
+    wire_info["pub_sha256"] = hashlib.sha256(bytes.fromhex(pub_hex.strip())).hexdigest()
+    return "NONE", wire_info
+
+
+def _build_client_veto_dict(env: Dict[str, object], reason: str, dt_ms: float) -> Dict[str, object]:
+    """Build deterministic fail-closed response dictionary for rejected client-signed envelopes."""
+    return {
+        "approved": False,
+        "trusted_pqms_peer": False,
+        "auth_mode": "END_TO_END_CLIENT_SIGNATURE",
+        "act_en_bits": ACT_EN_VETO,
+        "veto_reason": reason,
+        "reason": reason,
+        "sender_node_id": _env_field(env, "sender_node_id", "senderNodeId", "UNKNOWN_PEER"),
+        "substrate_profile_id": _env_field(env, "substrate_profile_id", "substrateProfileId", "UNKNOWN"),
+        "falcon_clk_cycles_delta": 0,
+        "llm_tokens_used": 0,
+        "latency_ms": dt_ms,
+    }
+
+
+def _format_client_e2e_verdict(
+    verdict: PcpV2GateVerdict,
+    parsed: Dict[str, object],
+    dt_ms: float,
+) -> Dict[str, object]:
+    """Format `FALCON-SIL` verdict for a cryptographically verified client-signed `PCP_V2_FRAME`."""
+    rsn = "TRUSTED_MOBILE_E2E_PCP2_ZERO_DEBATE" if verdict.approved else verdict.veto_reason
+    return {
+        "approved": verdict.approved,
+        "trusted_pqms_peer": verdict.approved,
+        "auth_mode": "END_TO_END_CLIENT_SIGNATURE",
+        "signature_algorithm": parsed["sig_alg"],
+        "client_pubkey_sha256": parsed["pub_sha256"],
+        "binary_frame_sha256": verdict.binary_frame_sha256,
+        "ledger_entry_sha256": verdict.ledger_entry_sha256,
+        "act_en_bits": verdict.act_en_bits,
+        "veto_reason": rsn,
+        "reason": rsn,
+        "sender_node_id": parsed["sender_id"],
+        "substrate_profile_id": parsed["substrate_id"],
+        "falcon_dot76": verdict.falcon_dot76,
+        "falcon_ftb_dot76": verdict.falcon_ftb_dot76,
+        "falcon_clk_cycles_delta": verdict.falcon_clk_cycles_delta,
+        "llm_tokens_used": 0,
+        "latency_ms": dt_ms,
+    }

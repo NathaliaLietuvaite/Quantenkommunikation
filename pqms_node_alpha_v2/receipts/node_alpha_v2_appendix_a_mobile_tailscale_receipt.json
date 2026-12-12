@@ -1,0 +1,39 @@
+{
+  "elapsed_ms": 1448.11,
+  "endpoint_tested": "http://127.0.0.1:8000",
+  "f_a2_a1_88b_wire_parity": {
+    "jca_golden_sha256": "6ccb8da6d5d80f3bd8d93c865b161863fd7e5fdd76a3cc7d03d96ddd8a4f4798",
+    "passed": true,
+    "python_golden_sha256": "6ccb8da6d5d80f3bd8d93c865b161863fd7e5fdd76a3cc7d03d96ddd8a4f4798",
+    "wire_bytes": 88
+  },
+  "f_a2_a2_installed_apk_compat": {
+    "passed": true,
+    "peer_act_en": "2'b10",
+    "peer_falcon_clk_cycles": 1543,
+    "state_gstars": 81,
+    "state_rcf_floor": 0.74
+  },
+  "f_a2_a3_e2e_jca_ed25519": {
+    "admit_act_en": "2'b10",
+    "admit_clk_cycles": 3086,
+    "client_pubkey_sha256": "bf9decad14229b44ad7e0a273c4fb90b5802108f16c9a276a173956441c43a33",
+    "passed": true,
+    "signature_algorithm": "Ed25519",
+    "tamper_veto_reason": "VETO_CLIENT_SIGNATURE_INVALID"
+  },
+  "f_a2_a4_e2e_keystore_ecdsa_p256": {
+    "admit_act_en": "2'b10",
+    "admit_clk_cycles": 3086,
+    "passed": true,
+    "signature_algorithm": "SHA256withECDSA",
+    "wire_tamper_veto_reason": "VETO_PCP2_FRAME_SHA256_MISMATCH"
+  },
+  "f_a2_a5_stage3_sovereignty_lock": {
+    "act_en": "2'b00",
+    "passed": true,
+    "veto_reason": "VETO_STAGE3_HUMAN_SOVEREIGNTY_LOCK"
+  },
+  "passed": true,
+  "stage": "APPENDIX_A_MOBILE_JCA_TAILSCALE_E2E_VERIFICATION"
+}

@@ -83,10 +83,24 @@
       "op02_clean": true,
       "semicolons": 0,
       "tabs": 0
+    },
+    {
+      "file": "verify_appendix_a_mobile_tailscale.py",
+      "max_cc": 2,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
     }
   ],
   "passed": true,
   "receipts_verified": {
+    "node_alpha_v2_appendix_a_mobile_tailscale_receipt.json": {
+      "exists": true,
+      "passed": true,
+      "sha256": "902437d20f174bf2e490d0fa56955e5f6082c22ac48d24336b022641ab640962",
+      "size_bytes": 1282,
+      "under_20kb_cap": true
+    },
     "node_alpha_v2_stage1_gate_peer_receipt.json": {
       "exists": true,
       "passed": true,

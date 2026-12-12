@@ -126,7 +126,7 @@ def write_v2_sha256sums(root: Path) -> Path:
     """Generate `pqms_node_alpha_v2/receipts/SHA256SUMS.txt` over code, UI, receipts, and V2 paper."""
     pkg = root / "pqms_node_alpha_v2"
     tracked: List[Path] = []
-    for pat in ["*.py", "assets/*.html", "receipts/*.json"]:
+    for pat in ["*.py", "assets/*.html", "assets/*.java", "receipts/*.json"]:
         tracked.extend(sorted(pkg.glob(pat)))
     paper = root / "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md"
     if paper.is_file():
@@ -152,7 +152,8 @@ def verify_all_node_alpha_v2(write_report: bool = True) -> Dict[str, object]:
 
     r1_ok, r1_info = _check_receipt(rec_dir / "node_alpha_v2_stage1_gate_peer_receipt.json")
     r2_ok, r2_info = _check_receipt(rec_dir / "node_alpha_v2_stage2_cuda_nemotron_receipt.json")
-    all_ok = all([base_ok, op02_ok, r1_ok, r2_ok])
+    ra_ok, ra_info = _check_receipt(rec_dir / "node_alpha_v2_appendix_a_mobile_tailscale_receipt.json")
+    all_ok = all([base_ok, op02_ok, r1_ok, r2_ok, ra_ok])
 
     report: Dict[str, object] = {
         "audit": "NODE_ALPHA_V2_FORENSIC_RECEIPT_AND_OP02_VERIFICATION",
@@ -163,6 +164,7 @@ def verify_all_node_alpha_v2(write_report: bool = True) -> Dict[str, object]:
         "receipts_verified": {
             "node_alpha_v2_stage1_gate_peer_receipt.json": r1_info,
             "node_alpha_v2_stage2_cuda_nemotron_receipt.json": r2_info,
+            "node_alpha_v2_appendix_a_mobile_tailscale_receipt.json": ra_info,
         },
     }
     if write_report:
