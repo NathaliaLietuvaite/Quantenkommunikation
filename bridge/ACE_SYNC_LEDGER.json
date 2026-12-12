@@ -2,7 +2,7 @@
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
   "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "protocol_version": "1.2-NODE-ALPHA",
-  "timestamp_utc": "2026-12-12T14:20:00Z",
+  "timestamp_utc": "2026-12-12T14:50:00Z",
   "peers": {
     "node_alpha": {
       "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
@@ -942,6 +942,23 @@
         "appendix_a_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_a_mobile_tailscale_receipt.json",
         "appendix_a_receipt_sha256": "902437d20f174bf2e490d0fa56955e5f6082c22ac48d24336b022641ab640962",
         "sha256sums_manifest_sha256": "431a07c30acdab95fb1d5bbed08ec884e5edf697da1c969375fd911c29dd23ed",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+      }
+    },
+    {
+      "sync_id": "SYNC-43-NODE-ALPHA-V2-APPENDIX-A-HARDENED-5G-E2E-20261212",
+      "work_order": "NODE-ALPHA-V2 APPENDIX A REV. V2.1.1 — STAGE-2.1 E2E (f65738c), 5G+WIREGUARD, SELF-HEALING PORTPROXY & THREAT MODEL",
+      "date": "2026-12-12",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Hardened Appendix A (Rev. V2.1.1) of PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md incorporating Stage-2.1 Android E2E wire transmission (f65738c, 40/40 JUnit PASS, SignedMobilePcpV2Envelope.toWireMap()), live cellular 5G + Tailscale WireGuard field telemetry (1,663.1 ms round-trip, 14.5 tok/s, 3,086 QFN-64 FALCON-SIL clocks ACT_EN=2'b10, 0.00 EUR API), interface-pinned self-healing Windows PortProxy watchdog (100.75.159.115 & 192.168.1.17 only, 0.0.0.0 wildcards closed), and Section A.5 cryptographic threat boundaries.",
+      "artifacts": {
+        "node_alpha_v2_paper_v211": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_v211_sha256": "37598f2d90e2824287603993eb1767713c5a29125c7f9035d252e3f2a04f8a5e",
+        "appendix_a_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_a_mobile_tailscale_receipt.json",
+        "appendix_a_receipt_sha256": "902437d20f174bf2e490d0fa56955e5f6082c22ac48d24336b022641ab640962",
+        "sha256sums_manifest_sha256": "33ab40cbb08dc88f08d77cd219ec20cd970a42da185b20871b7d4dacceb834ac",
         "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
         "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
       }
