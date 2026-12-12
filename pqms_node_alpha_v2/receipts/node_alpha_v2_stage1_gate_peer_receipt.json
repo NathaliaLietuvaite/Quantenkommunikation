@@ -1,0 +1,35 @@
+{
+  "elapsed_s": 0.229,
+  "f_a2_1_corrupt_spec_veto": {
+    "act_en_bits": "2'b00",
+    "latency_ms": 52.855,
+    "passed": true,
+    "veto_reason": "VETO_SPEC_HASH_MISMATCH"
+  },
+  "f_a2_2_immutable_and_stage3_lock": {
+    "passed": true,
+    "rtl_write_act_en": "2'b00",
+    "rtl_write_reason": "VETO_IMMUTABLE_SILICON_GUARD",
+    "stage3_push_act_en": "2'b00",
+    "stage3_push_reason": "VETO_STAGE3_HUMAN_SOVEREIGNTY_LOCK"
+  },
+  "f_a2_6_autopoietic_self_positioning": {
+    "constitutional_rcf_floor": 0.68,
+    "passed": true,
+    "protective_veto_lessons_count": 3,
+    "self_positioning_sha256": "c297fc22d213f85b7b3dd5c313812cf30d676044afa2b19566720914394cae2d",
+    "self_tightened_rcf_floor": 0.71
+  },
+  "f_a2_7_pcp_v2_zero_debate_peer_handshake": {
+    "forged_peer_act_en": "2'b00",
+    "forged_peer_rejected": true,
+    "gb300_llm_tokens_used": 0,
+    "gb300_peer_act_en": "2'b10",
+    "gb300_peer_latency_ms": 23.854,
+    "gb300_peer_trusted": true,
+    "passed": true
+  },
+  "passed": true,
+  "stage": "STAGE_01_FALCON_SIL_GATE_SELF_POSITIONING_AND_PEER_MESH",
+  "verilator_clk_cycles": 11303
+}

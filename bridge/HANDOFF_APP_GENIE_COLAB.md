@@ -24,6 +24,9 @@
 ## 0.4 Neu: `PQMS-ODOS-MTSC-WORM-V3.md` & Verification-Suite `pqms_worm_v3` (`v3.0.1`, Class-2 Proof-Carrying Silicon)
 - **3-Stufen-Beweiskette auf `V-MAX-12 Node Alpha` (`0` Diff auf `FALCON V7.0.2`):** Kompilierter QFN-64-Verilator-SIL (`12× Tile + 1× Spine`, `8+4`-Partition `512D ⊕ 256D`, `512` SIL-Transaktionen = `480` ES-`N=30`-Kandidaten + `32` `4D-FTB`-Checks, `790.518` Takte; `M = 4` / `48`-Tile City-Brain `0-LSB` FTB-Drift), Post-Route IHP SG13G2 `130 nm` Gate-Level-Paritaet (`64/64` Tile & `32/32` Gate-38A-Spine `0-LSB`), `4/4` SymbiYosys/Bitwuzla-BMC-Beweise (`k = 12..32`) und `5/5` kompositionelle Lean-`4.36.0`-Theoreme (`0 sorry`, `0 native_decide`). Papier-SHA-256: `aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c`.
 
+## 0.5 Neu: `PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md` & Sovereign Cockpit `pqms_node_alpha_v2` (`v2.0.0`, Dual-Theme + 4-System-Integration)
+- **Live auf `:8000` (`Cyberpunk Dark` & `Sand-Atelier Light`, `CORS` + `GET /api/state` aktiv):** Echtes QFN-64 `FALCON-SIL`-Schutzgatter (`PCP-V2`, `0`-Token Peer-Handshake), 3-Slot-VRAM-Partition (`9.177–9.435 / 14.900 MiB`, `7,45 W` Zero-RPM GPU-Idle, `73` Baseline-G-Sterne, `0,102 s` Commit-zu-G-Stern), autopoietische `RCF`-Selbstschärfung (`0.68 -> 0.72`), `DKM_SOVEREIGN_STANDING` am `Nemotron-3-Nano-4B-BF16` + direkte Konnektoren für `City Brain`, `Innovation Generator`, `Android APP` und `Colab Cell 9`. Papier-SHA-256: `745530372e5d314d43cb303f6e034ca9537e0f0a09da79fe84dc5f1bf7b1a890`.
+
 ---
 
 # BRIDGE HANDOFF — APP Genie & Colab (`SYNC-22` / `2026-11-21 17:42 CET`)

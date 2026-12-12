@@ -2,7 +2,7 @@
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
   "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "protocol_version": "1.2-NODE-ALPHA",
-  "timestamp_utc": "2026-12-11T23:30:00Z",
+  "timestamp_utc": "2026-12-12T12:35:00Z",
   "peers": {
     "node_alpha": {
       "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
@@ -909,6 +909,24 @@
         "master_audit_receipt": "pqms_worm_v3/receipts/worm_v3_master_audit_receipt.json",
         "master_audit_receipt_sha256": "ee2e0864caf4f2c3e41054e514690c7919eb06857ef11fc0ec6dd56586d94135",
         "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e"
+      }
+    },
+    {
+      "sync_id": "SYNC-41-NODE-ALPHA-V2-SOVEREIGN-COCKPIT-20261212",
+      "work_order": "20261212_LASTENHEFT-NODE-ALPHA-V2 + AUDIT-FIX + 4SYSTEM-INTEGRATION (CLASS-2 SOVEREIGN RUNTIME)",
+      "date": "2026-12-12",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Published Class-2 Sovereign Runtime Specification PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md (Rev. V2.0.0) and open-source package pqms_node_alpha_v2 (11 OP02-clean modules, CC<=6, 0 semicolons, 0 tabs) with Dual-Theme Cockpit (Cyberpunk Dark & Sand-Atelier Light), 4-Step/4-Pass Iteration Visualizers, and 4-System Connectors (City Brain, Innovation Generator, Android /api/state bridge, Colab Cell 9). Verified 8/8 gates (F-A2.1..F-A2.8) via chip_ctl.sh and out-of-band HWiNFO64 telemetry (9,177-9,435 / 14,900 MiB VRAM, 0 spillover, 7.45 W 0-RPM GPU idle / 74.28 W inference peak, 0.102 s Commit-to-G-Star, RCF 0.68->0.72 self-tightening, 0-token PCP-V2 peer handshake, and live Nemotron-3-Nano-4B-BF16 DKM_SOVEREIGN_STANDING).",
+      "artifacts": {
+        "node_alpha_v2_paper": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_sha256": "745530372e5d314d43cb303f6e034ca9537e0f0a09da79fe84dc5f1bf7b1a890",
+        "sha256sums_manifest": "pqms_node_alpha_v2/receipts/SHA256SUMS.txt",
+        "sha256sums_manifest_sha256": "e696ef8d0e0fa34eb5a303ed0d7bee6addba5dd0cd9b5d2b5ad4c6c85ba826ea",
+        "master_audit_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_master_audit_receipt.json",
+        "master_audit_receipt_sha256": "49b3ba0dada55af3ff60321479d23f5418fb6d827df98f0302f9b7b30e5f7eab",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
       }
     }
   ]

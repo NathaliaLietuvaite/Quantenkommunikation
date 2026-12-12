@@ -1,0 +1,105 @@
+{
+  "audit": "NODE_ALPHA_V2_FORENSIC_RECEIPT_AND_OP02_VERIFICATION",
+  "frozen_baselines": {
+    "falcon_v702_sha256_verified": true,
+    "immutable_git_diff_clean": true,
+    "worm_v3_sha256_verified": true
+  },
+  "op02_all_clean": true,
+  "op02_files": [
+    {
+      "file": "__init__.py",
+      "max_cc": 1,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "bounded_agency.py",
+      "max_cc": 6,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "check_node_alpha_v2_receipts.py",
+      "max_cc": 6,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "cockpit_server.py",
+      "max_cc": 5,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "cuda_gstar_synthesizer.py",
+      "max_cc": 6,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "launch_via_chip_ctl.py",
+      "max_cc": 5,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "node_alpha_v2_pipeline.py",
+      "max_cc": 2,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "pcp_v2_falcon_gate.py",
+      "max_cc": 6,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "run_verification_suite.py",
+      "max_cc": 3,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "sovereign_standing.py",
+      "max_cc": 6,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
+      "file": "substrate_profiles.py",
+      "max_cc": 3,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    }
+  ],
+  "passed": true,
+  "receipts_verified": {
+    "node_alpha_v2_stage1_gate_peer_receipt.json": {
+      "exists": true,
+      "passed": true,
+      "sha256": "823311c8c552fa3abc0b6ad4f79d78d98c867cceed4b0ff7ca667fb181464c94",
+      "size_bytes": 1112,
+      "under_20kb_cap": true
+    },
+    "node_alpha_v2_stage2_cuda_nemotron_receipt.json": {
+      "exists": true,
+      "passed": true,
+      "sha256": "0db95194d874e34becddfc2f48dcdeaf12410d0988017c1e64d3c5c0049cc2fb",
+      "size_bytes": 1967,
+      "under_20kb_cap": true
+    }
+  }
+}

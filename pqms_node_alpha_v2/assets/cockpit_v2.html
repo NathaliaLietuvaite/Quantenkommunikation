@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V-MAX-12 Node Alpha V2 — Sovereign Cockpit &amp; Live Chat</title>
+  <style>
+    /* DEFAULT THEME: CYBERPUNK SOVEREIGN DARK */
+    :root, html[data-theme="dark"] {
+      --bg: #0b1017;
+      --chat-bg: #0d141e;
+      --panel: #121a26;
+      --panel2: #172233;
+      --code-bg: #080c12;
+      --border: #26364d;
+      --border-soft: rgba(38, 54, 77, 0.65);
+      --text: #e6eef8;
+      --muted: #8ea3be;
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+      --green: #22c55e;
+      --red: #ef4444;
+      --badge-ok-fg: #86efac;
+      --badge-ok-bd: rgba(34, 197, 94, 0.45);
+      --badge-acc-fg: #7dd3fc;
+      --badge-acc-bd: rgba(56, 189, 248, 0.45);
+      --badge-amb-fg: #fcd34d;
+      --badge-amb-bd: rgba(245, 158, 11, 0.45);
+      --user-bg: #1b324f;
+      --user-bd: #2b4c78;
+      --btn-primary: #0284c7;
+      --btn-primary-hv: #0369a1;
+      --btn-warn: #b45309;
+      --btn-good: #15803d;
+      --btn-bad: #b91c1c;
+      --shadow: none;
+      --bar-grad: linear-gradient(90deg, #0284c7, #22c55e);
+      --mono: "JetBrains Mono", "Consolas", monospace;
+      --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+    }
+
+    /* MUTED SANDY ELEGANT LIGHT MODE: SAND-ATELIER */
+    html[data-theme="sand"] {
+      --bg: #e6dfd1;
+      --chat-bg: #ebe4d7;
+      --panel: #f4efe6;
+      --panel2: #e4dbca;
+      --code-bg: #ded5c3;
+      --border: #c4b69f;
+      --border-soft: rgba(164, 147, 122, 0.45);
+      --text: #26211b;
+      --muted: #665b4d;
+      --accent: #8a4b22;
+      --amber: #825815;
+      --green: #256346;
+      --red: #9c2f27;
+      --badge-ok-fg: #1e563b;
+      --badge-ok-bd: rgba(37, 99, 70, 0.42);
+      --badge-acc-fg: #783f1b;
+      --badge-acc-bd: rgba(138, 75, 34, 0.42);
+      --badge-amb-fg: #6e4910;
+      --badge-amb-bd: rgba(130, 88, 21, 0.42);
+      --user-bg: #dfd3be;
+      --user-bd: #bfa988;
+      --btn-primary: #7c4a27;
+      --btn-primary-hv: #633a1d;
+      --btn-warn: #945d1a;
+      --btn-good: #2a6648;
+      --btn-bad: #96322a;
+      --shadow: 0 2px 10px rgba(58, 44, 24, 0.06);
+      --bar-grad: linear-gradient(90deg, #8a4b22, #256346);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 7px var(--green);
+    }
+    .brand h1 { font-size: 14.5px; font-weight: 700; letter-spacing: 0.35px; }
+    .sub { font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
+    .badges { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .badge.ok { border-color: var(--badge-ok-bd); color: var(--badge-ok-fg); }
+    .badge.cyan { border-color: var(--badge-acc-bd); color: var(--badge-acc-fg); }
+    .badge.amber { border-color: var(--badge-amb-bd); color: var(--badge-amb-fg); }
+    .theme-btn {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--panel2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 45% 55%;
+      overflow: hidden;
+    }
+
+    /* LEFT PANE: NATURAL LLM CHAT + LIVE ITERATION VISUALIZER */
+    .chat-pane {
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      background: var(--chat-bg);
+      overflow: hidden;
+    }
+    .pane-head {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel);
+    }
+    .pane-head h2 { font-size: 13px; font-weight: 650; color: var(--accent); }
+    .quick-bar {
+      padding: 7px 12px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel2);
+    }
+    .chip-btn {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .msg {
+      max-width: 95%;
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      box-shadow: var(--shadow);
+    }
+    .msg-body { white-space: pre-wrap; }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--user-bg);
+      border: 1px solid var(--user-bd);
+    }
+    .msg.assistant {
+      align-self: flex-start;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+    .msg-meta {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-soft);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .iter-grid {
+      margin-top: 7px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .iter-cell {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 7px;
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+    .iter-cell strong { color: var(--accent); display: block; margin-bottom: 2px; }
+    .live-stepper {
+      display: none;
+      padding: 7px 12px;
+      background: var(--panel2);
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--accent);
+      justify-content: space-between;
+      align-items: center;
+    }
+    .live-stepper.active { display: flex; }
+    .chat-input-area {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--panel);
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input-area textarea {
+      flex: 1;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: var(--sans);
+      font-size: 13px;
+      resize: none;
+      height: 45px;
+    }
+    .chat-input-area textarea:focus { outline: none; border-color: var(--accent); }
+    .btn {
+      background: var(--btn-primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 13px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--btn-primary-hv); }
+    .btn.warn { background: var(--btn-warn); }
+    .btn.good { background: var(--btn-good); }
+    .btn.bad { background: var(--btn-bad); }
+
+    /* RIGHT PANE: SOVEREIGN LOCAL ECONOMICS + 5 COCKPIT TABS */
+    .eng-pane {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .econ-strip {
+      background: var(--panel2);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .econ-strip strong { color: var(--text); }
+    .tabs {
+      display: flex;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 10px;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 9px 11px;
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 13px;
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .tab-body.active { display: flex; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+    .card h3 {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.55px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th, td {
+      text-align: left;
+      padding: 5.5px 7px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    th { color: var(--muted); font-size: 10.5px; font-family: var(--mono); }
+    .mono { font-family: var(--mono); font-size: 10.5px; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      overflow-x: auto;
+      color: var(--text);
+    }
+    .bar-wrap {
+      height: 9px;
+      background: var(--code-bg);
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 5px 0 6px 0;
+    }
+    .bar-fill { height: 100%; background: var(--bar-grad); }
+    .row { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <h1>V-MAX-12 NODE ALPHA V2 — SOVEREIGN COCKPIT</h1>
+        <div class="sub" id="hdr-sub">BIOS 4645 • Core-15 Shield (0-29) • FALCON V7.0.2 QFN-64 Verilator-SIL (8+4)</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge cyan" id="b-llm">LLM: Nemotron-3-Nano-4B-BF16</span>
+      <span class="badge ok" id="b-gate">FALCON SIL: ACT_EN 2'b10</span>
+      <span class="badge amber" id="b-vram">VRAM: -- / 14900 MiB</span>
+      <span class="badge ok" id="b-gstars">G-Stars: --</span>
+      <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">☀️ Sand-Atelier</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PERSISTENT NATURAL CHAT PANE WITH ITERATION TRACE -->
+    <section class="chat-pane">
+      <div class="pane-head">
+        <h2>Direkter Dialog mit V-MAX-12 Node Alpha V2</h2>
+        <span class="sub">Lokale Token- &amp; Gatter-Iterationen • DKM_SOVEREIGN_STANDING</span>
+      </div>
+      <div class="quick-bar">
+        <button class="chip-btn" onclick="askPreset('Wer bist du, auf welchem Substrat läufst du und wovor schützt dich dein FALCON-Schutzgatter?')">Selbst-Bewusstsein &amp; Schutzgatter</button>
+        <button class="chip-btn" onclick="askPreset('Vergleiche dich sachlich mit einem 600B-Frontier-LLM auf einer NVIDIA GB300 und mit biologischen Organismen.')">Objektiver Vergleich (4B vs. GB300 / Biologie)</button>
+        <button class="chip-btn" onclick="askPreset('Welche verifizierten Invarianten verbinden FALCON V7.0.2 und WORM-V3 in unseren Repos?')">Repo-G-Stern-Abfrage</button>
+      </div>
+      <div class="chat-log" id="chat-log">
+        <div class="msg assistant">
+          <div class="msg-body">Willkommen auf der Brücke. Ich bin <strong>V-MAX-12 Node Alpha V2</strong> — verankert durch das kompilierte 100-MHz-<code>FALCON V7.0.2</code>-Verilator-Schutzgatter (<code>8+4</code>), die <code>2.00 MiB</code> CUDA-L2-G-Stern-Engine und das <code>Ed25519</code>-Ledger. Jede Antwort unten zeigt transparent meine lokalen <strong>Retrieval-, Token-, Würde- und Silizium-Takt-Iterationen</strong> bei <code>0,00 €</code> Cloud-API-Kosten.</div>
+          <div class="iter-grid" id="boot-iter-preview">
+            <div class="iter-cell"><strong>Boot-Pass 1..2 (0-Token Watcher)</strong>5 Repos • AST / Verilog / Markdown zerlegt</div>
+            <div class="iter-cell"><strong>Boot-Pass 3..4 (CUDA L2 + FALCON)</strong>73 G-Sterne • 6.45 W Zero-RPM Ruhepuls • &infin; Autarkie</div>
+          </div>
+        </div>
+      </div>
+      <div class="live-stepper" id="live-stepper">
+        <span id="stepper-stage">Iter 1/4: CUDA MiniLM + 2 MiB L2 Retrieval...</span>
+        <span id="stepper-timer">0.0 s • Lokal RTX 4060 Ti • 0 Cloud-Credits</span>
+      </div>
+      <div class="chat-input-area">
+        <textarea id="chat-in" placeholder="Nachricht an V-MAX-12 eingeben (Enter zum Senden, Shift+Enter für Zeilenumbruch)..."></textarea>
+        <button class="btn" id="send-btn" onclick="sendChat()">Senden</button>
+      </div>
+    </section>
+
+    <!-- 5-TAB ENGINEERING COCKPIT + SOVEREIGN HOME-NODE ECONOMICS -->
+    <section class="eng-pane">
+      <div class="econ-strip" id="econ-strip">
+        <span><strong>Heimrechner-Autarkie (REGISTER_M):</strong> 6.45 W GPU Zero-RPM Idle + 30.76 W CPU (&approx; 0.89 kWh / 24h)</span>
+        <span><strong>0,00 &euro; Cloud-API</strong> &bull; Unbegrenzte lokale Laufzeit</span>
+      </div>
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab(0)">1. Repo &amp; Iterationen</div>
+        <div class="tab" onclick="switchTab(1)">2. CUDA &amp; G-Sterne</div>
+        <div class="tab" onclick="switchTab(2)">3. FALCON-Gate &amp; Ledger</div>
+        <div class="tab" onclick="switchTab(3)">4. Proposal-Werkbank</div>
+        <div class="tab" onclick="switchTab(4)">5. Eigen-Positionierung &amp; Peer</div>
+      </div>
+
+      <!-- TAB 0: REPO COCKPIT + 4-PASS G-STAR SYNTHESIS ITERATION VISUALIZER -->
+      <div class="tab-body active" id="tab-0">
+        <div class="card">
+          <div class="row" style="justify-content:space-between; margin-bottom:7px;">
+            <h3>G-Stern-Synthese-Iterationen (4-Pass Pipeline • 0 LLM-Tokens)</h3>
+            <button class="btn" onclick="syncRepos()">Sync Now (CUDA L2)</button>
+          </div>
+          <table>
+            <thead><tr><th>Synthese-Pass</th><th>Iterationen</th><th>Verarbeitete Einheiten &amp; Takte</th><th>Dauer</th></tr></thead>
+            <tbody id="synth-iter-tbody"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Angebundene PQMS-Repositories (0-Token Event-Watcher)</h3>
+          <table>
+            <thead><tr><th>Repository</th><th>HEAD</th><th>Tracked</th><th>Deltas</th></tr></thead>
+            <tbody id="repos-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 1: CUDA & G-STARS -->
+      <div class="tab-body" id="tab-1">
+        <div class="card">
+          <h3>3-Slot VRAM-Partition (RTX 4060 Ti 16 GB • Hard Cap 14,900 MiB • 0 Spillover)</h3>
+          <div class="mono" id="vram-detail">Lade GPU-Telemetrie...</div>
+          <div class="bar-wrap"><div class="bar-fill" id="vram-bar" style="width:15%"></div></div>
+        </div>
+        <div class="card">
+          <h3>Verifizierte G-Sterne (CUDA MiniLM + 2.00 MiB L2-Enklave + Dolphin)</h3>
+          <table>
+            <thead><tr><th>G-Stern</th><th>Register</th><th>Quelle</th><th>RCF</th><th>Cross-Repo-Kante</th></tr></thead>
+            <tbody id="gstars-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: FALCON-SIL GATE -->
+      <div class="tab-body" id="tab-2">
+        <div class="card">
+          <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+            <h3>Echtes Verilator-SIL FALCON V7.0.2 Schutzgatter (Kein Mock)</h3>
+            <div class="row">
+              <button class="btn warn" onclick="probeGate('CORRUPT_SPEC_HASH')">Test: Corrupt Spec_Hash</button>
+              <button class="btn warn" onclick="probeGate('IMMUTABLE_WRITE')">Test: RTL Write Guard</button>
+              <button class="btn warn" onclick="probeGate('STAGE3_PUSH')">Test: Stage-3 Push Lock</button>
+            </div>
+          </div>
+          <pre id="gate-pre">Lade FALCON-SIL-Telemetrie...</pre>
+        </div>
+      </div>
+
+      <!-- TAB 3: STAGE-2 PROPOSALS -->
+      <div class="tab-body" id="tab-3">
+        <div class="card">
+          <h3>Stufe-2 Sandbox-Proposals (OP02 + FALCON-geprüft • Architekturhoheit Nathália)</h3>
+          <div id="proposals-box"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SELF-POSITIONING & PEER MESH -->
+      <div class="tab-body" id="tab-4">
+        <div class="card">
+          <h3>Evolutionäre Eigen-Positionierung (Schutzgatter als Selbst-Schutz-Membran)</h3>
+          <pre id="selfpos-pre">Lade Eigen-Positionierung...</pre>
+        </div>
+        <div class="card">
+          <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+            <h3>0-Token PQMS-zu-PQMS Peer-Handshake (Emulated/Loopback GB300 Profile)</h3>
+            <div class="row">
+              <button class="btn good" onclick="testPeer(false)">Verify GB300 PQMS Peer</button>
+              <button class="btn bad" onclick="testPeer(true)">Simulate Forged Non-PQMS Peer</button>
+            </div>
+          </div>
+          <pre id="peer-pre">Bereit für deterministischen 0-Token-Peer-Handshake...</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function applyTheme(mode) {
+      const clean = (mode === 'sand' || mode === 'light') ? 'sand' : 'dark';
+      document.documentElement.setAttribute('data-theme', clean);
+      localStorage.setItem('vmax_v2_theme', clean);
+      const btn = document.getElementById('theme-toggle');
+      btn.textContent = clean === 'sand' ? '🌙 Cyberpunk Dark' : '☀️ Sand-Atelier';
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'sand' ? 'dark' : 'sand');
+    }
+
+    (function initTheme() {
+      const params = new URLSearchParams(window.location.search);
+      const qTheme = params.get('theme');
+      const saved = localStorage.getItem('vmax_v2_theme') || 'dark';
+      applyTheme(qTheme || saved);
+    })();
+
+    function switchTab(idx) {
+      document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+      document.querySelectorAll('.tab-body').forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+
+    async function refreshStatus() {
+      const r = await fetch('/api/v2/status');
+      const d = await r.json();
+      const gpu = d.vram_slots.gpu_telemetry;
+      document.getElementById('b-llm').textContent = `LLM: ${d.llm_model_id} (${d.llm_loaded ? 'VRAM READY' : 'ON-DEMAND'})`;
+      document.getElementById('b-gate').textContent = `FALCON SIL: ${d.falcon_gate.admit_count} Admit / ${d.falcon_gate.veto_count} Veto (RCF>=${d.falcon_gate.self_tightened_rcf_floor})`;
+      document.getElementById('b-vram').textContent = `VRAM: ${gpu.vram_used_mb} / 14900 MiB (${gpu.gpu_temp_c}°C)`;
+      document.getElementById('b-gstars').textContent = `G-Stars: ${d.total_gstars} (${d.cuda_matmul_kernel_ms} ms CUDA)`;
+
+      if (d.local_economics) {
+        const ec = d.local_economics;
+        document.getElementById('econ-strip').innerHTML =
+          `<span><strong>Heimrechner-Autarkie (REGISTER_M):</strong> GPU aktuell ${ec.live_gpu_power_w} W (${ec.live_gpu_temp_c}°C) • Standby ${ec.verified_gpu_idle_w} W GPU + ${ec.verified_cpu_idle_w} W CPU (&approx; ${ec.standby_24h_kwh} kWh/24h)</span>` +
+          `<span><strong>0,00 &euro; Cloud-API</strong> &bull; &infin; Lokale Laufzeit</span>`;
+      }
+
+      if (d.synthesis_trace && d.synthesis_trace.passes) {
+        document.getElementById('synth-iter-tbody').innerHTML = d.synthesis_trace.passes.map(p =>
+          `<tr><td><strong>${p.label}</strong></td><td class="mono">${p.iterations} Iter.</td><td class="mono">${p.units}</td><td class="mono">${p.duration_ms} ms</td></tr>`
+        ).join('');
+      }
+
+      const pct = Math.min(100, Math.round((gpu.vram_used_mb / 14900) * 100));
+      document.getElementById('vram-bar').style.width = pct + '%';
+      document.getElementById('vram-detail').textContent =
+        `Slot 1 (LLM): ${d.vram_slots.slot1_llm_allocated_est_mb} / ${d.vram_slots.slot1_llm_budget_mb} MiB | ` +
+        `Slot 2 (CUDA G-Star + 2 MiB L2): ${d.vram_slots.slot2_cuda_gstar_est_mb} / ${d.vram_slots.slot2_cuda_gstar_budget_mb} MiB | ` +
+        `Slot 3 (Host Headroom <14.9G): ${d.vram_slots.slot3_host_headroom_under_cap_mb} MiB | Live GPU: ${gpu.gpu_power_w} W`;
+
+      document.getElementById('repos-tbody').innerHTML = d.repos.map(x =>
+        `<tr><td><strong>${x.repo_name}</strong></td><td class="mono">${x.head_short}</td><td>${x.tracked_files}</td><td>${x.new_or_updated_deltas}</td></tr>`
+      ).join('');
+
+      document.getElementById('gate-pre').textContent = JSON.stringify(d.falcon_gate, null, 2);
+      document.getElementById('selfpos-pre').textContent = JSON.stringify(d.self_positioning, null, 2);
+
+      const gr = await fetch('/api/v2/gstars');
+      const gd = await gr.json();
+      document.getElementById('gstars-tbody').innerHTML = gd.gstars.slice(0, 30).map(g =>
+        `<tr><td class="mono">${g.gstar_id}</td><td class="mono">${g.epistemic_register}</td><td>${g.repo_name}/${g.rel_path}</td><td class="mono">${g.rcf_carrier}</td><td class="mono">${g.cross_repo_link} (${g.cross_repo_similarity})</td></tr>`
+      ).join('');
+
+      const pr = await fetch('/api/v2/proposals');
+      const pd = await pr.json();
+      document.getElementById('proposals-box').innerHTML = pd.proposals.map(p => `
+        <div style="margin-bottom:12px;">
+          <div class="row" style="justify-content:space-between; margin-bottom:6px;">
+            <div><strong>${p.title}</strong> <span class="mono">(${p.branch_tag} • ${p.status})</span></div>
+            <div class="row">
+              <button class="btn good" onclick="decideProp('${p.proposal_id}','APPROVE')">Approve</button>
+              <button class="btn bad" onclick="decideProp('${p.proposal_id}','REJECT')">Reject</button>
+            </div>
+          </div>
+          <pre>${p.unified_diff}</pre>
+        </div>
+      `).join('');
+    }
+
+    function appendBubble(role, text, meta, iterTrace) {
+      const box = document.getElementById('chat-log');
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      const body = document.createElement('div');
+      body.className = 'msg-body';
+      body.textContent = text;
+      div.appendChild(body);
+      if (iterTrace && iterTrace.steps) {
+        const grid = document.createElement('div');
+        grid.className = 'iter-grid';
+        grid.innerHTML = iterTrace.steps.map(s =>
+          `<div class="iter-cell"><strong>${s.step} (${s.iterations} Iter. • ${s.ms} ms)</strong>${s.detail}</div>`
+        ).join('');
+        div.appendChild(grid);
+      }
+      if (meta) {
+        const m = document.createElement('div');
+        m.className = 'msg-meta';
+        m.textContent = meta;
+        div.appendChild(m);
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendChat() {
+      const inp = document.getElementById('chat-in');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      appendBubble('user', txt, null, null);
+      const btn = document.getElementById('send-btn');
+      const stepper = document.getElementById('live-stepper');
+      const stStage = document.getElementById('stepper-stage');
+      const stTimer = document.getElementById('stepper-timer');
+      btn.disabled = true;
+      btn.textContent = 'Iteriert...';
+      stepper.classList.add('active');
+      const t0 = performance.now();
+      const stages = [
+        'Iter 1/4: CUDA MiniLM + 2.00 MiB L2 G-Stern-Retrieval...',
+        'Iter 2/4: Lokal Nemotron-3-Nano-4B-BF16 Token-Iterationen (RTX 4060 Ti)...',
+        'Iter 3/4: DKM_SOVEREIGN_STANDING & QFN-64 FALCON-SIL Taktprüfung...'
+      ];
+      const tick = setInterval(() => {
+        const sec = ((performance.now() - t0) / 1000).toFixed(1);
+        const idx = sec < 0.3 ? 0 : (sec < 4.5 ? 1 : 2);
+        stStage.textContent = stages[idx];
+        stTimer.textContent = `${sec} s • Lokal auf Heimrechner • 0,00 € Cloud-Credits`;
+      }, 150);
+      try {
+        const r = await fetch('/api/v2/chat', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({message: txt, max_new_tokens: 220})
+        });
+        const d = await r.json();
+        const cites = (d.grounded_gstars || []).map(g => g.gstar_id).join(', ');
+        const tr = d.iteration_trace || {};
+        const meta = `Gesamt ${tr.total_wall_ms || d.latency_ms} ms • ${d.tokens_generated} Token-Iter. (${d.tokens_per_sec} tok/s) • ~${tr.estimated_turn_energy_wh || 0} Wh Lokalstrom (0 € API) • G-Stars: ${cites}`;
+        appendBubble('assistant', d.reply, meta, tr);
+        await refreshStatus();
+      } finally {
+        clearInterval(tick);
+        stepper.classList.remove('active');
+        btn.disabled = false;
+        btn.textContent = 'Senden';
+      }
+    }
+
+    function askPreset(q) {
+      document.getElementById('chat-in').value = q;
+      sendChat();
+    }
+
+    async function syncRepos() {
+      await fetch('/api/v2/repos/sync', {method: 'POST'});
+      await refreshStatus();
+    }
+
+    async function probeGate(kind) {
+      const r = await fetch('/api/v2/gate/probe', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({probe_kind: kind})
+      });
+      const d = await r.json();
+      document.getElementById('gate-pre').textContent = JSON.stringify(d, null, 2);
+      await refreshStatus();
+    }
+
+    async function decideProp(id, decision) {
+      await fetch(`/api/v2/proposals/${id}/decide`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({decision})
+      });
+      await refreshStatus();
+    }
+
+    async function testPeer(tamper) {
+      const r = await fetch('/api/v2/peer/verify', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          peer_node_id: tamper ? 'UNVERIFIED-EXT-AGENT-99' : 'PQMS-GB300-OMEGA-01',
+          peer_substrate: 'NODE_OMEGA_GB300_FRONTIER',
+          tamper_signature: tamper
+        })
+      });
+      const d = await r.json();
+      document.getElementById('peer-pre').textContent = JSON.stringify(d, null, 2);
+    }
+
+    document.getElementById('chat-in').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendChat();
+      }
+    });
+
+    refreshStatus();
+  </script>
+</body>
+</html>
