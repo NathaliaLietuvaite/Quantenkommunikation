@@ -2,7 +2,7 @@
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
   "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "protocol_version": "1.2-NODE-ALPHA",
-  "timestamp_utc": "2026-12-13T12:55:00Z",
+  "timestamp_utc": "2026-12-13T13:12:00Z",
   "peers": {
     "node_alpha": {
       "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
@@ -976,6 +976,23 @@
         "appendix_b_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_b_homeostasis_receipt.json",
         "appendix_b_receipt_sha256": "8e7cf0e63ba6083c743d95fc4922b542b80a2e2a7f330642657e4f1704e1c22f",
         "sha256sums_manifest_sha256": "28028d1f72c1ff3af826ee0ef188a7ce9913509862c264c8a556885f9b9cce3a",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+      }
+    },
+    {
+      "sync_id": "SYNC-45-NODE-ALPHA-V2-APPENDIX-B-PRECISION-HARDENED-20261213",
+      "work_order": "NODE-ALPHA-V2 APPENDIX B REV. V2.2.1 — WERKSTATT-01 PRECISION HARDENING (36-EPOCH RCF CORRIDOR & SUB-0.8188 CONTINUITY, 502 + 76x3086 = 235038 CLOCK BALANCE, DISCRETE VOID TICKS & DECLARATIVE TRANSDUCTION BOUNDARY)",
+      "date": "2026-12-13",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Precision-hardened Appendix B (Rev. V2.2.1) of PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md and pqms_node_alpha_v2/__init__.py (v2.2.1): documented exact 36-epoch RCF profile (Phase I 0.8100, Phase II 0.6200/0.6400, Phase III diagnostic KATs 0.8850 + 17 productive tasks 0.8350 with deterministic [0.8188 -> 0.7784 -> 0.7517 -> 0.7341] sub-band continuity), closed exact QFN-64 Verilator FALCON-SIL clock balance (502 cold-reset/DBG_SPI unlock + 76 x 3,086 8+4 evaluations = 235,038 clocks), clarified 1,000 discrete zero-novelty control ticks, and explicitly framed §B.4 as a declarative control-systems transduction schema under external Stage-3 human governance.",
+      "artifacts": {
+        "node_alpha_v2_paper_v221": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_v221_sha256": "b8433d7c3fe67710650167ee29bdc00245a458b5e7afea2ec310d63f5c76abc4",
+        "appendix_b_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_b_homeostasis_receipt.json",
+        "appendix_b_receipt_sha256": "8e7cf0e63ba6083c743d95fc4922b542b80a2e2a7f330642657e4f1704e1c22f",
+        "sha256sums_manifest_sha256": "02ecc0a4c37f9f5b193ad59222601b9601329a0468bb82053d4108ebe0e44360",
         "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
         "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
       }
