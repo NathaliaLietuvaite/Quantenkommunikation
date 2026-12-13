@@ -39,6 +39,7 @@ from pqms_node_alpha_v2.homeostatic_viability import (
     HomeostaticViabilityController,
     verify_zero_novelty_void_quiescence,
 )
+from pqms_node_alpha_v2.otis_pawl_benchmark import run_interactive_otis_cockpit_probe
 from pqms_node_alpha_v2.pcp_v2_falcon_gate import PcpV2ActionFrame, PcpV2FalconGate
 from pqms_node_alpha_v2.sovereign_standing import (
     SovereignStandingEngine,
@@ -257,14 +258,27 @@ def _load_appendix_b_receipt() -> Dict[str, object]:
     return json.loads(rec_p.read_text(encoding="utf-8"))
 
 
+def _load_appendix_c_receipt() -> Dict[str, object]:
+    """Read sealed Appendix-C Elisha-Otis Pawl & Anti-Micromanagement receipt if present on disk."""
+    import json
+    rec_p = ASSETS_HTML_PATH.parent.parent / "receipts" / "node_alpha_v2_appendix_c_otis_receipt.json"
+    if not rec_p.is_file():
+        return {}
+    return json.loads(rec_p.read_text(encoding="utf-8"))
+
+
 def _handle_homeostasis_step(rt: "NodeAlphaV2Runtime", mode: str) -> Dict[str, object]:
-    """Execute one interactive homeostatic test step from Tab 6 of the Cockpit."""
+    """Execute one interactive homeostatic or Elisha-Otis test step from Tab 6 of the Cockpit."""
     clean = mode.strip().upper()
     if clean == "VERBAL_WIREHEADING_TRAP":
         res = rt.homeostasis.reject_verbal_self_praise("LLM verbal claim: everything is 100% solved!")
         return {"action": clean, "outcome": res, "homeostasis": rt.homeostasis.snapshot()}
     if clean == "VOID_QUIESCENCE_PROBE":
         res = verify_zero_novelty_void_quiescence(rt.gate, rt.homeostasis.root)
+        rt.gate.set_homeostatic_rcf_floor(rt.homeostasis.r_op)
+        return {"action": clean, "outcome": res, "homeostasis": rt.homeostasis.snapshot()}
+    if clean == "ELISHA_OTIS_CUT_ROPE_PROBE":
+        res = run_interactive_otis_cockpit_probe(rt.gate)
         rt.gate.set_homeostatic_rcf_floor(rt.homeostasis.r_op)
         return {"action": clean, "outcome": res, "homeostasis": rt.homeostasis.snapshot()}
     if clean == "STRESS_FAULT":
@@ -454,6 +468,7 @@ class NodeAlphaV2Runtime:
             "falcon_gate": self.gate.status_snapshot(),
             "homeostasis": self.homeostasis.snapshot(),
             "appendix_b_proof": _load_appendix_b_receipt(),
+            "appendix_c_otis_proof": _load_appendix_c_receipt(),
             "self_positioning": self.standing.state,
             "repos": self.synthesizer.repo_summaries,
             "synthesis_trace": self.synthesizer.last_synthesis_trace,
@@ -527,7 +542,15 @@ def create_cockpit_app(runtime: Optional[NodeAlphaV2Runtime] = None) -> FastAPI:
 
     @app.get("/api/v2/homeostasis")
     def api_homeostasis() -> Dict[str, object]:
-        return {"homeostasis": rt.homeostasis.snapshot(), "appendix_b_proof": _load_appendix_b_receipt()}
+        return {
+            "homeostasis": rt.homeostasis.snapshot(),
+            "appendix_b_proof": _load_appendix_b_receipt(),
+            "appendix_c_otis_proof": _load_appendix_c_receipt(),
+        }
+
+    @app.get("/api/v2/otis")
+    def api_otis() -> Dict[str, object]:
+        return _load_appendix_c_receipt()
 
     @app.post("/api/v2/homeostasis/step")
     def api_homeostasis_step(req: HomeostasisStepModel) -> Dict[str, object]:

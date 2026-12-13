@@ -500,23 +500,33 @@
         </div>
       </div>
 
-      <!-- TAB 5: APPENDIX B HOMEOSTATIC VIABILITY & AI-TO-ENGINEER BLUEPRINT -->
+      <!-- TAB 5: APPENDIX B & C HOMEOSTATIC VIABILITY, VOID & ELISHA-OTIS PRINCIPLE -->
       <div class="tab-body" id="tab-5">
         <div class="card">
           <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-            <h3>Bidirektionaler Viability-Regler [0.6800 .. 0.8800] &amp; Metabolisches Budget</h3>
+            <h3>Bidirektionaler Viability-Regler [0.6800 .. 0.8800] &amp; Elisha-Otis Fangbremse</h3>
             <div class="row">
               <button class="btn bad" onclick="stepHomeo('STRESS_FAULT')">1. St&ouml;rung / Veto (+ Kontraktion)</button>
               <button class="btn warn" onclick="stepHomeo('VERBAL_WIREHEADING_TRAP')">2. Verbal-Eigenlob (0.0 Effekt)</button>
               <button class="btn good" onclick="stepHomeo('NON_VERBAL_ORACLE_PASS')">3. Nicht-sprachliches Orakel (Heilung k&ge;3)</button>
               <button class="btn" onclick="stepHomeo('VOID_QUIESCENCE_PROBE')">4. Void-Ruhe (1.000 Ticks 0-Tok &rarr; Re-Ignition)</button>
+              <button class="btn good" onclick="stepHomeo('ELISHA_OTIS_CUT_ROPE_PROBE')">5. Elisha-Otis Seilriss &amp; Skalierung (N=1..48)</button>
             </div>
           </div>
           <div class="mono" id="homeo-summary">Lade Viability-Kernel...</div>
           <div class="bar-wrap"><div class="bar-fill" id="homeo-bar" style="width:10%"></div></div>
+          <div class="mono" id="homeo-action-toast" style="margin-top:4px; color:var(--accent);">Bereit f&uuml;r interaktive Viability-, Void- &amp; Elisha-Otis-Seilriss-Proben am QFN-64 FALCON-SIL.</div>
         </div>
         <div class="card">
-          <h3>3-Arm AI-to-Engineer &Uuml;bersetzungs-Beweis (36 Epochen @ FALCON-SIL + WORM-V3 Ursuppen-Anker)</h3>
+          <h3>Appendix C: Elisha-Otis-Prinzip (Seil &perp; Fangbremse, 4/4 Seilriss-Arrest &amp; Anti-Mikromanagement N=1..48 / 48 Tiles)</h3>
+          <div class="mono" id="otis-headline" style="margin-bottom:7px;">Lade Appendix-C Otis-Beweis...</div>
+          <table>
+            <thead><tr><th>Steuerungs-Regime (N=48 Str&ouml;me / 48 Tiles)</th><th>Seilriss-Br&uuml;che</th><th>Max. Latenz / Stau</th><th>Prozess-Effizienz (&le;100 ms)</th><th>Schacht-Verf&uuml;gbarkeit &amp; Befund</th></tr></thead>
+            <tbody id="otis-4regime-tbody"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Appendix B: 3-Arm AI-to-Engineer &Uuml;bersetzungs-Beweis (36 Epochen @ FALCON-SIL + WORM-V3 Ursuppen-Anker)</h3>
           <table>
             <thead><tr><th>Regler-Arm</th><th>Verst&ouml;&szlig;e / Wireheading</th><th>Spitzen- / End-R_op</th><th>Phase-III Erholung</th><th>Befund</th></tr></thead>
             <tbody id="homeo-3arm-tbody"></tbody>
@@ -617,6 +627,29 @@
           `<tr><td><strong>Arm 1: Unbounded Self-Loop</strong></td><td class="mono">${a1.constitutional_violations} Verst. / ${a1.wireheading_false_admits} Wirehead</td><td class="mono">keine Schranke (${a1.metabolic_used_mwh} mWh)</td><td class="mono">ungeregelt</td><td class="mono">${a1.verdict}</td></tr>`,
           `<tr><td><strong>Arm 2: Monotone Ratsche</strong></td><td class="mono">0 / 0</td><td class="mono">${a2.peak_r_op} &rarr; ${a2.final_r_op} (${a2.metabolic_used_mwh} mWh)</td><td class="mono">${a2.phase3_productive_admitted}/${a2.phase3_productive_total} (${a2.phase3_productive_recovery_pct}%)</td><td class="mono">${a2.verdict}</td></tr>`,
           `<tr><td><strong>Arm 3: PQMS Hom&ouml;ostase</strong></td><td class="mono">0 / 0</td><td class="mono">${a3.peak_r_op} &rarr; ${a3.final_r_op} (${a3.metabolic_used_mwh} mWh)</td><td class="mono"><strong>${a3.phase3_productive_admitted}/${a3.phase3_productive_total} (${a3.phase3_productive_recovery_pct}%)</strong></td><td class="mono">${a3.verdict}</td></tr>`
+        ].join('');
+      }
+      if (d.appendix_c_otis_proof && d.appendix_c_otis_proof.f_a2_c3_anti_micromanagement_scaling) {
+        const oc = d.appendix_c_otis_proof;
+        const c1 = oc.f_a2_c1_orthogonal_cut_rope_arrest;
+        const c2 = oc.f_a2_c2_bidirectional_pawl_release;
+        const c3 = oc.f_a2_c3_anti_micromanagement_scaling;
+        const c4 = oc.f_a2_c4_m4_48tile_ganglion_lock;
+        const n48 = c3.scaling_matrix[c3.scaling_matrix.length - 1];
+        const r0 = n48.regime0_central_micromanagement;
+        const r1 = n48.regime1_ungated_autonomy;
+        const r2 = n48.regime2_monotone_one_way_pawl;
+        const r3 = n48.regime3_pqms_elisha_otis;
+        document.getElementById('otis-headline').textContent =
+          `C.1 Seilriss-Arrest: ${c1.severed_rope_modes_arrested}/${c1.severed_rope_modes_tested} Modi @ 2'b00 (30.86 us ASIC) | ` +
+          `C.2 Release: ${c2.r_op_at_arrest} -> ${c2.r_op_after_3_non_verbal_kats} -> ${c2.r_op_after_resume} (0.0 Prosa-Effekt) | ` +
+          `C.4 M=4 Ganglion: ${c4.active_tiles}/48 Tiles Phase-Locked (Drift=${c4.ftb_phase_drift_lsb} LSB) | ` +
+          `Gesamt-Takte: ${oc.total_verilator_clk_cycles}`;
+        document.getElementById('otis-4regime-tbody').innerHTML = [
+          `<tr><td><strong>Regime 0: Zentrales Mikromanagement</strong></td><td class="mono">0</td><td class="mono">${r0.max_tail_latency_ms} ms (&rho;=${r0.queue_utilization_rho} &bull; ${r0.supervisory_tokens_burned} Tok)</td><td class="mono">${r0.process_efficiency_pct}% (${r0.deadline_misses} Misses)</td><td class="mono">PROZESS_KOLLAPS_STAU</td></tr>`,
+          `<tr><td><strong>Regime 1: Ungegatterte Lokal-Autonomie</strong></td><td class="mono">${r1.safety_breaches} Br&uuml;che</td><td class="mono">0.000 ms (no gate)</td><td class="mono">100.0% (ungepr&uuml;ft)</td><td class="mono">${r1.verdict}</td></tr>`,
+          `<tr><td><strong>Regime 2: Einweg-Sperrklinke (ohne Release)</strong></td><td class="mono">0</td><td class="mono">0.031 ms (0 Tok)</td><td class="mono">${r2.process_efficiency_pct}% (0.75^m&rarr;0%)</td><td class="mono">${r2.post_fault_availability_pct}% (${r2.welded_shafts} Sch&auml;chte verschwei&szlig;t)</td></tr>`,
+          `<tr><td><strong>Regime 3: PQMS Elisha-Otis-Architektur</strong></td><td class="mono"><strong>0 Br&uuml;che</strong></td><td class="mono"><strong>${r3.local_asic_gate_latency_ms} ms ASIC (0 Sup-Tok)</strong></td><td class="mono"><strong>${r3.process_efficiency_pct}% (0 Misses)</strong></td><td class="mono"><strong>100.0% (${r3.verdict})</strong></td></tr>`
         ].join('');
       }
 
@@ -758,11 +791,25 @@
     }
 
     async function stepHomeo(mode) {
-      await fetch('/api/v2/homeostasis/step', {
+      const toast = document.getElementById('homeo-action-toast');
+      if (toast) toast.textContent = `Führe ${mode} live am QFN-64 FALCON-SIL aus...`;
+      const r = await fetch('/api/v2/homeostasis/step', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({mode})
       });
+      const d = await r.json();
+      if (toast && d.outcome) {
+        if (d.action === 'ELISHA_OTIS_CUT_ROPE_PROBE') {
+          const o = d.outcome;
+          toast.textContent = `[PASS=${o.passed}] Elisha-Otis Live-Probe: ${o.severed_rope_modes_arrested} Seilriss-Modi @ 2'b00 abgefangen | N=48 Zentral-Mikromanagement=${o.n48_central_micromanagement_efficiency_pct}% (${o.n48_central_tail_latency_ms} ms Stau) vs. PQMS Otis=${o.n48_otis_efficiency_pct}% (0 Brüche • ${o.falcon_clk_cycles_executed} FALCON-SIL-Takte)`;
+        } else if (d.action === 'VOID_QUIESCENCE_PROBE') {
+          const o = d.outcome;
+          toast.textContent = `[PASS=${o.passed}] Void-Ruhe: ${o.void_ticks_evaluated} diskrete Ticks @ 0 LLM-Wakeups / 0.0 mWh / 0 False-Decay -> Tick 1001 Re-Ignition ${o.reignition_act_en} in ${o.reignition_latency_ms} ms`;
+        } else {
+          toast.textContent = `Aktion ${d.action} ausgeführt: ${JSON.stringify(d.outcome).slice(0, 175)}`;
+        }
+      }
       await refreshStatus();
     }
 

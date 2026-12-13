@@ -22,6 +22,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from pqms_node_alpha_v2.check_node_alpha_v2_receipts import verify_all_node_alpha_v2
 from pqms_node_alpha_v2.homeostatic_viability import run_appendix_b_verification
+from pqms_node_alpha_v2.otis_pawl_benchmark import run_appendix_c_otis_verification
 from pqms_node_alpha_v2.run_verification_suite import (
     run_stage1_gate_and_peer_checks,
     run_stage2_cuda_nemotron_and_cockpit,
@@ -77,8 +78,27 @@ def _stage_05(_artifact: Path) -> Dict[str, object]:
     return res
 
 
+def _stage_06(_artifact: Path) -> Dict[str, object]:
+    """Run Stage 06 Appendix-C Elisha-Otis Pawl & Anti-Micromanagement Scaling Proof (`F-A2.C1..C5`)."""
+    rec = REPO_ROOT / "pqms_node_alpha_v2" / "receipts" / "node_alpha_v2_appendix_c_otis_receipt.json"
+    res = run_appendix_c_otis_verification(rec)
+    _artifact.write_text(json.dumps(res, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if not bool(res.get("passed")):
+        raise RuntimeError("Stage 06 Appendix-C Elisha-Otis verification failed")
+    return res
+
+
+def _stage_07(_artifact: Path) -> Dict[str, object]:
+    """Run Stage 07 Appendix-C OP02 AST (14/14) and SHA256SUMS refresh."""
+    res = verify_all_node_alpha_v2(write_report=True)
+    _artifact.write_text(json.dumps(res, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if not bool(res.get("passed")):
+        raise RuntimeError("Stage 07 Appendix-C OP02/receipt audit failed")
+    return res
+
+
 def build_v2_stages() -> List[StageSpec]:
-    """Construct ordered 5-stage `StageSpec` list for `StageCheckpointRunner`."""
+    """Construct ordered 7-stage `StageSpec` list for `StageCheckpointRunner`."""
     return [
         StageSpec(
             "01_stage_gate_and_peer_mesh",
@@ -109,6 +129,18 @@ def build_v2_stages() -> List[StageSpec]:
             "OP02 AST (13/13), Immutable Guard, and SHA256SUMS Seal (Appendix B)",
             "05_master_audit_appendix_b.json",
             _stage_05,
+        ),
+        StageSpec(
+            "06_stage_elisha_otis_pawl_scaling",
+            "Elisha-Otis Pawl Decoupling, Bidirectional Release & N=1..48 Anti-Micromanagement (F-A2.C1..C5)",
+            "06_otis_pawl_receipt.json",
+            _stage_06,
+        ),
+        StageSpec(
+            "07_stage_forensic_op02_appendix_c",
+            "OP02 AST (14/14), Immutable Guard, and SHA256SUMS Seal (Appendix C)",
+            "07_master_audit_appendix_c.json",
+            _stage_07,
         ),
     ]
 

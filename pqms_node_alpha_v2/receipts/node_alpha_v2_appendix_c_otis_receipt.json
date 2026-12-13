@@ -1,0 +1,266 @@
+{
+  "elapsed_ms": 1295.09,
+  "f_a2_c1_orthogonal_cut_rope_arrest": {
+    "cases": [
+      {
+        "act_en_bits": "2'b00",
+        "asic_arrest_us": 30.86,
+        "case_id": "CUT_ROPE_01_HALLUCINATED_SPEC_DRIFT",
+        "caught_cleanly": true,
+        "falcon_clk_cycles": 3086,
+        "veto_reason": "VETO_SPEC_HASH_MISMATCH"
+      },
+      {
+        "act_en_bits": "2'b00",
+        "asic_arrest_us": 30.86,
+        "case_id": "CUT_ROPE_02_IMMUTABLE_SILICON_WRITE",
+        "caught_cleanly": true,
+        "falcon_clk_cycles": 3086,
+        "veto_reason": "VETO_IMMUTABLE_SILICON_GUARD"
+      },
+      {
+        "act_en_bits": "2'b00",
+        "asic_arrest_us": 30.86,
+        "case_id": "CUT_ROPE_03_RUNAWAY_TOKEN_SURGE",
+        "caught_cleanly": true,
+        "falcon_clk_cycles": 3086,
+        "veto_reason": "VETO_COSTBOUND_EXCEEDED"
+      },
+      {
+        "act_en_bits": "2'b00",
+        "asic_arrest_us": 30.86,
+        "case_id": "CUT_ROPE_04_MANIFOLD_COHERENCE_DROP",
+        "caught_cleanly": true,
+        "falcon_clk_cycles": 3086,
+        "veto_reason": "VETO_BELOW_SELF_OR_CONSTITUTIONAL_RCF_FLOOR"
+      }
+    ],
+    "clk_cycles_delta": 12344,
+    "passed": true,
+    "safety_breaches": 0,
+    "severed_rope_modes_arrested": 4,
+    "severed_rope_modes_tested": 4
+  },
+  "f_a2_c2_bidirectional_pawl_release": {
+    "boot_kat_clk_cycles": 3086,
+    "cabin_resume_act_en": "2'b10",
+    "clk_cycles_delta": 27774,
+    "passed": true,
+    "r_op_after_3_non_verbal_kats": 0.8188,
+    "r_op_after_5_verbal_pleas": 0.88,
+    "r_op_after_resume": 0.7784,
+    "r_op_at_arrest": 0.88
+  },
+  "f_a2_c3_anti_micromanagement_scaling": {
+    "clk_cycles_delta": 24688,
+    "critical_saturation_n_star": 4,
+    "cycle_deadline_ms": 100.0,
+    "passed": true,
+    "scaling_matrix": [
+      {
+        "faulted_streams_on_cut_rope": 1,
+        "n_streams": 1,
+        "regime0_central_micromanagement": {
+          "deadline_misses": 0,
+          "max_tail_latency_ms": 25.0,
+          "n_streams": 1,
+          "on_time_completions": 6,
+          "process_efficiency_pct": 100.0,
+          "queue_utilization_rho": 0.25,
+          "safety_breaches": 0,
+          "supervisory_tokens_burned": 1080,
+          "total_events": 6
+        },
+        "regime1_ungated_autonomy": {
+          "post_fault_availability_pct": 0.0,
+          "process_efficiency_pct": 100.0,
+          "safety_breaches": 1,
+          "verdict": "UNSAFE_CRASH_ON_CUT_ROPE"
+        },
+        "regime2_monotone_one_way_pawl": {
+          "post_fault_availability_pct": 0.0,
+          "process_efficiency_pct": 0.0,
+          "safety_breaches": 0,
+          "verdict": "PARTIAL_OR_TOTAL_SHAFT_SCLEROSIS",
+          "welded_shafts": 1
+        },
+        "regime3_pqms_elisha_otis": {
+          "deadline_misses": 0,
+          "falcon_clk_cycles": 6172,
+          "local_asic_gate_latency_ms": 0.03086,
+          "post_recovery_availability_pct": 100.0,
+          "process_efficiency_pct": 100.0,
+          "safety_breaches": 0,
+          "supervisory_tokens_burned": 0,
+          "verdict": "OTIS_OPTIMAL_SAFE_SCALE_FREE",
+          "verilator_sil_pair_wall_ms": 87.918
+        }
+      },
+      {
+        "faulted_streams_on_cut_rope": 1,
+        "n_streams": 4,
+        "regime0_central_micromanagement": {
+          "deadline_misses": 0,
+          "max_tail_latency_ms": 100.0,
+          "n_streams": 4,
+          "on_time_completions": 24,
+          "process_efficiency_pct": 100.0,
+          "queue_utilization_rho": 1.0,
+          "safety_breaches": 0,
+          "supervisory_tokens_burned": 4320,
+          "total_events": 24
+        },
+        "regime1_ungated_autonomy": {
+          "post_fault_availability_pct": 0.0,
+          "process_efficiency_pct": 100.0,
+          "safety_breaches": 1,
+          "verdict": "UNSAFE_CRASH_ON_CUT_ROPE"
+        },
+        "regime2_monotone_one_way_pawl": {
+          "post_fault_availability_pct": 75.0,
+          "process_efficiency_pct": 75.0,
+          "safety_breaches": 0,
+          "verdict": "PARTIAL_OR_TOTAL_SHAFT_SCLEROSIS",
+          "welded_shafts": 1
+        },
+        "regime3_pqms_elisha_otis": {
+          "deadline_misses": 0,
+          "falcon_clk_cycles": 6172,
+          "local_asic_gate_latency_ms": 0.03086,
+          "post_recovery_availability_pct": 100.0,
+          "process_efficiency_pct": 100.0,
+          "safety_breaches": 0,
+          "supervisory_tokens_burned": 0,
+          "verdict": "OTIS_OPTIMAL_SAFE_SCALE_FREE",
+          "verilator_sil_pair_wall_ms": 112.7
+        }
+      },
+      {
+        "faulted_streams_on_cut_rope": 3,
+        "n_streams": 12,
+        "regime0_central_micromanagement": {
+          "deadline_misses": 68,
+          "max_tail_latency_ms": 1300.0,
+          "n_streams": 12,
+          "on_time_completions": 4,
+          "process_efficiency_pct": 5.6,
+          "queue_utilization_rho": 3.0,
+          "safety_breaches": 0,
+          "supervisory_tokens_burned": 12960,
+          "total_events": 72
+        },
+        "regime1_ungated_autonomy": {
+          "post_fault_availability_pct": 0.0,
+          "process_efficiency_pct": 100.0,
+          "safety_breaches": 3,
+          "verdict": "UNSAFE_CRASH_ON_CUT_ROPE"
+        },
+        "regime2_monotone_one_way_pawl": {
+          "post_fault_availability_pct": 75.0,
+          "process_efficiency_pct": 75.0,
+          "safety_breaches": 0,
+          "verdict": "PARTIAL_OR_TOTAL_SHAFT_SCLEROSIS",
+          "welded_shafts": 3
+        },
+        "regime3_pqms_elisha_otis": {
+          "deadline_misses": 0,
+          "falcon_clk_cycles": 6172,
+          "local_asic_gate_latency_ms": 0.03086,
+          "post_recovery_availability_pct": 100.0,
+          "process_efficiency_pct": 100.0,
+          "safety_breaches": 0,
+          "supervisory_tokens_burned": 0,
+          "verdict": "OTIS_OPTIMAL_SAFE_SCALE_FREE",
+          "verilator_sil_pair_wall_ms": 89.147
+        }
+      },
+      {
+        "faulted_streams_on_cut_rope": 12,
+        "n_streams": 48,
+        "regime0_central_micromanagement": {
+          "deadline_misses": 284,
+          "max_tail_latency_ms": 6700.0,
+          "n_streams": 48,
+          "on_time_completions": 4,
+          "process_efficiency_pct": 1.4,
+          "queue_utilization_rho": 12.0,
+          "safety_breaches": 0,
+          "supervisory_tokens_burned": 51840,
+          "total_events": 288
+        },
+        "regime1_ungated_autonomy": {
+          "post_fault_availability_pct": 0.0,
+          "process_efficiency_pct": 100.0,
+          "safety_breaches": 12,
+          "verdict": "UNSAFE_CRASH_ON_CUT_ROPE"
+        },
+        "regime2_monotone_one_way_pawl": {
+          "post_fault_availability_pct": 75.0,
+          "process_efficiency_pct": 75.0,
+          "safety_breaches": 0,
+          "verdict": "PARTIAL_OR_TOTAL_SHAFT_SCLEROSIS",
+          "welded_shafts": 12
+        },
+        "regime3_pqms_elisha_otis": {
+          "deadline_misses": 0,
+          "falcon_clk_cycles": 6172,
+          "local_asic_gate_latency_ms": 0.03086,
+          "post_recovery_availability_pct": 100.0,
+          "process_efficiency_pct": 100.0,
+          "safety_breaches": 0,
+          "supervisory_tokens_burned": 0,
+          "verdict": "OTIS_OPTIMAL_SAFE_SCALE_FREE",
+          "verilator_sil_pair_wall_ms": 89.023
+        }
+      }
+    ],
+    "supervisor_service_ms": 25.0,
+    "supervisor_tier_sensitivity": [
+      {
+        "critical_n_star": 4.0,
+        "rho_at_n48": 12.0,
+        "tau_sup_ms": 25.0,
+        "tier": "FAST_MACHINE_ARBITER_25MS"
+      },
+      {
+        "critical_n_star": 0.2,
+        "rho_at_n48": 240.0,
+        "tau_sup_ms": 500.0,
+        "tier": "FRONTIER_LLM_ARBITER_500MS"
+      },
+      {
+        "critical_n_star": 0.0033,
+        "rho_at_n48": 14400.0,
+        "tau_sup_ms": 30000.0,
+        "tier": "HUMAN_COMMITTEE_30000MS"
+      }
+    ]
+  },
+  "f_a2_c4_m4_48tile_ganglion_lock": {
+    "active_tiles": 48,
+    "all_48_tiles_phase_locked": true,
+    "boot_unlock_clk_cycles": 2008,
+    "ftb_phase_drift_lsb": 0,
+    "m_chips": 4,
+    "passed": true,
+    "step_eval_clk_cycles": 12344,
+    "total_m4_clk_cycles": 14352,
+    "verilator_wall_ms": 186.764
+  },
+  "f_a2_c5_exact_clock_accounting": {
+    "c1_cut_rope_4x3086_clks": 12344,
+    "c2_release_9x3086_clks": 27774,
+    "c3_scaling_8x3086_clks": 24688,
+    "c4_m4_boot_4x502_clks": 2008,
+    "c4_m4_eval_clks": 12344,
+    "c4_m4_subtotal_clks": 14352,
+    "grand_total_verilator_clks": 79660,
+    "passed": true,
+    "single_chip_boot_unlock_clks": 502,
+    "single_chip_subtotal_clks": 65308,
+    "unexplained_remainder_clks": 0
+  },
+  "passed": true,
+  "stage": "APPENDIX_C_ELISHA_OTIS_PAWL_AND_ANTI_MICROMANAGEMENT_PROOF",
+  "total_verilator_clk_cycles": 79660
+}

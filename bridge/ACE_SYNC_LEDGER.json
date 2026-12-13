@@ -2,7 +2,7 @@
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
   "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "protocol_version": "1.2-NODE-ALPHA",
-  "timestamp_utc": "2026-12-13T13:12:00Z",
+  "timestamp_utc": "2026-12-13T15:30:00Z",
   "peers": {
     "node_alpha": {
       "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
@@ -993,6 +993,23 @@
         "appendix_b_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_b_homeostasis_receipt.json",
         "appendix_b_receipt_sha256": "8e7cf0e63ba6083c743d95fc4922b542b80a2e2a7f330642657e4f1704e1c22f",
         "sha256sums_manifest_sha256": "02ecc0a4c37f9f5b193ad59222601b9601329a0468bb82053d4108ebe0e44360",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+      }
+    },
+    {
+      "sync_id": "SYNC-46-NODE-ALPHA-V2-APPENDIX-C-ELISHA-OTIS-SCALING-20261213",
+      "work_order": "NODE-ALPHA-V2 APPENDIX C REV. V2.3.0 — THE ELISHA-OTIS PRINCIPLE FOR AUTONOMOUS SYSTEMS (ORTHOGONAL PAWL DECOUPLING, BIDIRECTIONAL RELEASE, UNIVERSAL CYBERNETIC ANTI-MICROMANAGEMENT SCALING N=1..48 & M=4 48-TILE GANGLION)",
+      "date": "2026-12-13",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Signed off and published Appendix C (Rev. V2.3.0) of PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md and pqms_node_alpha_v2/otis_pawl_benchmark.py (14/14 OP02-clean modules, 23/23 SHA256SUMS OK, 7/7 chip_ctl.sh stages COMPLETE across 79,660 QFN-64 FALCON-SIL clocks with 0 remainder = 65,308 1-die + 14,352 M=4 48-tile ganglion 0-LSB phase-lock). Proves 4/4 severed-rope hardware arrests at ACT_EN=2'b00 in 3,086 clocks (30.86 us ASIC, F-A2.C1), non-destructive bidirectional pawl release via k=3 non-verbal KATs (0.8800 -> 0.8188 -> 0.7784, 0.0 prose gain, F-A2.C2), and economy-/substrate-independent D/D/1 & D/D/c anti-micromanagement scaling across N=1..48 (N=48 central micromanagement 1.4% @ 6,700 ms stall vs. PQMS Elisha-Otis 100.0% @ 0 breaches & 0 supervisory tokens, F-A2.C3..C5), including live Sand-Atelier Cockpit Figure C.1 (81 G-Stars, Button 5 live probe).",
+      "artifacts": {
+        "node_alpha_v2_paper_v230": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_v230_sha256": "9de85b22014ecc4a46fdec373c84770c511591ef56b74d9b534d7fd585de6b85",
+        "appendix_c_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_c_otis_receipt.json",
+        "appendix_c_receipt_sha256": "dca6481cc5b755d7a18c918a7341a16fea83ffbdae80c1dbe9e0429f105cd4a1",
+        "sha256sums_manifest_sha256": "a3399c7efe31d09be71cd9b216acc87828515db95ae9adb1baeaac5825ae9d1e",
         "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
         "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
       }
