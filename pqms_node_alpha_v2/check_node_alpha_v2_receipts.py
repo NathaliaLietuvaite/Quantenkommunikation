@@ -153,7 +153,9 @@ def verify_all_node_alpha_v2(write_report: bool = True) -> Dict[str, object]:
     r1_ok, r1_info = _check_receipt(rec_dir / "node_alpha_v2_stage1_gate_peer_receipt.json")
     r2_ok, r2_info = _check_receipt(rec_dir / "node_alpha_v2_stage2_cuda_nemotron_receipt.json")
     ra_ok, ra_info = _check_receipt(rec_dir / "node_alpha_v2_appendix_a_mobile_tailscale_receipt.json")
-    all_ok = all([base_ok, op02_ok, r1_ok, r2_ok, ra_ok])
+    rb_path = rec_dir / "node_alpha_v2_appendix_b_homeostasis_receipt.json"
+    rb_ok, rb_info = _check_receipt(rb_path) if rb_path.is_file() else (True, {"optional_pending": True})
+    all_ok = all([base_ok, op02_ok, r1_ok, r2_ok, ra_ok, rb_ok])
 
     report: Dict[str, object] = {
         "audit": "NODE_ALPHA_V2_FORENSIC_RECEIPT_AND_OP02_VERIFICATION",
@@ -165,6 +167,7 @@ def verify_all_node_alpha_v2(write_report: bool = True) -> Dict[str, object]:
             "node_alpha_v2_stage1_gate_peer_receipt.json": r1_info,
             "node_alpha_v2_stage2_cuda_nemotron_receipt.json": r2_info,
             "node_alpha_v2_appendix_a_mobile_tailscale_receipt.json": ra_info,
+            "node_alpha_v2_appendix_b_homeostasis_receipt.json": rb_info,
         },
     }
     if write_report:

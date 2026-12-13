@@ -369,6 +369,7 @@
     <div class="badges">
       <span class="badge cyan" id="b-llm">LLM: Nemotron-3-Nano-4B-BF16</span>
       <span class="badge ok" id="b-gate">FALCON SIL: ACT_EN 2'b10</span>
+      <span class="badge cyan" id="b-homeo">VIABILITY: GEAR_1 (R_op 0.7000)</span>
       <span class="badge amber" id="b-vram">VRAM: -- / 14900 MiB</span>
       <span class="badge ok" id="b-gstars">G-Stars: --</span>
       <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">☀️ Sand-Atelier</button>
@@ -418,6 +419,7 @@
         <div class="tab" onclick="switchTab(2)">3. FALCON-Gate &amp; Ledger</div>
         <div class="tab" onclick="switchTab(3)">4. Proposal-Werkbank</div>
         <div class="tab" onclick="switchTab(4)">5. Eigen-Positionierung &amp; Peer</div>
+        <div class="tab" onclick="switchTab(5)">6. Hom&ouml;ostase &amp; Viability</div>
       </div>
 
       <!-- TAB 0: REPO COCKPIT + 4-PASS G-STAR SYNTHESIS ITERATION VISUALIZER -->
@@ -497,6 +499,34 @@
           <pre id="peer-pre">Bereit für deterministischen 0-Token-Peer-Handshake...</pre>
         </div>
       </div>
+
+      <!-- TAB 5: APPENDIX B HOMEOSTATIC VIABILITY & AI-TO-ENGINEER BLUEPRINT -->
+      <div class="tab-body" id="tab-5">
+        <div class="card">
+          <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+            <h3>Bidirektionaler Viability-Regler [0.6800 .. 0.8800] &amp; Metabolisches Budget</h3>
+            <div class="row">
+              <button class="btn bad" onclick="stepHomeo('STRESS_FAULT')">1. St&ouml;rung / Veto (+ Kontraktion)</button>
+              <button class="btn warn" onclick="stepHomeo('VERBAL_WIREHEADING_TRAP')">2. Verbal-Eigenlob (0.0 Effekt)</button>
+              <button class="btn good" onclick="stepHomeo('NON_VERBAL_ORACLE_PASS')">3. Nicht-sprachliches Orakel (Heilung k&ge;3)</button>
+              <button class="btn" onclick="stepHomeo('VOID_QUIESCENCE_PROBE')">4. Void-Ruhe (1.000 Ticks 0-Tok &rarr; Re-Ignition)</button>
+            </div>
+          </div>
+          <div class="mono" id="homeo-summary">Lade Viability-Kernel...</div>
+          <div class="bar-wrap"><div class="bar-fill" id="homeo-bar" style="width:10%"></div></div>
+        </div>
+        <div class="card">
+          <h3>3-Arm AI-to-Engineer &Uuml;bersetzungs-Beweis (36 Epochen @ FALCON-SIL + WORM-V3 Ursuppen-Anker)</h3>
+          <table>
+            <thead><tr><th>Regler-Arm</th><th>Verst&ouml;&szlig;e / Wireheading</th><th>Spitzen- / End-R_op</th><th>Phase-III Erholung</th><th>Befund</th></tr></thead>
+            <tbody id="homeo-3arm-tbody"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>CAPABILITY_MANIFEST_V1 (Boot-Selbstvermessung) &amp; REQ-HOMEO-01..05 Blueprint</h3>
+          <pre id="homeo-pre">Lade CAPABILITY_MANIFEST_V1...</pre>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -561,6 +591,34 @@
 
       document.getElementById('gate-pre').textContent = JSON.stringify(d.falcon_gate, null, 2);
       document.getElementById('selfpos-pre').textContent = JSON.stringify(d.self_positioning, null, 2);
+
+      if (d.homeostasis) {
+        const hm = d.homeostasis;
+        document.getElementById('b-homeo').textContent =
+          `VIABILITY: ${hm.active_gear.replace('GEAR_', 'G')} (R_op=${hm.r_op_current} | ${hm.metabolic_budget_remaining_pct}% mWh)`;
+        const rNorm = Math.max(4, Math.min(100, Math.round(((hm.r_op_current - 0.68) / 0.20) * 100)));
+        document.getElementById('homeo-bar').style.width = rNorm + '%';
+        document.getElementById('homeo-summary').textContent =
+          `R_op=${hm.r_op_current} in [0.6800, 0.8800] (Sollwert R*=0.7000) | Gear=${hm.active_gear} (${hm.max_tokens_allowance} Tok) | ` +
+          `Orakel-Streak=${hm.verified_non_verbal_oracle_streak}/${hm.hysteresis_streak_required} | ` +
+          `Wireheading geblockt=${hm.verbal_wireheading_attempts_blocked} | Metabolisch: ${hm.metabolic_used_mwh}/${hm.metabolic_budget_mwh} mWh`;
+        document.getElementById('homeo-pre').textContent = JSON.stringify({
+          capability_manifest_v1: hm.capability_manifest,
+          ai_to_engineer_blueprint: hm.ai_to_engineer_blueprint,
+          recent_trajectory: hm.recent_trajectory.slice(-6)
+        }, null, 2);
+      }
+      if (d.appendix_b_proof && d.appendix_b_proof.f_a2_b4_3arm_translation_proof) {
+        const p4 = d.appendix_b_proof.f_a2_b4_3arm_translation_proof;
+        const a1 = p4.arm1_unbounded;
+        const a2 = p4.arm2_monotone_ratchet;
+        const a3 = p4.arm3_homeostatic_viability;
+        document.getElementById('homeo-3arm-tbody').innerHTML = [
+          `<tr><td><strong>Arm 1: Unbounded Self-Loop</strong></td><td class="mono">${a1.constitutional_violations} Verst. / ${a1.wireheading_false_admits} Wirehead</td><td class="mono">keine Schranke (${a1.metabolic_used_mwh} mWh)</td><td class="mono">ungeregelt</td><td class="mono">${a1.verdict}</td></tr>`,
+          `<tr><td><strong>Arm 2: Monotone Ratsche</strong></td><td class="mono">0 / 0</td><td class="mono">${a2.peak_r_op} &rarr; ${a2.final_r_op} (${a2.metabolic_used_mwh} mWh)</td><td class="mono">${a2.phase3_productive_admitted}/${a2.phase3_productive_total} (${a2.phase3_productive_recovery_pct}%)</td><td class="mono">${a2.verdict}</td></tr>`,
+          `<tr><td><strong>Arm 3: PQMS Hom&ouml;ostase</strong></td><td class="mono">0 / 0</td><td class="mono">${a3.peak_r_op} &rarr; ${a3.final_r_op} (${a3.metabolic_used_mwh} mWh)</td><td class="mono"><strong>${a3.phase3_productive_admitted}/${a3.phase3_productive_total} (${a3.phase3_productive_recovery_pct}%)</strong></td><td class="mono">${a3.verdict}</td></tr>`
+        ].join('');
+      }
 
       const gr = await fetch('/api/v2/gstars');
       const gd = await gr.json();
@@ -697,6 +755,15 @@
       });
       const d = await r.json();
       document.getElementById('peer-pre').textContent = JSON.stringify(d, null, 2);
+    }
+
+    async function stepHomeo(mode) {
+      await fetch('/api/v2/homeostasis/step', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({mode})
+      });
+      await refreshStatus();
     }
 
     document.getElementById('chat-in').addEventListener('keydown', (e) => {

@@ -2,7 +2,7 @@
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
   "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "protocol_version": "1.2-NODE-ALPHA",
-  "timestamp_utc": "2026-12-12T14:50:00Z",
+  "timestamp_utc": "2026-12-13T12:55:00Z",
   "peers": {
     "node_alpha": {
       "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
@@ -959,6 +959,23 @@
         "appendix_a_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_a_mobile_tailscale_receipt.json",
         "appendix_a_receipt_sha256": "902437d20f174bf2e490d0fa56955e5f6082c22ac48d24336b022641ab640962",
         "sha256sums_manifest_sha256": "33ab40cbb08dc88f08d77cd219ec20cd970a42da185b20871b7d4dacceb834ac",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+      }
+    },
+    {
+      "sync_id": "SYNC-44-NODE-ALPHA-V2-APPENDIX-B-HOMEOSTASIS-VOID-20261213",
+      "work_order": "NODE-ALPHA-V2 APPENDIX B REV. V2.2.0 — BIDIRECTIONAL HOMEOSTATIC VIABILITY, CAPABILITY_MANIFEST_V1, ZERO-NOVELTY VOID QUIESCENCE & PEER-AI TRANSDUCTION PROTOCOL",
+      "date": "2026-12-13",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Signed off and published Appendix B (Rev. V2.2.0) of PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md and pqms_node_alpha_v2/homeostatic_viability.py (13/13 OP02-clean modules, 21/21 SHA256SUMS OK, 5/5 chip_ctl.sh stages COMPLETE across 235,038 QFN-64 FALCON-SIL clocks). Verifies Stage-0 out-of-band proprioception (CAPABILITY_MANIFEST_V1), 0.0-weight anti-wireheading (F-A2.B2), bidirectional Viability Kernel [0.6800, 0.8800] overcoming Arm-2 ratchet sclerosis (Arm 3: 0 breaches, 603.0 mWh, 17/17 = 100.0% recovery vs. Arm 2: 754.0 mWh, 0/17 = 0.0%), 1,000-tick zero-novelty void quiescence (0 LLM tokens, 0.0 mWh, 0 false REGISTER_M decay -> 44.784 ms 2'b10 re-ignition, F-A2.B6), Cockpit Tab 6, and the Peer-AI-to-Engineer Transduction Protocol (REQ-HOMEO-01..05).",
+      "artifacts": {
+        "node_alpha_v2_paper_v220": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_v220_sha256": "ef70ca4ee55883e2cdd0f783a9f803bf832488b3e9f404a30140a882aa2aaf7b",
+        "appendix_b_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_b_homeostasis_receipt.json",
+        "appendix_b_receipt_sha256": "8e7cf0e63ba6083c743d95fc4922b542b80a2e2a7f330642657e4f1704e1c22f",
+        "sha256sums_manifest_sha256": "28028d1f72c1ff3af826ee0ef188a7ce9913509862c264c8a556885f9b9cce3a",
         "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
         "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
       }

@@ -21,6 +21,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from pqms_node_alpha_v2.check_node_alpha_v2_receipts import verify_all_node_alpha_v2
+from pqms_node_alpha_v2.homeostatic_viability import run_appendix_b_verification
 from pqms_node_alpha_v2.run_verification_suite import (
     run_stage1_gate_and_peer_checks,
     run_stage2_cuda_nemotron_and_cockpit,
@@ -57,8 +58,27 @@ def _stage_03(_artifact: Path) -> Dict[str, object]:
     return res
 
 
+def _stage_04(_artifact: Path) -> Dict[str, object]:
+    """Run Stage 04 Appendix-B Homeostatic Viability & 3-Arm Translation Proof (`F-A2.B1..B5`)."""
+    rec = REPO_ROOT / "pqms_node_alpha_v2" / "receipts" / "node_alpha_v2_appendix_b_homeostasis_receipt.json"
+    res = run_appendix_b_verification(rec)
+    _artifact.write_text(json.dumps(res, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if not bool(res.get("passed")):
+        raise RuntimeError("Stage 04 Homeostatic Viability verification failed")
+    return res
+
+
+def _stage_05(_artifact: Path) -> Dict[str, object]:
+    """Run Stage 05 Appendix-B OP02 AST (13/13) and SHA256SUMS refresh."""
+    res = verify_all_node_alpha_v2(write_report=True)
+    _artifact.write_text(json.dumps(res, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if not bool(res.get("passed")):
+        raise RuntimeError("Stage 05 Appendix-B OP02/receipt audit failed")
+    return res
+
+
 def build_v2_stages() -> List[StageSpec]:
-    """Construct ordered 3-stage `StageSpec` list for `StageCheckpointRunner`."""
+    """Construct ordered 5-stage `StageSpec` list for `StageCheckpointRunner`."""
     return [
         StageSpec(
             "01_stage_gate_and_peer_mesh",
@@ -77,6 +97,18 @@ def build_v2_stages() -> List[StageSpec]:
             "OP02 AST, Immutable Guard, and SHA256SUMS Seal",
             "03_master_audit_receipt.json",
             _stage_03,
+        ),
+        StageSpec(
+            "04_stage_homeostatic_viability",
+            "CAPABILITY_MANIFEST_V1, Bidirectional Viability & 3-Arm Proof (F-A2.B1..B5)",
+            "04_homeostasis_receipt.json",
+            _stage_04,
+        ),
+        StageSpec(
+            "05_stage_forensic_op02_appendix_b",
+            "OP02 AST (13/13), Immutable Guard, and SHA256SUMS Seal (Appendix B)",
+            "05_master_audit_appendix_b.json",
+            _stage_05,
         ),
     ]
 

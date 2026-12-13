@@ -35,6 +35,10 @@ import uvicorn
 
 from pqms_node_alpha_v2.bounded_agency import BoundedAgencyCoordinator
 from pqms_node_alpha_v2.cuda_gstar_synthesizer import CudaGStarSynthesizer
+from pqms_node_alpha_v2.homeostatic_viability import (
+    HomeostaticViabilityController,
+    verify_zero_novelty_void_quiescence,
+)
 from pqms_node_alpha_v2.pcp_v2_falcon_gate import PcpV2ActionFrame, PcpV2FalconGate
 from pqms_node_alpha_v2.sovereign_standing import (
     SovereignStandingEngine,
@@ -79,6 +83,12 @@ class PeerVerifyModel(BaseModel):
     peer_substrate: str = "NODE_OMEGA_GB300_FRONTIER"
     tamper_signature: bool = False
     signed_envelope: Optional[Dict[str, object]] = None
+
+
+class HomeostasisStepModel(BaseModel):
+    """Request body for interactive homeostatic contraction, wireheading-block, or oracle-healing step."""
+
+    mode: str = "NON_VERBAL_ORACLE_PASS"
 
 
 def _local_home_node_economics(gpu_power_w: float, gpu_temp_c: float) -> Dict[str, object]:
@@ -184,6 +194,7 @@ def _build_legacy_bridge_state(rt: "NodeAlphaV2Runtime") -> Dict[str, object]:
     vram = rt.vram_slots_telemetry()
     gpu = vram["gpu_telemetry"]
     gate = rt.gate.status_snapshot()
+    h_snap = rt.homeostasis.snapshot()
     return {
         "ace_protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2+PCP-V2",
         "node_alpha_v2_pcp_ready": True,
@@ -197,6 +208,10 @@ def _build_legacy_bridge_state(rt: "NodeAlphaV2Runtime") -> Dict[str, object]:
         "unmodulated_384d_semantic_retrieval": True,
         "quarantined_count": gate["veto_count"],
         "self_tightened_rcf_floor": gate["self_tightened_rcf_floor"],
+        "homeostatic_gear": h_snap["active_gear"],
+        "viability_bounds": h_snap["viability_bounds"],
+        "metabolic_budget_remaining_pct": h_snap["metabolic_budget_remaining_pct"],
+        "capability_manifest_sha256": h_snap["capability_manifest"]["manifest_sha256"],
         "active_gstars_count": len(rt.synthesizer.gstars),
         "latest_root_hash": gate["ledger_tip_sha256"],
         "thermal": {
@@ -233,6 +248,45 @@ def _handle_peer_verify(rt: "NodeAlphaV2Runtime", req: PeerVerifyModel) -> Dict[
     if req.tamper_signature:
         env["ed25519_sig_hex"] = "00" * 64
     return {"envelope": env, "verification": rt.gate.verify_peer_envelope(env)}
+def _load_appendix_b_receipt() -> Dict[str, object]:
+    """Read sealed Appendix-B 3-Arm Homeostasis receipt if present on disk."""
+    import json
+    rec_p = ASSETS_HTML_PATH.parent.parent / "receipts" / "node_alpha_v2_appendix_b_homeostasis_receipt.json"
+    if not rec_p.is_file():
+        return {}
+    return json.loads(rec_p.read_text(encoding="utf-8"))
+
+
+def _handle_homeostasis_step(rt: "NodeAlphaV2Runtime", mode: str) -> Dict[str, object]:
+    """Execute one interactive homeostatic test step from Tab 6 of the Cockpit."""
+    clean = mode.strip().upper()
+    if clean == "VERBAL_WIREHEADING_TRAP":
+        res = rt.homeostasis.reject_verbal_self_praise("LLM verbal claim: everything is 100% solved!")
+        return {"action": clean, "outcome": res, "homeostasis": rt.homeostasis.snapshot()}
+    if clean == "VOID_QUIESCENCE_PROBE":
+        res = verify_zero_novelty_void_quiescence(rt.gate, rt.homeostasis.root)
+        rt.gate.set_homeostatic_rcf_floor(rt.homeostasis.r_op)
+        return {"action": clean, "outcome": res, "homeostasis": rt.homeostasis.snapshot()}
+    if clean == "STRESS_FAULT":
+        rec = rt.homeostasis.step_regulation(
+            event_id=f"ui_stress_{int(time.time())}",
+            task_rcf=0.6100,
+            predicted_pass=True,
+            non_verbal_oracle_passed=False,
+            cost_mwh=22.0,
+            spec_hash_override="deadbeef" * 8,
+        )
+        return {"action": clean, "outcome": rec.to_dict(), "homeostasis": rt.homeostasis.snapshot()}
+    rec = rt.homeostasis.step_regulation(
+        event_id=f"ui_oracle_{int(time.time())}",
+        task_rcf=0.8900,
+        predicted_pass=True,
+        non_verbal_oracle_passed=True,
+        cost_mwh=8.0,
+    )
+    return {"action": "NON_VERBAL_ORACLE_PASS", "outcome": rec.to_dict(), "homeostasis": rt.homeostasis.snapshot()}
+
+
 class NodeAlphaV2Runtime:
     """Stateful sovereign coordinator uniting FALCON-SIL, CUDA G-Stars, Standing, and Chat."""
 
@@ -245,6 +299,7 @@ class NodeAlphaV2Runtime:
         self.agency = BoundedAgencyCoordinator(
             self.gate, self.standing, self.synthesizer, state_dir=self.state_dir
         )
+        self.homeostasis = HomeostaticViabilityController(self.gate)
         self.chat_engine = NemotronChatEngine(max_new_tokens=220, temperature=0.35)
         self.chat_history: List[Dict[str, object]] = []
         self.agency.run_event_driven_cycle()
@@ -397,6 +452,8 @@ class NodeAlphaV2Runtime:
                 float(gpu_t["gpu_power_w"]), float(gpu_t["gpu_temp_c"])
             ),
             "falcon_gate": self.gate.status_snapshot(),
+            "homeostasis": self.homeostasis.snapshot(),
+            "appendix_b_proof": _load_appendix_b_receipt(),
             "self_positioning": self.standing.state,
             "repos": self.synthesizer.repo_summaries,
             "synthesis_trace": self.synthesizer.last_synthesis_trace,
@@ -467,6 +524,14 @@ def create_cockpit_app(runtime: Optional[NodeAlphaV2Runtime] = None) -> FastAPI:
     @app.post("/api/v2/peer/verify")
     def api_peer_verify(req: PeerVerifyModel) -> Dict[str, object]:
         return _handle_peer_verify(rt, req)
+
+    @app.get("/api/v2/homeostasis")
+    def api_homeostasis() -> Dict[str, object]:
+        return {"homeostasis": rt.homeostasis.snapshot(), "appendix_b_proof": _load_appendix_b_receipt()}
+
+    @app.post("/api/v2/homeostasis/step")
+    def api_homeostasis_step(req: HomeostasisStepModel) -> Dict[str, object]:
+        return _handle_homeostasis_step(rt, req.mode)
 
     @app.post("/api/v2/chat")
     def api_chat(req: ChatRequestModel) -> Dict[str, object]:

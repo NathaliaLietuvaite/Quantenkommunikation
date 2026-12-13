@@ -276,6 +276,14 @@ class PcpV2FalconGate:
             self.self_rcf_floor = round(max(self.self_rcf_floor, bounded), 4)
             return self.self_rcf_floor
 
+    def set_homeostatic_rcf_floor(self, target_floor: float, freeze_ceiling: float = 0.8800) -> float:
+        """Bidirectionally regulate operational RCF floor strictly inside `[CONSTITUTIONAL_RCF_FLOOR, freeze_ceiling]`."""
+        hi = max(CONSTITUTIONAL_RCF_FLOOR, min(0.9200, float(freeze_ceiling)))
+        bounded = round(max(CONSTITUTIONAL_RCF_FLOOR, min(hi, float(target_floor))), 4)
+        with self._lock:
+            self.self_rcf_floor = bounded
+            return self.self_rcf_floor
+
     def _append_ledger_locked(self, record: Dict[str, object]) -> Tuple[str, str]:
         """Append canonical SHA-256 + Ed25519 signed gate record under lock."""
         record["prev_sha256"] = self._last_hash

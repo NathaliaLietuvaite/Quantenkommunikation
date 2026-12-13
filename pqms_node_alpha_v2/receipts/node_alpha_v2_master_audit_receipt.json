@@ -43,6 +43,13 @@
       "tabs": 0
     },
     {
+      "file": "homeostatic_viability.py",
+      "max_cc": 5,
+      "op02_clean": true,
+      "semicolons": 0,
+      "tabs": 0
+    },
+    {
       "file": "launch_via_chip_ctl.py",
       "max_cc": 5,
       "op02_clean": true,
@@ -99,6 +106,13 @@
       "passed": true,
       "sha256": "902437d20f174bf2e490d0fa56955e5f6082c22ac48d24336b022641ab640962",
       "size_bytes": 1282,
+      "under_20kb_cap": true
+    },
+    "node_alpha_v2_appendix_b_homeostasis_receipt.json": {
+      "exists": true,
+      "passed": true,
+      "sha256": "8e7cf0e63ba6083c743d95fc4922b542b80a2e2a7f330642657e4f1704e1c22f",
+      "size_bytes": 4684,
       "under_20kb_cap": true
     },
     "node_alpha_v2_stage1_gate_peer_receipt.json": {
