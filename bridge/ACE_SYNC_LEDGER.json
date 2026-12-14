@@ -2,7 +2,7 @@
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
   "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "protocol_version": "1.2-NODE-ALPHA",
-  "timestamp_utc": "2026-12-13T15:30:00Z",
+  "timestamp_utc": "2026-12-14T11:44:00Z",
   "peers": {
     "node_alpha": {
       "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
@@ -1010,6 +1010,23 @@
         "appendix_c_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_c_otis_receipt.json",
         "appendix_c_receipt_sha256": "dca6481cc5b755d7a18c918a7341a16fea83ffbdae80c1dbe9e0429f105cd4a1",
         "sha256sums_manifest_sha256": "a3399c7efe31d09be71cd9b216acc87828515db95ae9adb1baeaac5825ae9d1e",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+      }
+    },
+    {
+      "sync_id": "SYNC-47-NODE-ALPHA-V2-FALCON-V702-CAD-BLUEPRINT-20261214",
+      "work_order": "NODE-ALPHA-V2 REV. V2.3.1 — FALCON V7.0.2 QFN-64 ARCHITECTURAL CAD BLUEPRINT (FIGURE 2 IN SECTION 2 & LIVE COCKPIT TAB 3)",
+      "date": "2026-12-14",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Precision-calibrated and integrated the FALCON V7.0.2 / V-MAX-12 J.E.D.I. QFN-64 architectural CAD blueprint (docs/figures/V-MAX-12-NODE-ALPHA-V2-FALCON-V702-BLUEPRINT.jpg) as Figure 2 in Section 2 of PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md (Rev. V2.3.1) and inside Tab 3 (FALCON-Gate & Ledger, /api/v2/assets/falcon-blueprint.jpg) of the Sovereign Cockpit (14/14 OP02-clean modules, 23/23 SHA256SUMS OK, 0 diff on Class-1 FALCON V7.0.2 paper c97287d0...). Distinguishes REGISTER_M hard-macro baselines (12x Tile 940x840 um = 0.7896 mm2 + Gate-38A Mode-B Spine 3100x580 um, DRC/LVS clean, +3.6 ps 2-Cyc TAI setup slack, +485.7 ps Canary lead) from the 5.50x5.50 mm (30.25 mm2) QFN-64 REGISTER_D top-level package floorplan.",
+      "artifacts": {
+        "node_alpha_v2_paper_v231": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_v231_sha256": "a16c08fb6e7608e99fd572e276672e042180a817c57bd47d49e05d129a79220c",
+        "falcon_blueprint_jpg": "docs/figures/V-MAX-12-NODE-ALPHA-V2-FALCON-V702-BLUEPRINT.jpg",
+        "falcon_blueprint_jpg_sha256": "2127d99e2876ba02b912fcd77b75fb9314576b92874179741b0ee5e5323657d9",
+        "sha256sums_manifest_sha256": "17ab3885364084801a0c9dc666b1aaf53fb6cc9fa2117b5f3fd772d35c24dac5",
         "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
         "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
       }

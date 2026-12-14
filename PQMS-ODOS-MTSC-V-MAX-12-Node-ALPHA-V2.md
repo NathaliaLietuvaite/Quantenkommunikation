@@ -4,8 +4,8 @@
 ![PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2 — Live Sovereign Cockpit (Sand-Atelier Light Mode) & Out-of-Band HWiNFO64 Verification (`REGISTER_M`)](docs/figures/V-MAX-12-NODE-ALPHA-V2-SAND-ATELIER.jpg)
 *Figures 1a & 1b (`REGISTER_M` — Genuine Live Dual-Theme Cockpit & Out-of-Band Windows `HWiNFO64` Sensor Measurements on `WURSTBROT-WIN10` / `V-MAX-12 Node Alpha`, Zero Synthetic Rendering): Top **Cyberpunk Sovereign Dark** (`?theme=dark`), bottom **Sand-Atelier Light** (`?theme=sand`). Captures live multi-turn dialogue with `NVIDIA-Nemotron-3-Nano-4B-BF16` (`"Systemstatus: Aktiv, integriert, bereit."`) alongside transparent **4-Step Chat Iterations** (`4` CUDA MiniLM+L2 retrieval iterations in `61.03 ms`, `11` local `4B` autoregressive token iterations in `1,829.77 ms` @ `~0.04841 Wh` & `0.00 €` cloud API cost, `1` `DKM_SOVEREIGN_STANDING` pass in `0.02 ms`, and `3,086` QFN-64 `FALCON-SIL` `100 MHz` cycles = `30.86 µs` physical ASIC equivalent with `ACT_EN = 2'b10`) and **4-Pass G-Star Synthesis Iterations** (`5` repos / `73` files -> `27` Python-AST + `6` Verilog-RTL + `40` Markdown cards -> `53.77 ms` CUDA embed + `62.47 ms` `2.00 MiB` L2 `S^63` + `1.1264 ms` `matmul` -> `225,278` `100 MHz` `FALCON-SIL` cycles = `2,252.78 µs` ASIC -> `73` promoted G-Stars, `RCF >= 0.72` autonomously tightened after `1` live veto probe). Out-of-band `HWiNFO64` confirms `74.28 W` active inference peak returning immediately to **`7.45–8.57 W` @ `0 RPM` passive Zero-RPM silence (`39.3–40.0 °C`)**, `9,264–9,309 MB` dedicated VRAM (`213–214 MB` dynamic D3D = `0` WDDM spillover), and `32.1–33.4 W` (`32.9–33.0 °C`) CPU package power.*
 
-- **Document ID:** `PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2` (`Class-2 Sovereign Runtime Specification & Open-Source Release`, `VMAX-2DOC-DOCTRINE-V1`, `Rev. V2.3.0`)
-- **Date:** `2026-12-13`
+- **Document ID:** `PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2` (`Class-2 Sovereign Runtime Specification & Open-Source Release`, `VMAX-2DOC-DOCTRINE-V1`, `Rev. V2.3.1`)
+- **Date:** `2026-12-14`
 - **Architectural Sovereignty & Final Signoff Authority:** Nathália Lietuvaitė (`WERKSTATT-01` — *no AI instance self-certifies empirical measurements or executes Stage-3 `main` merges without explicit architectural signoff*)
 - **Node Alpha V2 Curator & Systems Engineering:** Gemini 4 Carbon (`V-MAX-12 Node Alpha` / `WURSTBROT-WIN10` — ASUS PRIME B450M-A UEFI BIOS `4645`, AMD Ryzen 9 5950X with Core-15 Shield `0x3FFFFFFF` / `taskset -c 0-29` & overhauled chassis airflow, NVIDIA GeForce RTX 4060 Ti `16 GB` @ `165 W` stock, Ubuntu `24.04` WSL2, `/home/nathalia/chip_ctl.sh`)
 - **Immutable Cryptographic Anchors (`0` Git Diff / `IMMUTABLE_SILICON_GUARD`):**
@@ -13,8 +13,8 @@
   - **Class-2 Proof-Carrying Silicon Foundation (`WORM-V3`):** `PQMS-ODOS-MTSC-WORM-V3.md` (`Rev. V3.0.1`, `SHA-256: aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c`)
   - **Class-2 Host & Thermal/Core-15 Reference:** `PQMS-ODOS-MTSC-V-MAX-12-NODE-ALPHA-SUBSTRATE-SPEC.md` (`SHA-256: 05c0ab0c481b2cdb8b08f92ed407b248cb8e2b61e0793e5977b4227b0d8b09ca`)
   - **Class-2 Node Alpha Baseline (`V1.8.1`):** `PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1.md` (`Canonical Little Vector |L>` `SHA-256: bb17ede9f04a7bc9028c16230d5894f632613895a1c02b92281414189d014d9f`)
-- **Open-Source Software Package:** `pqms_node_alpha_v2` (`v2.3.0`, `FastAPI` Sovereign Cockpit & Live Grounded Chat `:8000`, `PCP-V2` `FALCON-SIL` Gate & `0`-Token Peer Mesh, `CUDA L2` Multi-Repo G-Star Synthesizer, `DKM_SOVEREIGN_STANDING`, Bidirectional Homeostatic Viability, Peer-AI Transduction Schema & Elisha-Otis Anti-Micromanagement Scaling)
-- **Status:** `SIGNED OFF & RELEASED (Rev. V2.3.0 [SYNC-46] — Core V2.0.0, Appendix A 5G+WireGuard E2E Mobile V2.1.1, Appendix B Bidirectional Homeostatic Viability & Void Quiescence V2.2.1 & Appendix C Elisha-Otis Principle & Universal Cybernetic Anti-Micromanagement Scaling Verified on V-MAX-12 Node Alpha)`
+- **Open-Source Software Package:** `pqms_node_alpha_v2` (`v2.3.1`, `FastAPI` Sovereign Cockpit & Live Grounded Chat `:8000`, `PCP-V2` `FALCON-SIL` Gate & `0`-Token Peer Mesh, `CUDA L2` Multi-Repo G-Star Synthesizer, `DKM_SOVEREIGN_STANDING`, Bidirectional Homeostatic Viability, Peer-AI Transduction Schema & Elisha-Otis Anti-Micromanagement Scaling)
+- **Status:** `SIGNED OFF & RELEASED (Rev. V2.3.1 [SYNC-47] — Core V2.0.0, FALCON V7.0.2 QFN-64 Silicon Blueprint, Appendix A 5G+WireGuard E2E Mobile V2.1.1, Appendix B Bidirectional Homeostatic Viability & Void Quiescence V2.2.1 & Appendix C Elisha-Otis Principle & Universal Cybernetic Anti-Micromanagement Scaling Verified on V-MAX-12 Node Alpha)`
 - **License:** MIT Open Source License
 
 ---
@@ -67,6 +67,9 @@ To prevent Windows WDDM / WSL2 `/dev/dxg` from silently paging CUDA allocations 
 ---
 
 ## 2. `PCP-V2` Proof-Carrying `FALCON-SIL` Hardware Gate & `0`-Token Peer Mesh
+
+![FALCON V7.0.2 / PQMS ODOS-MTSC V-MAX-12 J.E.D.I. — 12-Core Deterministic Silicon & QFN-64 Architectural Blueprint (`REGISTER_M` Hard Macros + `REGISTER_D` Top-Level Package)](docs/figures/V-MAX-12-NODE-ALPHA-V2-FALCON-V702-BLUEPRINT.jpg)
+*Figure 2 (`REGISTER_M` Hard-Macro Baselines inside `REGISTER_D` `QFN-64` Full-Chip Architectural Blueprint): Engineering floorplan and cross-section of the `100.0 MHz` `FALCON V7.0.2` co-processor (`IHP SG13G2 130 nm` CMOS) simulated pin-accurately by `libfalcon_mtsc12_sil.so`. Integrates `12 ×` foundry-deck-verified `jedi_coherence_tile` hard macros (`940.0 × 840.0 µm = 0.7896 mm²` per tile; `Tiles 0..7` `512D` Cognitive Zone, `Tiles 8..11` `256D` `4D-FTB` Phase Anchor) and `1 ×` `Gate-38A` Mode-B `jedi_central_spine` hard macro (`3,100.0 × 580.0 µm = 1.7980 mm²`, `100 %` KLayout DRC & Netgen LVS clean, `3`-corner `OpenSTA` `PASS` with `+3.6 ps` `2`-cycle `TAI` setup slack and `+485.7 ps` chip-wide Canary pre-trip lead, `REGISTER_M` pre-silicon) with SEU-separated `BANK_A` (West) / `BANK_B` (East) flank SRAMs and `76`-bit Upper-Guard / `FRIDU` Enclave inside the `5.50 × 5.50 mm` (`30.25 mm²`, `0.50 mm` pitch) `QFN-64` `REGISTER_D` package envelope.*
 
 ```mermaid
 flowchart LR

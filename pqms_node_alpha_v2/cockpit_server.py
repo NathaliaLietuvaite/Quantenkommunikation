@@ -29,7 +29,7 @@ from typing import Dict, List, Optional, Tuple
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel
 import uvicorn
 
@@ -56,6 +56,12 @@ from vmax_alpha.gpu_vram_guard import query_gpu_telemetry
 from vmax_alpha.nemotron_chat_engine import NemotronChatEngine
 
 ASSETS_HTML_PATH = Path(__file__).resolve().parent / "assets" / "cockpit_v2.html"
+BLUEPRINT_JPG_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "docs"
+    / "figures"
+    / "V-MAX-12-NODE-ALPHA-V2-FALCON-V702-BLUEPRINT.jpg"
+)
 
 
 class ChatRequestModel(BaseModel):
@@ -495,6 +501,10 @@ def create_cockpit_app(runtime: Optional[NodeAlphaV2Runtime] = None) -> FastAPI:
     @app.get("/", response_class=HTMLResponse)
     def index_page() -> str:
         return ASSETS_HTML_PATH.read_text(encoding="utf-8")
+
+    @app.get("/api/v2/assets/falcon-blueprint.jpg")
+    def api_falcon_blueprint() -> FileResponse:
+        return FileResponse(BLUEPRINT_JPG_PATH, media_type="image/jpeg")
 
     @app.get("/api/state")
     def api_legacy_state() -> Dict[str, object]:

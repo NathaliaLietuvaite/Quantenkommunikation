@@ -13,5 +13,5 @@ Unifies:
 OP02-AST-clean: 0 semicolons, 0 tabs, flat functions (max McCabe CC <= 5).
 """
 
-__version__ = "2.3.0"
+__version__ = "2.3.1"
 __doc_id__ = "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2"
