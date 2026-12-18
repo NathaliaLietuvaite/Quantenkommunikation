@@ -1044,6 +1044,23 @@
         "sha256sums_manifest_sha256": "17ab3885364084801a0c9dc666b1aaf53fb6cc9fa2117b5f3fd772d35c24dac5",
         "falcon_blueprint_jpg_sha256": "2127d99e2876ba02b912fcd77b75fb9314576b92874179741b0ee5e5323657d9"
       }
+    },
+    {
+      "sync_id": "SYNC-49-NCT-V1-CAUSALITY-GATE-STEALTH-QI-SZILARD-20261218",
+      "work_order": "PQMS-ODOS-MTSC-NCT-V1 REV-1.1 — NCT-GATE-01 CAUSALITY GATE, SQ2.13 ANTIPODAL SIGNED-CHSH DEPOT STEALTH, PULSED QUANTUM ILLUMINATION & QUANTUM-SZILARD / HOTTA-QET COUPLING",
+      "date": "2026-12-18",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Published and sealed PQMS-ODOS-MTSC-NCT-V1.md (REV-1.1 Flagship Specification, WERKSTATT 01 Revisor-1 Audit PASS), programmatic 2000x1125 CAD blueprint (docs/figures/PQMS-ODOS-MTSC-NCT-V1-BLUEPRINT.jpg), 7/7 Lean 4.36.0 formal proofs (0 sorry), 100.0 MHz SystemVerilog core nct_v1_causal_gate_ctrl.sv (SQ2.13 Signed-CHSH, 0 Verilator -Wall warnings, 10/10 Icarus assertions PASS, 0-LSB Python parity), and 6/6 pytest verification suite (10/10 SHA256SUMS OK, 0 diff on Class-1 FALCON V7.0.2 c97287d0...). Establishes NCT-GATE-01 alongside THERMO-GATE-01 (QMK-RVC-V11/V12) and CONSERVATION-GATE-01 (QRAD-CE-V5).",
+      "artifacts": {
+        "nct_v1_paper_rev11": "PQMS-ODOS-MTSC-NCT-V1.md",
+        "nct_v1_paper_rev11_sha256": "694261c264dad9ce9a1290432092200e163e805a9714f87ac40450b713ccc826",
+        "nct_v1_blueprint_jpg": "docs/figures/PQMS-ODOS-MTSC-NCT-V1-BLUEPRINT.jpg",
+        "nct_v1_blueprint_jpg_sha256": "3c6529eb89e874401e8fa59a3175f029c657d6eef4a42427f1518b2f45dc72b8",
+        "nct_v1_receipt_sha256": "c7bfc99af3ae2810d631b77a51150b406fb5e2c34e2b2a860384cda9cd5f6553",
+        "nct_v1_sha256sums_manifest_sha256": "2bc4934cd0dad9ef19a5593004d75e592726ca123b5897b3f5a4c5181c0a6d0c",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e"
+      }
     }
   ]
 }

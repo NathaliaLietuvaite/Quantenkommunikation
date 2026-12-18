@@ -1,0 +1,133 @@
+{
+  "document_id": "PQMS-ODOS-MTSC-NCT-V1",
+  "revision": "REV-1.1",
+  "gate_id": "NCT-GATE-01",
+  "date": "2026-12-18",
+  "workshop": "NCT-Gemini (Gemini 4 Carbon on V-MAX-12 Node Alpha)",
+  "revisor_1_audit": "WERKSTATT 01 (All 7 REV-1.1 items resolved)",
+  "epistemic_register": "REGISTER_M",
+  "frozen_class1_falcon_v702_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+  "nct_gate_01_cptp": {
+    "tested_cptp_channels": 5,
+    "max_bob_trace_drift_ghz4": 2.220446049250313e-16,
+    "max_bob_trace_drift_dual_bell": 2.220446049250313e-16,
+    "quantum_eraser_fringe_given_plus": 1.0,
+    "quantum_eraser_fringe_given_minus": -1.0,
+    "quantum_eraser_fringe_unconditioned": 0.0,
+    "gaussian_marginal_var_b": 1.0,
+    "gaussian_schur_conditional_var_b_given_a": 0.0396,
+    "nct_gate_01_pass": true
+  },
+  "pillar1_depot_chsh_stealth": {
+    "n_blocks": 64,
+    "n_pairs_per_block": 1024,
+    "total_depot_pairs": 65536,
+    "mode_a_antipodal_accuracy": "64/64",
+    "mode_a_bit_error_rate": 0.0,
+    "mode_a_bit0_s_mean": 2.7869,
+    "mode_a_bit0_s_min": 2.5547,
+    "mode_a_bit1_s_mean": -2.7804,
+    "mode_a_bit1_s_max": -2.5351,
+    "mode_a_dos_depolarization_caught_rate": 1.0,
+    "mode_b_absorber_accuracy": "64/64",
+    "mode_b_bit_error_rate": 0.0,
+    "mode_b_bit1_abs_s_mean": 0.0804,
+    "mode_b_bit1_abs_s_max": 0.2028,
+    "eve_intercept_resend_abs_s_mean": 1.364,
+    "eve_intercept_resend_abs_s_max": 1.5331,
+    "eve_tamper_caught_rate": 1.0,
+    "radio_channel_p_plus_bit0": 0.49762,
+    "radio_channel_p_plus_bit1": 0.50125,
+    "radio_channel_shannon_entropy_bit0": 0.999984,
+    "radio_channel_shannon_entropy_bit1": 0.999995,
+    "radio_channel_theoretical_leakage_bits": 0.0,
+    "earth_mars_owlt_1lc_min_s": 182.13,
+    "earth_mars_owlt_1lc_max_s": 1337.59,
+    "handshake_2lc_eliminated_min_s": 364.25,
+    "handshake_2lc_eliminated_max_s": 2675.18,
+    "unbuffered_3lc_session_min_s": 546.38,
+    "unbuffered_3lc_session_max_s": 4012.78
+  },
+  "pillar2_quantum_illumination_lockin": {
+    "metric_definition": "Normalized detector SNR = M * eta * N_S / N_B (Arm 3b: 4 * xi_QCB Quantum Chernoff effective SNR)",
+    "transmitter_mode": "Pulsed atomic-clock-synchronized transmitter concentrating N_S into 10.0 ns On-Slot",
+    "n_s_photons_per_mode": 0.01,
+    "n_b_thermal_photons_per_mode": 200.0,
+    "eta_target_coupling": 0.001,
+    "ppt_entanglement_threshold_nb": 0.001001,
+    "return_entanglement_survives": false,
+    "atomic_clock_gating_gain_linear": 1000.0,
+    "atomic_clock_gating_gain_db": 30.0,
+    "qi_opa_gain_over_coherent_db": 2.97,
+    "qi_chernoff_gain_over_coherent_db": 6.02,
+    "twin_q14_cmrr_correlated_drift_db": 84.29,
+    "scaling_table": [
+      {
+        "m_modes": 1,
+        "arm0_isolated_eta0_snr": 0.0,
+        "arm1_ungated_coherent_snr": 5e-11,
+        "arm2_pulsed_clock_gated_coherent_snr": 5e-08,
+        "arm3a_pulsed_qi_opa_snr": 9.9e-08,
+        "arm3b_pulsed_qi_4x_qcb_eff_snr": 2e-07
+      },
+      {
+        "m_modes": 100,
+        "arm0_isolated_eta0_snr": 0.0,
+        "arm1_ungated_coherent_snr": 5e-09,
+        "arm2_pulsed_clock_gated_coherent_snr": 5e-06,
+        "arm3a_pulsed_qi_opa_snr": 9.901e-06,
+        "arm3b_pulsed_qi_4x_qcb_eff_snr": 2e-05
+      },
+      {
+        "m_modes": 10000,
+        "arm0_isolated_eta0_snr": 0.0,
+        "arm1_ungated_coherent_snr": 5e-07,
+        "arm2_pulsed_clock_gated_coherent_snr": 0.0005,
+        "arm3a_pulsed_qi_opa_snr": 0.000990099,
+        "arm3b_pulsed_qi_4x_qcb_eff_snr": 0.002
+      },
+      {
+        "m_modes": 1000000,
+        "arm0_isolated_eta0_snr": 0.0,
+        "arm1_ungated_coherent_snr": 5e-05,
+        "arm2_pulsed_clock_gated_coherent_snr": 0.05,
+        "arm3a_pulsed_qi_opa_snr": 0.099009901,
+        "arm3b_pulsed_qi_4x_qcb_eff_snr": 0.2
+      },
+      {
+        "m_modes": 10000000,
+        "arm0_isolated_eta0_snr": 0.0,
+        "arm1_ungated_coherent_snr": 0.0005,
+        "arm2_pulsed_clock_gated_coherent_snr": 0.5,
+        "arm3a_pulsed_qi_opa_snr": 0.9900990099,
+        "arm3b_pulsed_qi_4x_qcb_eff_snr": 2.0
+      }
+    ]
+  },
+  "pillar3_landauer_szilard_qet": {
+    "e_landauer_298p11k_zj": 2.8529,
+    "e_landauer_300k_zj": 2.871,
+    "falcon_cmos_gate_tx_nj": 37.6409,
+    "cmos_to_landauer_daemon_ratio": 13193946255006.31,
+    "depot_100m_pairs_szilard_work_300k_fj": 287.0979,
+    "global_bell_entropy_bits": 0.0,
+    "bob_local_marginal_entropy_bits": 1.0,
+    "bob_local_unconditioned_ergotropy_j": 0.0,
+    "qet_requires_active_vab_coupling": true,
+    "qet_ground_energy_shifted": -0.0,
+    "qet_alice_injected_energy_units": 0.707107,
+    "qet_bob_unconditioned_delta_hb": 0.0,
+    "qet_bob_step_delta_local_hb": 0.259893,
+    "qet_bob_step_delta_interaction_vab": -0.374641,
+    "qet_bob_net_delta_energy": -0.114748,
+    "qet_bob_extracted_energy_units": 0.114748,
+    "qet_transfer_efficiency_pct": 16.23
+  },
+  "artifact_sha256": {
+    "flagship_paper_md": "694261c264dad9ce9a1290432092200e163e805a9714f87ac40450b713ccc826",
+    "cad_blueprint_jpg": "3c6529eb89e874401e8fa59a3175f029c657d6eef4a42427f1518b2f45dc72b8",
+    "lean4_theorems": "7453f99155e9440d4a0136cb8cb6481b1ac24ef338c6d3504e6124ca9840422e",
+    "rtl_controller": "54b1766d2893946911daf9f6de819fe54c35e6b504f54c440da66c32999c5ed1",
+    "rtl_testbench": "82cf2f85ad52e6b2ab81b84f21f8837579da44a72ce755b8c011c70f08735442"
+  }
+}
