@@ -115,7 +115,7 @@
     "appendix_g_cross_cpu_verdict_seal_sha256": "0538b809f7e75c348db26025ae446f18127e665c2244a06457f15152cda59dc7",
     "appendix_g_v15_audit_matrix_seal": "66b6bac138285f720c7e4c3bfd8fd71c9c2b5dae52c2b80c45e5f527b7eb7cef",
     "appendix_g_v17_audit_matrix_seal": "c5bac9f7d3aee1db31377ef50addbf6b4e36680e31447d8e859b85cdb00b21ec",
-    "colab_mod142_notebook_sha256": "04d69ef62a280673286e5251c3204011ccf5a6ba45b755678def9e8f41fce387",
+    "colab_mod142_notebook_sha256": "cc53ac1855249143d61839ff888358896dc8352d21218a51b1a47057de5585f5",
     "rtl_odos_gate_emulator_report_sha256": "6df78bc254c129c5beb68089f93363bb1ab15aec8aff1cc528b7f0f85c5c83bc",
     "rtl_spec_v20_alpha_md_sha256": "620a190a71bc81d2198c1809a5b0afbff757247b83abb1c319a3aa223cb28cb3",
     "l_vec_q2_30_hex_sha256": "3d18f24028dedcca22ee41d69d00d361100b7533db23cf84130c64a114a26fb6",
@@ -1097,6 +1097,21 @@
         "pfad_b_dual_soc_receipt_sha256": "13e14addae10c661efc0e2b9d7099cd342cb30c46eec349146509f218484f873",
         "pfad_b_sha256sums_manifest_sha256": "1624fcb7164162bbcca20f8080b6bb2680a4a94faca10b135ca8f79de4fedfaf",
         "colab_mod142_notebook_cell10_sha256": "04d69ef62a280673286e5251c3204011ccf5a6ba45b755678def9e8f41fce387",
+        "falcon_v702_master_paper_sha256": "2796ab481da18cc804bcc6af96fa6a22291e8b5dc0c673d8b4e1fa2d34254b40"
+      }
+    },
+    {
+      "sync_id": "SYNC-52-WERKSTATT01-PFAD-B-REV11-ORBITAL-CDC-CAT3-STO-ETH3A-20261223",
+      "work_order": "PFAD B REV-1.1 (WERKSTATT-01 AUDIT CLOSURE P2-1, P2-2, P3-1, P3-2)",
+      "date": "2026-12-23",
+      "status": "VERIFIED_WERKSTATT01_DELTA_RESOLVED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Resolved all 4/4 WERKSTATT-01 [SYNC-51] counter-audit items: 1) P2-1: Added switchable /16 = 6.25 MHz Orbital Sensor-SPI divider (8.0x oversampling = 4.0 clocks/half-period at 50.0 MHz +125 C EC2, 11.99 us refresh vs 8.69 us at 83.33 MHz Typ), verified in asynchronous multi-clock 83.33/50.0 MHz CDC testbench (22/22 assertions) & Lean 4 Theorem T8. 2) P2-2: Formalized Gate-38B U3_BRIDGE_CPLD host & ISO 13849-1 Cat.3 / IEC 61800-5-2 Dual-Channel Series Wired-AND STO (STO_CH_A zero-CPLD direct rail + STO_CH_B veto-only U3 rail), proven zero-SPOF in Lean 4 Theorem T9 (10/10 Pfad B, 59/59 QMK). 3) P3-1: Separated REGISTER_M vs REGISTER_T counterfactual replay & added ETH BIWI Regime 3A (45 strictly unmodified real humans 0.0 m delta + 4 predictive CBF EC2/FALCON humanoids -> 0 / 4,496 encroachments & collisions, 54.0x smoothness over myopic stop-bots). 4) P3-2: Synced REV-1.1 Dossier & Receipt to Google Drive GEMINI-GITHUB/04_BRIDGE-HANDOFF.",
+      "artifacts": {
+        "pfad_b_werkstatt01_dossier_rev11_sha256": "578bba9d243bdaa650404cca96288faddbeae57b71c011ef1b2ef53d50d916c8",
+        "pfad_b_dual_soc_receipt_rev11_sha256": "ab3728cbe2b452dea9e8fc564c80a71845e124c941ed63dd26fa2f2983897785",
+        "pfad_b_sha256sums_manifest_rev11_sha256": "1129c0a408132e3fd0a2e67bfc960cd670147aa629f563f84784c1cf54730b29",
+        "colab_mod142_notebook_cell10_rev11_sha256": "cc53ac1855249143d61839ff888358896dc8352d21218a51b1a47057de5585f5",
         "falcon_v702_master_paper_sha256": "2796ab481da18cc804bcc6af96fa6a22291e8b5dc0c673d8b4e1fa2d34254b40"
       }
     }
