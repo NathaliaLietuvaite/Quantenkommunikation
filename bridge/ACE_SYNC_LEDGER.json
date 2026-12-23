@@ -2,7 +2,7 @@
   "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
   "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
   "protocol_version": "1.2-NODE-ALPHA",
-  "timestamp_utc": "2026-12-23T11:00:00Z",
+  "timestamp_utc": "2026-12-23T16:30:00Z",
   "peers": {
     "node_alpha": {
       "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
@@ -115,7 +115,7 @@
     "appendix_g_cross_cpu_verdict_seal_sha256": "0538b809f7e75c348db26025ae446f18127e665c2244a06457f15152cda59dc7",
     "appendix_g_v15_audit_matrix_seal": "66b6bac138285f720c7e4c3bfd8fd71c9c2b5dae52c2b80c45e5f527b7eb7cef",
     "appendix_g_v17_audit_matrix_seal": "c5bac9f7d3aee1db31377ef50addbf6b4e36680e31447d8e859b85cdb00b21ec",
-    "colab_mod142_notebook_sha256": "fd0c2c330bea3ee20e3130adcf7594fa1ac5126e1364b3bf81b1d5434af80111",
+    "colab_mod142_notebook_sha256": "7d2c5656a81faf56a64cea9545812f2fa5f525170d7b989a623ed4d0f28ec3fe",
     "rtl_odos_gate_emulator_report_sha256": "6df78bc254c129c5beb68089f93363bb1ab15aec8aff1cc528b7f0f85c5c83bc",
     "rtl_spec_v20_alpha_md_sha256": "620a190a71bc81d2198c1809a5b0afbff757247b83abb1c319a3aa223cb28cb3",
     "l_vec_q2_30_hex_sha256": "3d18f24028dedcca22ee41d69d00d361100b7533db23cf84130c64a114a26fb6",
@@ -146,9 +146,9 @@
     "gate38a_appendix_a_pre_sync50_sha256": "a004217bd21b0b4dcf1ab555e8844108dca6ebb90eb893b987ef658784dab7e0",
     "qmk_ec1_sovereign_soc_gds_sha256": "ef132d9727d8cc392696f5cb97e9e2c50946a4972542b82ebe8947d3d4746556",
     "qmk_ec2_evol_soc_v2_gds_sha256": "699470d746531953ffdf5cf8acaecd5b0d7ea9381ab6024c772f9f318c4f904e",
-    "gate_38c_chip_ec3_paper_sha256": "e07cc9dfe92db5b72876df7e9b9301f9e51b2d08857034f9d3b2b46b57a8d51f",
-    "gate_38c_chip_ec3_gds_sha256": "7b5c61385204583cdefb359108e4fe64f8a6a52e78b9043a5f25e2e13af91f63",
-    "gate_38c_med_relay_receipt_sha256": "f75e2ed6bc79e6205c2efa3f3d71f3b37cf0218f44095d81b2a03b6f7e21248a"
+    "gate_38c_chip_ec3_paper_sha256": "fb349ff4e3ff4ad2a82c6ef14af711b49f9333d50884af3e16a9d57681b077ef",
+    "gate_38c_chip_ec3_gds_sha256": "b3597d4a03da923c0e2889a1f0f3bf79824b4714a19e4c6f03e7c6a5df877f33",
+    "gate_38c_med_relay_receipt_sha256": "cfa292f0659be5d47d451c8821d9e90560c8e38fa0f4bf7d0925d924bdb69d4b"
   },
   "open_review_items": [],
   "resolved_audit_items": [
@@ -1119,15 +1119,22 @@
       }
     }
   ],
-  "gate_38c_chip_ec3_sync53": {
-    "sync_id": "SYNC-53",
+  "gate_38c_chip_ec3_sync54": {
+    "sync_id": "SYNC-54",
     "paper": "Quantum-City-Brain-Gate-38c-Chip-EC3.md",
-    "paper_sha256": "e07cc9dfe92db5b72876df7e9b9301f9e51b2d08857034f9d3b2b46b57a8d51f",
+    "paper_sha256": "fb349ff4e3ff4ad2a82c6ef14af711b49f9333d50884af3e16a9d57681b077ef",
     "chip_id": "QMK-CITYBRAIN-ADAPT-SOC-V3 (Chip EC3, Gate 38C)",
-    "gds_sha256": "7b5c61385204583cdefb359108e4fe64f8a6a52e78b9043a5f25e2e13af91f63",
-    "total_mapped_cells": 51192,
-    "typ_fmax_mhz": 83.48,
-    "orbital_125c_fmax_mhz": 52.08,
+    "gds_sha256": "b3597d4a03da923c0e2889a1f0f3bf79824b4714a19e4c6f03e7c6a5df877f33",
+    "total_mapped_cells": 51217,
+    "mpw_nominal_clock_mhz": 80.0,
+    "typ_80mhz_setup_slack_ns": 1.3513,
+    "fast_m40c_hold_slack_ns": 0.1287,
+    "typ_fmax_mhz": 89.7,
+    "orbital_125c_fmax_mhz": 55.44,
+    "falcon_dbg_spi_regs": [
+      "7'h10 (STATUS0=0x0017_0FFF)",
+      "7'h11 (RCF_QUAD_Q30)"
+    ],
     "klayout_drc_violations": 0,
     "netgen_lvs_mismatches": 0,
     "linux_6_6_68_suites": "12/12",
