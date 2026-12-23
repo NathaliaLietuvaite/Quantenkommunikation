@@ -511,7 +511,7 @@ if __name__ == "__main__":
 (odosprime) PS C:\WINDOWS\system32> Z:
 (odosprime) PS Z:\> cd v16m
 (odosprime) PS Z:\v16m> python v16m.py
-C:\Users\Nathalia\.conda\envs\odosprime\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+C:\conda\envs\odosprime\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
   import pynvml  # type: ignore[import]
 ? torch bereits installiert.
 ? sentence-transformers bereits installiert.

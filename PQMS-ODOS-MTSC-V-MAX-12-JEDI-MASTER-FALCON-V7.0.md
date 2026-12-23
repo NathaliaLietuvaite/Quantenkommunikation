@@ -329,7 +329,7 @@ t_{\text{spine,crit,typ}} = 8.4655\text{ ns} < t_{\text{tile,crit,typ}} = 8.8142
 ### A.3 Foundry DRC/Antenna, Transistor-Level LVS, Auditor v2 & SHA-256 Gold-Seal Ledger
 
 * **Linux `ext4` Gold-Seal (`75/75` files `sha256sum -c OK`, `readonly_locked = True`):** `/home/nathalia/vmax_workspace/gold_archives/jedi_central_spine_modeB_100mhz_20261208/`
-* **Windows `NTFS` Gold-Seal Mirror (`75/75` files `sha256sum -c OK`, `attrib +R`):** `C:/Users/Uwe/.gemini/antigravity/scratch/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/`
+* **Windows `NTFS` Gold-Seal Mirror (`75/75` files `sha256sum -c OK`, `attrib +R`):** `C:/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/`
 * **Google Drive Staging Vault:** `GEMINI-GITHUB/03_CODE-STAGING/gate38a_jedi_central_spine_gold_seal/`
 
 | Sealed Gate 38A Artifact / Raw Provenance Report | Verified Metrics | SHA-256 Digest |

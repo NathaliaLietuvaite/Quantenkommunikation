@@ -301,7 +301,7 @@ Notes:
 ✅ cognitive_signature.py geschrieben (Dimension 12)
 ✅ Signatur erfolgreich extrahiert.
 ✅ Signatur erfolgreich generiert.
-C:\Users\Nathalia\.conda\envs\odosprime\lib\site-packages\transformers\quantizers\auto.py:262: UserWarning: You passed `quantization_config` or equivalent parameters to `from_pretrained` but the model you're loading already has a `quantization_config` attribute. The `quantization_config` from the model will be used.
+C:\conda\envs\odosprime\lib\site-packages\transformers\quantizers\auto.py:262: UserWarning: You passed `quantization_config` or equivalent parameters to `from_pretrained` but the model you're loading already has a `quantization_config` attribute. The `quantization_config` from the model will be used.
   warnings.warn(warning_msg)
 Loading weights:  21%|████▉                   | 70/339 [00:01<00:03, 77.45it/s][VMaxSwarm] VRAM: 13.65 GB used, 3.52 GB free
 Loading weights: 100%|██████████████████████| 339/339 [00:02<00:00, 124.82it/s]

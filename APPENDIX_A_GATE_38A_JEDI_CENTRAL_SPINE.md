@@ -10,11 +10,11 @@
 | Parameter | Verifizierter Signoff-Wert | Quelle / Nachweis |
 | :--- | :--- | :--- |
 | **Top-Cell / Gate** | `jedi_central_spine` (`SYNC-38 Gate 38A`, Mode B) | [GATE_38A_SIGNOFF_REPORT.json](file:////wsl.localhost/Ubuntu/home/nathalia/vmax_workspace/repos/PQMS-SOVEREIGN-CORE-ANDROID-APP/build/sync38_mode_b/GATE_38A_SIGNOFF_REPORT.json) |
-| **Foundry / PDK** | `IHP SG13G2 130 nm` Open-Source BiCMOS (`sg13g2_stdcell` + `4× RM_IHPSG13_1P_512x64_c2_bm_bist`) | [jedi_central_spine_auditor_v2.json](file:///C:/Users/Uwe/.gemini/antigravity/scratch/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/jedi_central_spine_auditor_v2.json) |
-| **Abmessungen (`SIZE`)** | `3100.0 µm × 580.0 µm` (`1.798 mm²`), `TopMetal1/2 = 0 / 0 µm` (`unobstructed`) | [jedi_central_spine.lef](file:///C:/Users/Uwe/.gemini/antigravity/scratch/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/jedi_central_spine.lef) |
-| **GDSII-Stream** | `69,234,418 Bytes`, `216` GDS-Zellen, `ghost_cell_count = 0`, `macro_resolution_mode = 0` | [jedi_central_spine_gds_audit.json](file:///C:/Users/Uwe/.gemini/antigravity/scratch/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/jedi_central_spine_gds_audit.json) |
-| **Netzlisten-Umfang** | `67,872` aktive Verilog-Instanzen (`67,440` LVS-Devices, `67,321` Netze), `1,672` Top-Ports, `287` SRAM-Pins | [jedi_central_spine_lvs_summary.json](file:///C:/Users/Uwe/.gemini/antigravity/scratch/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/jedi_central_spine_lvs_summary.json) |
-| **Sicherheits-Anker (`dont_touch`)** | `24` TMR-Repliken, `2× sg13g2_lgcp_1` Root-ICGs, `pad_safe_en`, `80`-Stage `u_canary` erhalten | [jedi_central_spine_pwr.v](file:///C:/Users/Uwe/.gemini/antigravity/scratch/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/jedi_central_spine_pwr.v) |
+| **Foundry / PDK** | `IHP SG13G2 130 nm` Open-Source BiCMOS (`sg13g2_stdcell` + `4× RM_IHPSG13_1P_512x64_c2_bm_bist`) | [jedi_central_spine_auditor_v2.json](file:///C:/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/jedi_central_spine_auditor_v2.json) |
+| **Abmessungen (`SIZE`)** | `3100.0 µm × 580.0 µm` (`1.798 mm²`), `TopMetal1/2 = 0 / 0 µm` (`unobstructed`) | [jedi_central_spine.lef](file:///C:/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/jedi_central_spine.lef) |
+| **GDSII-Stream** | `69,234,418 Bytes`, `216` GDS-Zellen, `ghost_cell_count = 0`, `macro_resolution_mode = 0` | [jedi_central_spine_gds_audit.json](file:///C:/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/jedi_central_spine_gds_audit.json) |
+| **Netzlisten-Umfang** | `67,872` aktive Verilog-Instanzen (`67,440` LVS-Devices, `67,321` Netze), `1,672` Top-Ports, `287` SRAM-Pins | [jedi_central_spine_lvs_summary.json](file:///C:/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/jedi_central_spine_lvs_summary.json) |
+| **Sicherheits-Anker (`dont_touch`)** | `24` TMR-Repliken, `2× sg13g2_lgcp_1` Root-ICGs, `pad_safe_en`, `80`-Stage `u_canary` erhalten | [jedi_central_spine_pwr.v](file:///C:/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/jedi_central_spine_pwr.v) |
 
 ---
 
@@ -87,7 +87,7 @@ t_{\text{spine,crit,typ}} = 8.4655\text{ ns} < t_{\text{tile,crit,typ}} = 8.8142
 ### A.5.1 Persistente Gold-Seal-Archive (`75/75` verifizierte Dateien, Read-Only gesperrt)
 
 - **Linux `ext4` Gold-Seal (`chmod a-w`):** `/home/nathalia/vmax_workspace/gold_archives/jedi_central_spine_modeB_100mhz_20261208` (`verified_files = 75`, `readonly_locked = true`)
-- **Windows `NTFS` Gold-Seal Mirror (`attrib +R`):** [SHA256SUMS.txt](file:///C:/Users/Uwe/.gemini/antigravity/scratch/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/SHA256SUMS.txt) · [SHA256_MANIFEST.json](file:///C:/Users/Uwe/.gemini/antigravity/scratch/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/SHA256_MANIFEST.json)
+- **Windows `NTFS` Gold-Seal Mirror (`attrib +R`):** [SHA256SUMS.txt](file:///C:/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/SHA256SUMS.txt) · [SHA256_MANIFEST.json](file:///C:/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208/SHA256_MANIFEST.json)
 
 ### A.5.2 Primäre Signoff-Artefakte (`16` Hauptdateien)
 
@@ -133,7 +133,7 @@ t_{\text{spine,crit,typ}} = 8.4655\text{ ns} < t_{\text{tile,crit,typ}} = 8.8142
 ```bash
 # 1. Beide persistenten Gold-Archive (Linux ext4 & Windows NTFS) kryptographisch prüfen (75/75 OK):
 (cd /home/nathalia/vmax_workspace/gold_archives/jedi_central_spine_modeB_100mhz_20261208 && sha256sum -c SHA256SUMS.txt)
-(cd /mnt/c/Users/Uwe/.gemini/antigravity/scratch/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208 && sha256sum -c SHA256SUMS.txt)
+(cd /mnt/c/vmax_gold_archives/jedi_central_spine_modeB_100mhz_20261208 && sha256sum -c SHA256SUMS.txt)
 
 # 2. Controller- & Checkpoint-Status prüfen (12/12 Stages verifiziert, Zustand COMPLETED / IDLE):
 /home/nathalia/chip_v7_38a.sh status
