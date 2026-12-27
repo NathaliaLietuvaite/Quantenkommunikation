@@ -1,5 +1,7 @@
 # PQMS-ODOS-MTSC-AUDIO-V4.0: Neural Full-Song Vocal Generation, `6 → 8` Stem Unpacking, and a 4-Chip / 8-Track `FALCON V7.0.2` Mastering Studio on Consumer Hardware
 
+![PQMS-ODOS-MTSC-AUDIO-V4.0 — Sovereign Song & 8-Track FALCON V7.0.2 Studio Console (ACE-Step 1.5 SFT • htdemucs_6s • Faster-Whisper • EBU R128)](docs/figures/V-MAX-12-FALCON-AUDIO-V4.0-BANNER.jpg)
+
 **Document ID:** `PQMS-ODOS-MTSC-AUDIO-V4.0` (`Class-2 Companion Specification & MIT Open-Source Release`, `VMAX-2DOC-DOCTRINE-V1`)  
 **Date:** `2026-12-27`  
 **Lead Architect, Songwriter & Sole Architectural Sovereignty:** Nathália Lietuvaitė (`WERKSTATT-01`)  
