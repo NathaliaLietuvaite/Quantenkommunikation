@@ -53,3 +53,39 @@
 ## 2. Hinweis für Colab & APP Genie
 - **Colab:** Nach `git pull --rebase origin main` stehen alle neuen Module unter `vmax_alpha/gateway/` und alle gesiegelten JSON-Reports unter `telemetry/` direkt bereit. Für Post-Quantum `ML-DSA-65` optional `liboqs 0.12.0` installieren (ohne `liboqs` fällt `chain_signer.py` sauber auf `CLASSICAL_ECDSA_P256_ONLY` zurück).
 - **APP Genie:** Nach `git pull --rebase origin main` ist `app/**` auf `SYNC-18`-Stand (`30/30` JUnit PASS). Alle eingefrorenen Stage-3-Siliziumdateien (`rtl/odos_gate_core*.sv`, `rtl/rom/`, `vmax_alpha/ledger.py`, `VMAX_RTL_CORE_V4_GDSII_REPORT.json`) bleiben strikt unverändert.
+
+---
+
+## [SYNC-54] Gate 38C — Monolithic `Chip EC3` (`QMK-CITYBRAIN-ADAPT-SOC-V3`) & `Project MED-RELAY-38C` (`WERKSTATT-01` OCV & `FALCON` Protocol Hardened, 2026-12-23)
+
+- **Flagship Paper (`Math-Guard PASS`):** `Quantum-City-Brain-Gate-38c-Chip-EC3.md` (`SHA-256: fb349ff4e3ff4ad2a82c6ef14af711b49f9333d50884af3e16a9d57681b077ef`)
+- **OCV-Hardened Monolithic `IHP SG13G2 130 nm` 5-SRAM Silicon (`REGISTER_M`):** `51,217` mapped cells (`0` latches), `1,728 x 1,280 um` (`2.212 mm^2`), **`0`** KLayout `deep`+antenna DRC, **`0`** `Netgen 1.5.272` LVS mismatches (`64,680` instances), 3-corner OCV-hardened `WNS = 0.0 ns` (**`80.00 MHz` MPW nominal `+1.3513 ns` setup** / `f_max = 89.7 MHz` / `32.6125 mW`; **`-40 C` Fast hold `+0.1287 ns >= +60 ps`**; **`+1.9626 ns` setup** / `55.44 MHz` `@ +125 C` `50 MHz` Orbital), `GDSII SHA-256: b3597d4a03da923c0e2889a1f0f3bf79824b4714a19e4c6f03e7c6a5df877f33`, `64-pin QFN-64` 1-to-1 mating with `FALCON V7.0.2` (**`0` external CPLDs**).
+- **Hardware Adaptivity, `FALCON` Protocol & Formal/OS Signoff:** `ADAPT-GATE-01` (`0x1002_0300`, 4-domain hardware morphing + `8`-cycle `100.0 ns` `SS1` dwell + `0`-cycle `SLVERR -> SIGSEGV (scause = 7, SEGV_ACCERR)` mid-maneuver anti-spoofing + `0xE338_C911` emergency dual-token + rolling chain digest `0x87625465`), `FALCON-LINK-01` (`0x1002_0400`, exact frozen `FALCON V7.0.2` `DBG_SPI` registers `7'h10 STATUS0 = 0x0017_0FFF` & `7'h11 RCF_QUAD_Q30`, `328`-cycle `4.10 us @ 80 MHz` / `656`-cycle `13.12 us @ 50 MHz` Orbital + `ISO 13849-1 Cat. 3` Dual-Channel `STO`), `10/10` `Lean 4.36.0` theorems (`67/67` named / `70` `theorem` declarations across `10` `QMK` files), `12/12` Mainline `Linux 6.6.68 LTS` Ring-3 suites (`0` leaks).
+- **Executable Contracts for `APP Gemini`, `Colab` & `Lovable`:**
+  - **`APP Gemini` (Android Kotlin `arm64-v8a`):** Implement `Ec3AdaptGateContract` (full copy-ready Kotlin source in §7.2 of `Quantum-City-Brain-Gate-38c-Chip-EC3.md`) to pack `88-Byte` big-endian `PCP_V2_FRAME` cross-domain handover envelopes (`nextChainTag` + `packPcpV2Handover88B`) and enforce the 4-domain `ADAPT-GATE-01` ceilings locally on mobile edge nodes.
+  - **`0`-API-Key Google Colab (`Cell 11`):** `PQMS-ODOS-MTSC-V-MAX-12.ipynb` (`SHA-256: 6515aae479628ddcaf3a1170a3aa5477b8b2fb2fdb92d068c640c61354b22b46`) verifies all `7/7` `pqms_ec3_gate38c/SHA256SUMS.txt` seals and executes `run_med_relay_38c_project(Path("."))` (`0` collisions across `OpenSky`, `US DOT NGSIM`, and `ETH Zurich BIWI` `Regime 3A` with `0.000 m` real-human perturbation).
+  - **`Lovable` (`quantum-city-brain-nexus` & `pqms-v100-innovation-generator`):** Click **GitHub Update** in Lovable — `src/data/node-alpha-telemetry.json` (`telemetry.gate_38c_chip_ec3`) and `CityCorridorSimulator.tsx` already include the interactive `Gate 38C — Chip EC3` 4-domain morphing & `MED-RELAY-38C` demonstrator!
+
+---
+
+## [SYNC-61 / SYNC-61A] Gate 43 (`V4`), Gate 44 (`First Responder V5`), `AUDIO-V4.0` & `4D City-Brain Sovereign Holodeck` — Peer-Audit `100 % PASS` (`2026-12-28`)
+
+- **Canonical Paper Seals (`SHA-256`, 5-Repo Byte-Identical & `APP-Gemini` Verified):**
+  - `PQMS-ODOS-MTSC-UNIVERSAL-FIRST-RESPONDER-ROBOT-V5.md`: `845fac797a0ac2b12966650e85bd60c79ffbd495598edba73e86dd7868566ecb`
+  - `PQMS-ODOS-MTSC-UNIVERSAL-ROBOT-V4.md`: `45806fddeed6d0da22208d3d94503f94f2490845e72027d67f0a46c035af9f86`
+  - `PQMS-ODOS-MTSC-AUDIO-V4.0.md`: `c30dabfbc49afb166c31fba4f8a11a737a93b43049e8dc74b047798871c71266`
+  - `PQMS-ODOS-MTSC-SECURITY-ROBOT-V3.md`: `fa4e33ab68ba685b2aa27216bbf831d9258609e631a083f821856e953d7eb252`
+  - `PQMS-ODOS-MTSC-SECURITY-ROBOT-V2.md`: `d13f29f9c5732d474c181480be068c4a8f9d3c0b2346a523c2ac941da6ba9d15`
+- **Package Seals & Hygiene (`100 % PASS`):** `universal_robot_v4/SHA256SUMS.txt` (`24/24 OK`) and `universal_first_responder_v5/SHA256SUMS.txt` (`24/24 OK`), **`0` Host-Path-Leaks**.
+- **0-API-Key Google Colab (`18` Valid Cells, Live NVIDIA T4 Verified):** `PQMS-ODOS-MTSC-V-MAX-12.ipynb` (`SHA-256: a25593acfb9386df4d4e2927090f8e9a1109d9ccf471e86bb9abca43ae39def5`, Colab GitHub save `4242e3d`) executed end-to-end on Google Colab T4 and synced byte-identically across `PQMS-SOVEREIGN-CORE-ANDROID-APP` and `Quantenkommunikation`.
+- **Android ARM64 Sovereign Client & `APP-Gemini` Peer Audit (`50 / 50` Unit-Tests `PASS`, `0` Errors):**
+  - `evaluateUfrV5HolisticSluiceQ16` in `V12NodeAlphaV2PcpClient.kt` verified 1-to-1 bit-exact against hardened `Rev. 2.0` RTL (`ufr_v5_holistic_safety_sluice_l3.sv`) across all `Q16.16` thresholds, all `11` fault bits (`0..10` incl. Tier-0 lockout & `< 0` cuff pressure), and overflow-free passivity-tank arithmetic, alongside `evaluateUrV4Flange200BarAndAudioCns` (`Gate 43`) and `192-Byte PCP_V2_6` (`UFR5` trailer).
+  - `NodeAlphaV2CockpitCard.kt` `4D CITY-BRAIN` Cockpit strip (`SS6 -> SS8` `10 ns` L3-Veto & `DOLPHIN-V4.6` `BANK_B` handover) verified in **Sand-Atelier Light** and **Cyberpunk Dark**.
+  - **`[SYNC-61A]` Closure of All `3/3` `APP-Gemini` Optional Micro-Polishes (`58d590ebec42f20349ff29c4e16bd89047dc145e`):**
+    1. *Touch-Target & `360dp` Narrow-Screen Guard:* `.heightIn(min = 48.dp)` M3 accessibility height plus `Modifier.weight(1f)` & `Arrangement.spacedBy(6.dp)` on `node_v2_4d_fleet_strip`.
+    2. *Compose Performance:* Wrapped `v4Live` and `v5Live` in `remember(cityBrainSeaState8Test)` to prevent recomposition during chat input typing.
+    3. *Wire-Codec Symmetry:* Exposed Bit 4 (`0x10`, `tier3InvasiveSluiceOpen`) on `UnpackedUfrV5PcpV26Frame` in `unpackUfrV5PcpV26Frame192B` with symmetric unit-test assertion in `ExampleUnitTest.kt`.
+- **Lovable Web Apps (`main` Live-Published & Verified):**
+  - `quantum-city-brain-nexus` (`e49ecc7d5e05ddee271c6f79539b75db0ab1f076`, live on `https://quantum-city-brain.lovable.app/`, Three.js 3D/4D Sovereign Holodeck + `/llms.txt` AI Sovereign Perspective Dossier, `36/36` unit tests `PASS`).
+  - `pqms-v100-innovation-generator` (`5971db46f0423f6a98451433d7255bb1a420c0ec`, live on Lovable, 15 synced specifications + `PQMS_CORE_CONTEXT` + `knowledge_base` SQL migration).
+- **Archive & Silicon Baseline Repositories:** `Oberste-Direktive` (`51fc243a674353fffb9e1befb5733d22145e4733`, `2026/` V2–V5 archive mirror) and `Quantenfeld-Materie-Kondensator-QMK` (`407b6bd2a6f736ee75173a5839671a41e548cb80`, untouched `[SYNC-57]` Gate-41 `EC5` seal).
